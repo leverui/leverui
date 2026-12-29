@@ -12,19 +12,26 @@
     animation-duration: var(--lui-durations-faster);
   }
 
-  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-placement^='top'] {
+  /* Stay unseen until the positioner has placed the popup; the open animation starts then. */
+  .lui-color-picker__content[data-lui-color-picker-css][data-state='open']:not(
+      [data-open-placement]
+    ) {
+    opacity: 0;
+  }
+
+  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-open-placement^='top'] {
     animation-name: slide-from-bottom, fade-in;
   }
 
-  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-placement^='bottom'] {
+  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-open-placement^='bottom'] {
     animation-name: slide-from-top, fade-in;
   }
 
-  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-placement^='left'] {
+  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-open-placement^='left'] {
     animation-name: slide-from-right, fade-in;
   }
 
-  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-placement^='right'] {
+  .lui-color-picker__content[data-lui-color-picker-css][data-state='open'][data-open-placement^='right'] {
     animation-name: slide-from-left, fade-in;
   }
 

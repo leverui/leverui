@@ -76,6 +76,12 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 
 ### Fixed
 
+- Menu, Select, Combobox, HoverCard, and ColorPicker no longer shake when they
+  change sides. The open animation started again each time the popup moved to
+  another side. It now runs once. CSS that chooses an open animation by
+  `data-placement` must use the new `data-open-placement` attribute instead.
+  See
+  [Customize with CSS](https://leverui.com/docs/theme-guide#animate-a-popup-by-its-side).
 - Safari no longer fades components in from the browser's default styles when
   a page loads.
 - Stack, Wrap, and Bleed resolve custom spacing tokens whose names start with

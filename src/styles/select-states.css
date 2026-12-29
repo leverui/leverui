@@ -57,19 +57,24 @@
     animation-duration: var(--lui-durations-fastest);
   }
 
-  .lui-select__content:not([data-unstyled])[data-state='open'][data-placement^='top'] {
+  /* Stay unseen until the positioner has placed the popup; the open animation starts then. */
+  .lui-select__content:not([data-unstyled])[data-state='open']:not([data-open-placement]) {
+    opacity: 0;
+  }
+
+  .lui-select__content:not([data-unstyled])[data-state='open'][data-open-placement^='top'] {
     animation-name: slide-from-bottom, fade-in;
   }
 
-  .lui-select__content:not([data-unstyled])[data-state='open'][data-placement^='bottom'] {
+  .lui-select__content:not([data-unstyled])[data-state='open'][data-open-placement^='bottom'] {
     animation-name: slide-from-top, fade-in;
   }
 
-  .lui-select__content:not([data-unstyled])[data-state='open'][data-placement^='left'] {
+  .lui-select__content:not([data-unstyled])[data-state='open'][data-open-placement^='left'] {
     animation-name: slide-from-right, fade-in;
   }
 
-  .lui-select__content:not([data-unstyled])[data-state='open'][data-placement^='right'] {
+  .lui-select__content:not([data-unstyled])[data-state='open'][data-open-placement^='right'] {
     animation-name: slide-from-left, fade-in;
   }
 

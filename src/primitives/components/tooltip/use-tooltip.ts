@@ -3,6 +3,7 @@ import * as tooltip from '@zag-js/tooltip';
 import { type Accessor, createMemo, createUniqueId } from 'solid-js';
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index';
 import type { MaybeAccessor, Optional } from '../../types';
+import { createOpenPlacement } from '../../positioning/open-placement';
 import { runIfFn } from '../../utils/run-if-fn';
 
 export type UseTooltipProps = Optional<Omit<tooltip.Props, 'dir' | 'getRootNode'>, 'id'>;
@@ -14,13 +15,14 @@ export const useTooltip = (props?: MaybeAccessor<UseTooltipProps>): UseTooltipRe
   const locale = useLocaleContext();
   const environment = useEnvironmentContext();
 
+  const openPlacement = createOpenPlacement();
   const machineProps = createMemo<tooltip.Props>(() => ({
     id,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
-    ...runIfFn(props),
+    ...openPlacement.props(runIfFn(props)),
   }));
 
   const service = useMachine(tooltip.machine, machineProps);
-  return createMemo(() => tooltip.connect(service, normalizeProps));
+  return openPlacement.connect(createMemo(() => tooltip.connect(service, normalizeProps)));
 };

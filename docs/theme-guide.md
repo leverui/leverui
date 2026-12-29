@@ -146,3 +146,31 @@ Set `z-index` on the element that positions the popup, not on its content:
 | DatePicker  | `.lui-date-picker__positioner`  |
 | ColorPicker | `.lui-color-picker__positioner` |
 | Toast       | `.lui-toast__toaster`           |
+
+## Animate a popup by its side
+
+To animate a popup differently on each side, choose the open animation by
+`data-open-placement` and the close animation by `data-placement`. For example,
+for a Popover that opens above its trigger:
+
+```css
+.lui-popover__content[data-state='open'][data-open-placement^='top'] {
+  animation-name: slide-from-bottom, fade-in;
+}
+
+.lui-popover__content[data-state='closed'][data-placement^='top'] {
+  animation-name: slide-to-bottom, fade-out;
+}
+```
+
+| Attribute             | Holds                                                                   |
+| --------------------- | ----------------------------------------------------------------------- |
+| `data-open-placement` | The side the popup opened on. It stays the same until the popup closes. |
+| `data-placement`      | The side the popup is on now. It changes when the popup changes sides.  |
+
+A popup moves to another side when its side runs out of room, for example when
+the page scrolls. An open animation chosen by `data-placement` would start again
+each time.
+
+Popover, Menu, Select, Combobox, HoverCard, Tooltip, DatePicker, and
+ColorPicker have both attributes.

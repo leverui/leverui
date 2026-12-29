@@ -61,6 +61,40 @@ function ContextMenuExample(): JSX.Element {
   );
 }
 
+/** How far from the left edge the menu sits, so a narrow window has no room to its right. */
+const edgeMenuOffset = '400px';
+
+/** Exercise a submenu that asks for the right side where a narrow window has no room for it. */
+function EdgeSubmenuExample(): JSX.Element {
+  return (
+    <div style={{ 'padding-left': edgeMenuOffset }}>
+      <MenuRoot>
+        <MenuTrigger data-testid="edge-menu-trigger">Actions</MenuTrigger>
+        <Portal>
+          <MenuPositioner>
+            <MenuContent data-testid="edge-parent-content">
+              <MenuItem value="rename" data-testid="edge-sibling-item">
+                Rename
+              </MenuItem>
+              <MenuRoot positioning={{ placement: 'right-start', gutter: 2 }}>
+                <MenuTriggerItem data-testid="edge-menu-item">More actions</MenuTriggerItem>
+                <Portal>
+                  <MenuPositioner>
+                    <MenuContent data-testid="edge-child-content">
+                      <MenuItem value="duplicate">Duplicate</MenuItem>
+                      <MenuItem value="archive">Archive</MenuItem>
+                    </MenuContent>
+                  </MenuPositioner>
+                </Portal>
+              </MenuRoot>
+            </MenuContent>
+          </MenuPositioner>
+        </Portal>
+      </MenuRoot>
+    </div>
+  );
+}
+
 const meta = {
   title: 'Components/Menu Nested',
   component: NestedMenuExample,
@@ -72,3 +106,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Nested: Story = {};
 export const Context: Story = { render: ContextMenuExample };
+export const EdgeSubmenu: Story = { render: EdgeSubmenuExample };
