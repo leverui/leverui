@@ -114,8 +114,8 @@ The examples use `@lucide/solid` components, plus fictional brand marks in
 directory. The photos in `scenes/`, and `avatar-5` and `avatar-6` in `avatars/`,
 come from Unsplash and are used under the
 [Unsplash License](https://unsplash.com/license), not this project's MIT
-license. The illustrated portraits `avatar-1` to `avatar-4` were supplied by
-the project owner. They are not part of the npm package. The rule in
+license. The portraits `avatar-1` to `avatar-4` are computer-generated pictures
+of people who do not exist, supplied by the project owner. They are not part of the npm package. The rule in
 `demos/example-icons.css`, loaded by Storybook and the site, sizes Lucide
 icons to the surrounding text. The Vite plugin in
 `demos/lucide-icon-imports.ts`, used by Storybook and the site, loads each
