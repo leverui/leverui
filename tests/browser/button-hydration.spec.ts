@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { Button as ButtonExport, ButtonGroup as ButtonGroupExport } from '../../src';
 import { renderButtonHydrationTree } from '../../.storybook/button-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Button: typeof ButtonExport;
@@ -32,7 +33,8 @@ async function verifyButtonHydration(
     () => renderButtonHydrationTree({ Button, ButtonGroup }, stacking),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="button-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#button-hydration-root');

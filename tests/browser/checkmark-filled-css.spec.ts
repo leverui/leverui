@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { appearance, defaultCss, specimen } from './checkmark-css-support';
+import { setPageContent } from './page-content';
 
 /** Verify filled backgrounds for selected and responsive Checkmark variants. */
 async function verifiesFilledActiveState({ page }: { page: Page }): Promise<void> {
@@ -27,7 +28,7 @@ async function verifiesFilledActiveState({ page }: { page: Page }): Promise<void
     }),
   ].join('');
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   expect((await appearance(page, 'unchecked-filled')).backgroundColor).not.toBe(
     (await appearance(page, 'unchecked-empty')).backgroundColor,
   );

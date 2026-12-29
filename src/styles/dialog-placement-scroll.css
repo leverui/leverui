@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.dialog {
   .lui-dialog__positioner[data-lui-dialog-css] {
     &[data-placement='center'] {
       align-items: center;

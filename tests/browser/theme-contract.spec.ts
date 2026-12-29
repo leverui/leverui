@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Button as ButtonExport, Theme as ThemeExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Button: typeof ButtonExport;
@@ -34,7 +35,7 @@ async function verifiesThemeContract({ page }: { page: Page }): Promise<void> {
     @media (min-width: 48em) { .responsive-theme { padding: var(--lui-spacing-4); } }`;
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
   await page.setViewportSize({ width: 600, height: 700 });
-  await page.setContent(`<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
 
   const theme = page.locator('#theme-contract');
   await expect(theme).toHaveJSProperty('tagName', 'SECTION');
@@ -78,7 +79,7 @@ function renderPaletteContract(): JSX.Element {
 async function verifiesPaletteContract({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPaletteContract);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
 
   await expect(page.locator('#outer-palette-button')).toHaveCSS(
     'background-color',

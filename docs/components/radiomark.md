@@ -31,7 +31,7 @@ palette.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` before your own stylesheet. Style
+Style
 `.lui-radiomark`, or `.lui-radiomark__dot` for the dot. Props show up
 as `data-size`, `data-variant`, and `data-filled`. A value for one screen size
 adds a suffix, such as `data-size-md`. State shows up as `data-checked` and

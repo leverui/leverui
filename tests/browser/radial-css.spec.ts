@@ -4,6 +4,7 @@ import { renderToString } from '@solidjs/web';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import type { RadialBarChart as RadialBarChartExport } from '../../src/charts/radial-bar-chart';
 import type { RadialChart as RadialChartExport } from '../../src/charts/radial-chart';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as {
@@ -149,7 +150,8 @@ async function verifiesStaticRadialCss({ browser }: { browser: Browser }): Promi
     const page = await context.newPage();
     const consumerCss = `.lui-radial-chart { --lui-radial-chart-sector-stroke: rgb(37, 99, 235); }
       .lui-radial-bar-chart { --lui-radial-bar-track-color: rgb(225, 231, 236); }`;
-    await page.setContent(
+    await setPageContent(
+      page,
       `<style>${defaultCss}</style><style>${consumerCss}</style><div style="width:140px">${staticRadialMarkup()}</div>`,
     );
     const radial = page.locator('.lui-radial-chart');

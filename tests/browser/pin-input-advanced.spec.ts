@@ -1,44 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
-
-/** Paste formatted code through the available browser clipboard path. */
-async function pasteFormattedCode(page: Page): Promise<void> {
-  const first = page.getByTestId('options-pin-0');
-  if (page.context().browser()?.browserType().name() === 'chromium') {
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.evaluate(
-      /** Put a formatted code onto the browser clipboard for a real paste. */
-      () => navigator.clipboard.writeText('1-2-3-4'),
-    );
-    await first.press('ControlOrMeta+V');
-    return;
-  }
-
-  await first.evaluate(
-    /** Dispatch the same browser paste event where clipboard grants are unavailable. */
-    (element) => {
-      const clipboardData = new DataTransfer();
-      clipboardData.setData('text/plain', '1-2-3-4');
-      const pasteEvent = new ClipboardEvent('paste', {
-        bubbles: true,
-        cancelable: true,
-        clipboardData,
-      });
-      if (pasteEvent.clipboardData?.getData('text/plain') !== '1-2-3-4') {
-        Object.defineProperty(pasteEvent, 'clipboardData', { value: clipboardData });
-      }
-      element.dispatchEvent(pasteEvent);
-    },
-  );
-}
+import { pasteText } from './paste-text';
 
 /** Check controlled callbacks, keyboard deletion, and focus movement. */
 async function verifiesControlledPinInput({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=components-pin-input-advanced--controlled');
   const first = page.getByTestId('controlled-pin-0');
   const second = page.getByTestId('controlled-pin-1');
-  await first.fill('1');
+  await first.pressSequentially('1');
   await expect(second).toBeFocused();
-  await second.fill('2');
+  await second.pressSequentially('2');
   await expect(page.getByTestId('controlled-code')).toHaveText('12');
   await expect(page.getByTestId('controlled-changes')).toHaveText('2');
   await second.focus();
@@ -61,7 +31,7 @@ async function verifiesPinInputOptions({ page }: { page: Page }): Promise<void> 
   await expect(first).toBeFocused();
   await first.press('x');
   await expect(page.getByTestId('options-invalid')).toHaveText('x');
-  await pasteFormattedCode(page);
+  await pasteText(page, page.getByTestId('options-pin-0'), '1-2-3-4');
   await expect(page.locator('input[name="secret-code"]')).toHaveValue('1234');
   await expect(page.getByTestId('options-pin-3')).toHaveValue('4');
 }
@@ -114,10 +84,10 @@ test('Pin Input follows Field labels and validation states', verifiesPinInputFie
 /** Verify the machine submits the owning native form on completion. */
 async function verifiesPinInputAutoSubmit({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=components-pin-input-advanced--auto-submit');
-  await page.getByTestId('auto-pin-0').fill('1');
-  await page.getByTestId('auto-pin-1').fill('2');
-  await page.getByTestId('auto-pin-2').fill('3');
-  await page.getByTestId('auto-pin-3').fill('4');
+  await page.getByTestId('auto-pin-0').pressSequentially('1');
+  await page.getByTestId('auto-pin-1').pressSequentially('2');
+  await page.getByTestId('auto-pin-2').pressSequentially('3');
+  await page.getByTestId('auto-pin-3').pressSequentially('4');
   await expect(page.getByTestId('auto-submissions')).toHaveText('1');
 }
 

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.date-picker {
   .lui-date-picker__root:not([data-unstyled]) {
     display: flex;
     flex-direction: column;
@@ -97,10 +97,14 @@
     align-items: center;
     justify-content: center;
     width: var(--lui-sizes-6);
-    height: var(--lui-sizes-6);
     border-radius: var(--lui-radii-l1);
     color: var(--lui-colors-fg-muted);
     outline: none;
+  }
+
+  /* A trigger rendered as a Button keeps the Button's height and icon size. */
+  :is(.lui-date-picker__trigger, .lui-date-picker__clearTrigger):not([data-unstyled], .lui-button) {
+    height: var(--lui-sizes-6);
   }
 
   .lui-date-picker__clearTrigger:not([data-unstyled]) {
@@ -109,7 +113,8 @@
     line-height: 1rem;
   }
 
-  :is(.lui-date-picker__trigger, .lui-date-picker__clearTrigger):not([data-unstyled]) svg {
+  :is(.lui-date-picker__trigger, .lui-date-picker__clearTrigger):not([data-unstyled], .lui-button)
+    svg {
     width: var(--lui-sizes-4);
     height: var(--lui-sizes-4);
   }

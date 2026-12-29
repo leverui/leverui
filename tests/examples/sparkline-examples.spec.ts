@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { svgTextPosition } from './svg-text-position';
 
 const ids = [
   'bar-chart',
@@ -42,11 +43,11 @@ async function checksSvgVariants({ page }: { page: Page }): Promise<void> {
   await expect(page.locator('#storybook-root svg line')).toHaveCount(2);
   await expect(page.locator('#storybook-root svg text')).toHaveText(['10', '19']);
   const svg = await page.locator('#storybook-root svg').boundingBox();
-  const minimum = await page.locator('#storybook-root svg text').first().boundingBox();
-  const maximum = await page.locator('#storybook-root svg text').last().boundingBox();
-  if (!svg || !minimum || !maximum) throw new Error('Sparkline reference labels have no bounds');
-  expect(minimum.x + minimum.width).toBeCloseTo(svg.x, 0);
-  expect(maximum.x).toBeCloseTo(svg.x + svg.width, 0);
+  const minimum = await svgTextPosition(page.locator('#storybook-root svg text').first());
+  const maximum = await svgTextPosition(page.locator('#storybook-root svg text').last());
+  if (!svg) throw new Error('Sparkline reference chart has no bounds');
+  expect(minimum.end.x).toBeCloseTo(svg.x, 0);
+  expect(maximum.start.x).toBeCloseTo(svg.x + svg.width, 0);
 }
 
 /** Check the compositions' icons, spacing, and full-width chart. */

@@ -6,6 +6,7 @@ import {
   renderSyncedCodeTabs,
   type CodeTabsComponents,
 } from '../../.storybook/code-block-composition-tabs-tree';
+import { setPageContent } from './page-content';
 
 type ServerComponents = CodeTabsComponents;
 const serverEntry = '../../dist/server/index.js';
@@ -39,7 +40,8 @@ async function verifiesTabbedCodeBlockHydration({ page }: { page: Page }): Promi
     /** Preload a consumer selection without changing the published markup. */
     () => localStorage.setItem('leverui-code-block-language', 'python'),
   );
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="code-tabs-hydration-root">${markup}</div>`,
   );
   const host = page.locator('#code-tabs-hydration-root');

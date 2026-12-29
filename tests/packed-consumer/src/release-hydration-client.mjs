@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import { onSettled } from 'solid-js';
 import { hydrate } from '@solidjs/web';
 import { renderReleaseHydrationTree } from './release-hydration-tree.mjs';

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.image {
   .lui-image {
     --lui-private-image-align-base: initial;
     --lui-private-image-align-sm: initial;

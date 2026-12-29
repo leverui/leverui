@@ -3,6 +3,7 @@ import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import { expect, test, type Page } from '@playwright/test';
 import type { Textarea as TextareaExport, TextareaProps } from '../../src';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const { Textarea } = (await import(serverEntry)) as { Textarea: typeof TextareaExport };
@@ -39,7 +40,7 @@ async function verifiesResponsiveTextarea({ page }: { page: Page }): Promise<voi
   expect(markup).not.toContain('style=""');
   expect(markup).not.toMatch(/\s(?:size|variant|colorPalette)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
   const control = page.locator('#responsive-textarea');
   await expect(control).toHaveCSS('color', 'rgb(12, 34, 56)');
   const cases = [
@@ -75,7 +76,8 @@ async function verifiesUnstyledTextarea({ page }: { page: Page }): Promise<void>
       }),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-control { border: 3px solid rgb(12, 34, 56); }</style>${markup}`,
   );
   const control = page.locator('#unstyled-textarea');
@@ -96,7 +98,8 @@ async function verifiesFocusPalette({ page }: { page: Page }): Promise<void> {
     );
   }
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style>${specimen('blue-textarea', 'blue')}${specimen('red-textarea', 'red')}`,
   );
   const blue = page.locator('#blue-textarea');

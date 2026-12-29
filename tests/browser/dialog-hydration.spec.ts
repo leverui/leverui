@@ -4,6 +4,7 @@ import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { DialogHydrationComponents } from '../../.storybook/dialog-hydration-tree';
 import { renderDialogHydrationTree } from '../../.storybook/dialog-hydration-tree';
 import type { DialogRootProps } from '../../src';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as DialogHydrationComponents;
@@ -39,7 +40,8 @@ async function verifiesDialogHydration({ page }: { page: Page }): Promise<void> 
     () => renderDialogHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="dialog-hydration-root">${markup}</div>`,
   );
   const trigger = page.getByTestId('hydrated-dialog-trigger');
@@ -85,7 +87,8 @@ async function verifiesInitiallyOpenDialogHydration({ page }: { page: Page }): P
     () => renderDialogHydrationTree(components, true),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>:root{--lui-colors-bg-panel:rgb(12,34,56)}</style><div id="dialog-hydration-root">${markup}</div>`,
   );
 
@@ -158,7 +161,8 @@ async function verifiesResponsiveDialogHydration({ page }: { page: Page }): Prom
   );
   await page.setViewportSize({ width: 700, height: 700 });
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="dialog-hydration-root">${markup}</div>`,
   );
   const content = page.getByTestId('hydrated-dialog-content');

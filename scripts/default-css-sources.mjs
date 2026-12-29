@@ -18,8 +18,12 @@ import { scrollAreaCssFiles } from './default-css-scroll-area-sources.mjs';
 import { segmentGroupCssFiles } from './default-css-segment-group-sources.mjs';
 import { interactiveControlCssFiles } from './default-css-interactive-control-sources.mjs';
 
-/** Preserve the authored stylesheet cascade order. */
+/**
+ * Every bundled source. `layer-order.css` decides which component wins when two style the same
+ * element, so this order matters only between the sources of one component.
+ */
 export const defaultCssFiles = [
+  'layer-order.css',
   'reset-components.css',
   'reset-components-tags.css',
   'motion-01.css',

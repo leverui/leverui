@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.dialog {
   .lui-dialog__header[data-lui-dialog-css] {
     display: flex;
     gap: var(--lui-spacing-2);

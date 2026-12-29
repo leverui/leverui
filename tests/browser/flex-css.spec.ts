@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Flex as FlexExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Flex: typeof FlexExport;
@@ -44,7 +45,7 @@ async function verifiesPlainFlexCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainServerFlexes);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const root = page.locator('#plain-server-flex');
   await expect(root).toHaveCSS('display', 'inline-flex');
   await expect(root).toHaveCSS('flex-direction', 'row');

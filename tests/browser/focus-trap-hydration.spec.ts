@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { FocusTrapHydrationComponents } from '../../.storybook/focus-trap-hydration-tree';
 import { renderFocusTrapHydrationTree } from '../../.storybook/focus-trap-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as FocusTrapHydrationComponents;
@@ -29,7 +30,8 @@ async function loadServerMarkup(page: Page, initialActive: boolean): Promise<voi
     () => renderFocusTrapHydrationTree(components, initialActive),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="focus-hydration-root">${markup}</div>`,
   );
 }

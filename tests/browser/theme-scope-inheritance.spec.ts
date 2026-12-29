@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Box as BoxExport, Theme as ThemeExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Box: typeof BoxExport;
@@ -41,7 +42,7 @@ async function verifiesSemanticInheritance({ page }: { page: Page }): Promise<vo
   `;
 
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${override}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${override}</style>${markup}`);
   await page.evaluate(setDarkMode);
 
   await expect(page.locator('#root-bg')).toHaveCSS('background-color', 'rgb(60, 70, 80)');

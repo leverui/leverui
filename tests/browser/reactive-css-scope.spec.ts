@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import { renderReactiveCssScopeExample } from '../../.storybook/reactive-css-scope-example';
 import type { Box as BoxExport, Button as ButtonExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerParts = {
   Box: typeof BoxExport;
@@ -40,7 +41,8 @@ function markElement(element: Element): void {
 async function verifiesReactiveCssScope({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderServerExample);
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>${scopedCss}</style><div id="hydration-root">${markup}</div>`,
   );
 

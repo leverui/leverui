@@ -5,6 +5,7 @@ import {
   renderSkeletonHydrationTree,
   type SkeletonHydrationComponents,
 } from '../../.storybook/skeleton-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SkeletonHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesSkeletonHydration({ page }: { page: Page }): Promise<void
     () => renderSkeletonHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="skeleton-hydration-root">${markup}</div>`,
   );
   const host = page.locator('#skeleton-hydration-root');

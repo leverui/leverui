@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Sticky as StickyExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Sticky: typeof StickyExport;
@@ -41,7 +42,8 @@ function renderStickyExamples(): string {
 /** Verify default and consumer styles before JavaScript runs. */
 async function verifiesStickyCss({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-sticky { --lui-sticky-top: 21px; }</style>${renderStickyExamples()}`,
   );
   const native = page.locator('#native-sticky');

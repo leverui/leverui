@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.icon {
   @media (min-width: 480px) {
     .lui-icon:not([data-unstyled]) {
       &[data-size-sm='inherit'] {

@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import { render } from '@solidjs/web';
 import './radiomark-overrides.css';
 import { PackedRadiomark } from './radiomark-example';

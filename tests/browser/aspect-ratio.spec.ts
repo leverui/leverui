@@ -4,6 +4,7 @@ import { createComponent } from 'solid-js';
 import { Dynamic, renderToString, type JSX } from '@solidjs/web';
 import type { AspectRatio as RatioExport } from '../../src';
 import type { InvalidRatioChild } from '../../.storybook/aspect-ratio-invalid-example';
+import { setPageContent } from './page-content';
 
 type BrowserInvalidProbe = {
   invalidAspectRatioMessage: (kind: InvalidRatioChild) => string;
@@ -119,7 +120,7 @@ async function verifiesServerRatio({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<div[^>]*\sratio=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const root = page.locator('#server-ratio');
   expectNear((await requiredBox(root)).height, 240);
   await expectFillsParent(root, page.locator('#server-ratio-child'));

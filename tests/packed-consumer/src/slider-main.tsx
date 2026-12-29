@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './slider.css';
 import { render } from '@solidjs/web';
 import { PackedSlider } from './slider-example';

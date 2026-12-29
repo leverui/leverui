@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { enableBrowserClipboard } from '../browser/clipboard-test-setup';
+import { pasteText } from '../browser/paste-text';
 
 const storyIds = [
   'alphanumeric',
@@ -35,19 +37,19 @@ async function verifiesEntry({ page }: { page: Page }): Promise<void> {
   await openStory(page, 'basic');
   const digits = page.locator('[data-pin-input-input]');
   await expect(digits).toHaveCount(4);
-  await digits.nth(0).fill('1');
+  await digits.nth(0).pressSequentially('1');
   await expect(digits.nth(1)).toBeFocused();
-  await digits.nth(1).fill('2');
+  await digits.nth(1).pressSequentially('2');
   await expect(digits.nth(1)).toHaveValue('2');
 
   await openStory(page, 'alphanumeric');
   const letters = page.locator('[data-pin-input-input]');
-  await letters.nth(0).fill('a');
+  await letters.nth(0).pressSequentially('a');
   await expect(letters.nth(0)).toHaveValue('a');
 
   await openStory(page, 'controlled');
   const controlled = page.locator('[data-pin-input-input]');
-  await controlled.nth(0).fill('4');
+  await controlled.nth(0).pressSequentially('4');
   await expect(controlled.nth(0)).toHaveValue('4');
   await expect(controlled.nth(1)).toBeFocused();
 }
@@ -85,7 +87,7 @@ async function verifiesExternalState({ page }: { page: Page }): Promise<void> {
   await openStory(page, 'auto-submit');
   const auto = page.locator('[data-pin-input-input]');
   for (const [index, value] of ['1', '2', '3', '4'].entries()) {
-    await auto.nth(index).fill(value);
+    await auto.nth(index).pressSequentially(value);
   }
   await expect(page.getByText('The form was submitted.')).toBeVisible();
 }
@@ -99,27 +101,26 @@ async function verifiesIntegrations({ page }: { page: Page }): Promise<void> {
   await page.getByRole('button', { name: 'Submit' }).click();
   await expect(page.getByText('Enter all 4 digits.')).toBeVisible();
   const formFields = page.locator('[data-pin-input-input]');
-  await formFields.nth(0).fill('1');
+  await formFields.nth(0).pressSequentially('1');
   await page.getByRole('button', { name: 'Submit' }).click();
   await expect(page.getByText('Enter all 4 digits.')).toHaveCount(0);
   await expect(page.locator('[data-field-root]')).toHaveAttribute('data-invalid');
   for (const [index, value] of ['2', '3', '4'].entries()) {
-    await formFields.nth(index + 1).fill(value);
+    await formFields.nth(index + 1).pressSequentially(value);
   }
   await page.getByRole('button', { name: 'Submit' }).click();
   await expect(page.locator('[data-field-root]')).not.toHaveAttribute('data-invalid');
 
+  await enableBrowserClipboard(page);
   await openStory(page, 'sanitized-value');
   const first = page.locator('[data-pin-input-input]').first();
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.getByRole('button', { name: 'Copy code' }).click();
-  expect(
-    await page.evaluate(
-      /** Confirm the example's copy trigger writes the formatted code. */
-      () => navigator.clipboard.readText(),
-    ),
-  ).toBe('1-2-3-4');
-  await first.press('ControlOrMeta+V');
+  const copied = await page.evaluate(
+    /** Read the formatted code the example's copy trigger wrote. */
+    () => navigator.clipboard.readText(),
+  );
+  expect(copied).toBe('1-2-3-4');
+  await pasteText(page, first, copied);
   await expect(page.locator('[data-pin-input-input]').last()).toHaveValue('4');
   await expect(page.getByText('Dashes are removed before validation.')).toBeVisible();
 }

@@ -75,8 +75,6 @@ HTML attributes, a `ref`, `class`, and `style`.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` before your own stylesheet.
-
 Classes: `.lui-skeleton`, `.lui-skeleton-text` (text wrapper),
 `.lui-skeleton-text__line` (each line).
 

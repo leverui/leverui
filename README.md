@@ -16,11 +16,10 @@ Lever UI requires `solid-js` and `@solidjs/web` `2.0.0` or later.
 
 ## Use
 
-Import the stylesheet once in your application entry, then import components
-from the package root:
+Import components from the package root. Importing a component loads its
+styles, so there is no stylesheet to import:
 
 ```tsx
-import '@leverui/components/styles.css';
 import { Button } from '@leverui/components';
 
 /** Render an action using the default theme. */

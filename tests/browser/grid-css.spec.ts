@@ -7,6 +7,7 @@ import type {
   GridItem as ItemExport,
   SimpleGrid as SimpleGridExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Grid: typeof GridExport;
@@ -57,7 +58,7 @@ async function verifiesGridCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainGrids);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const grid = page.locator('#plain-server-grid');
   const item = page.locator('#plain-server-item');
   await expect(grid).toHaveCSS('display', 'grid');

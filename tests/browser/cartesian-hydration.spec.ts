@@ -5,6 +5,7 @@ import {
   renderCartesianHydrationTree,
   type CartesianHydrationComponents,
 } from '../../.storybook/cartesian-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as CartesianHydrationComponents;
@@ -31,7 +32,8 @@ async function verifyHydration(page: Page, kind: 'area' | 'line'): Promise<void>
     () => renderCartesianHydrationTree(server, kind),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="cartesian-hydration-root">${markup}</div>`,
   );
   const root = page.locator('.lui-cartesian-chart__root');

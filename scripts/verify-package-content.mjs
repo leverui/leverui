@@ -28,6 +28,22 @@ async function verifyDocumentLinks(paths) {
   }
 }
 
+/** Whether the archive holds an export target; a `*` target needs at least one matching file. */
+function hasExportTarget(paths, target) {
+  const [prefix, suffix] = target.slice(2).split('*');
+  if (suffix === undefined) return paths.has(prefix);
+  for (const path of paths) {
+    if (path.startsWith(prefix) && path.endsWith(suffix)) return true;
+  }
+  return false;
+}
+
+/** List every file an export entry can resolve to, through any nesting of conditions. */
+function exportTargets(conditions) {
+  if (typeof conditions === 'string') return [conditions];
+  return Object.values(conditions).flatMap(exportTargets);
+}
+
 /** Check the package archive against its public entrypoints and owned files. */
 async function main() {
   const manifest = JSON.parse(await readFile(join(projectRoot, 'package.json'), 'utf8'));
@@ -48,9 +64,8 @@ async function main() {
   await verifyDocumentLinks(paths);
 
   for (const [entry, conditions] of Object.entries(manifest.exports)) {
-    const targets = typeof conditions === 'string' ? [conditions] : Object.values(conditions);
-    for (const target of targets) {
-      assert.ok(paths.has(target.slice(2)), `${entry} points to unpacked file ${target}`);
+    for (const target of exportTargets(conditions)) {
+      assert.ok(hasExportTarget(paths, target), `${entry} points to unpacked file ${target}`);
     }
   }
   assert.equal(manifest.bin, undefined, 'The package must not ship a CLI.');

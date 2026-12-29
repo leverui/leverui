@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { For as ForExport } from '../../src';
 import { renderForHydrationTree } from '../../.storybook/for-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = { For: typeof ForExport };
 const serverEntry = '../../dist/server/index.js';
@@ -27,7 +28,10 @@ async function verifiesPublishedForHydration({ page }: { page: Page }): Promise<
   expect(markup).toContain('hydrated-for-beta');
   expect(markup).not.toContain('hydrated-for-one');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(`${generateHydrationScript()}<div id="for-hydration-root">${markup}</div>`);
+  await setPageContent(
+    page,
+    `${generateHydrationScript()}<div id="for-hydration-root">${markup}</div>`,
+  );
   const stable = page.getByTestId('for-hydration-stable');
   const fallback = page.getByTestId('for-hydration-fallback');
   const initialAlpha = page.getByTestId('hydrated-for-alpha');

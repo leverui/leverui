@@ -9,6 +9,7 @@ import type { CardBody as CardBodyExport } from '../../src/components/card-body'
 import type { CardFooter as CardFooterExport } from '../../src/components/card-footer';
 import type { CardTitle as CardTitleExport } from '../../src/components/card-title';
 import type { CardDescription as CardDescriptionExport } from '../../src/components/card-description';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const { CardRoot, CardHeader, CardBody, CardFooter, CardTitle, CardDescription } = (await import(
@@ -50,7 +51,7 @@ async function verifiesCardRootCss({ page }: { page: Page }): Promise<void> {
     )
     .join('');
   expect(html).not.toContain('data-lui-private-style-runtime');
-  await page.setContent(`<style>${defaultCss}</style>${html}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${html}`);
   await expect(page.locator('#small-outline')).toHaveCSS('display', 'flex');
   await expect(page.locator('#small-outline')).toHaveCSS('border-top-width', '1px');
   await expect(page.locator('#small-outline')).toHaveCSS('--lui-card-padding', '1rem');
@@ -89,7 +90,7 @@ function renderCompleteCard(): JSX.Element {
 async function verifiesCompleteCardCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderCompleteCard);
   expect(markup).not.toContain('data-lui-private-style-runtime');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('#card-header')).toHaveCSS('padding-top', '24px');
   await expect(page.locator('#card-header')).toHaveCSS('gap', '6px');
   await expect(page.locator('#card-body')).toHaveCSS('flex-grow', '1');
@@ -129,7 +130,7 @@ async function verifiesResponsiveCardCss({ page }: { page: Page }): Promise<void
   expect(markup).toContain('data-size-2xl="lg"');
   expect(markup).toContain('data-variant-2xl="subtle"');
   expect(markup).not.toContain('data-lui-private-style-runtime');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const card = page.locator('#responsive-card');
   for (const [width, padding, background] of [
     [400, '1rem', 'rgb(255, 255, 255)'],
@@ -182,7 +183,7 @@ function renderNestedCards(): JSX.Element {
 async function verifiesNestedCardCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderNestedCards);
   expect(markup).not.toContain('data-lui-private-style-runtime');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('#outer-title')).toHaveCSS('font-size', '16px');
   await expect(page.locator('#inner-title')).toHaveCSS('font-size', '18px');
 }

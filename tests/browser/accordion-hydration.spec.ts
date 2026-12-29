@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { AccordionHydrationComponents } from '../../.storybook/accordion-hydration-tree';
 import { renderAccordionHydrationTree } from '../../.storybook/accordion-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as AccordionHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesHydration(page: Page, initiallyOpen: boolean): Promise<vo
     () => renderAccordionHydrationTree(components, initiallyOpen),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="accordion-hydration-root">${markup}</div>`,
   );
   const trigger = page.getByTestId('hydrated-accordion-trigger');

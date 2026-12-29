@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Image as ImageExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Image: typeof ImageExport;
@@ -123,7 +124,8 @@ async function verifiesServerImage({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<img[^>]*\s(?:fit|align|htmlWidth|htmlHeight)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.server-image-width { width: 100px; } @media (min-width: 48rem) { .server-image-width { width: 180px; } }</style>${markup}`,
   );
   const image = page.locator('#server-image');

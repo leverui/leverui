@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import { renderScopedHydrationTree } from '../../.storybook/scoped-hydration-tree';
 import type { Box as BoxExport, Theme as ThemeExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Box: typeof BoxExport;
@@ -40,7 +41,8 @@ function markBeforeHydration(element: Element): void {
 async function verifiesScopeHydration({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderScopedExample);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>${fixtureCss}</style><div id="hydration-root">${markup}</div>`,
   );
 

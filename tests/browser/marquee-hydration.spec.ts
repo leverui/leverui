@@ -5,6 +5,7 @@ import {
   renderMarqueeHydrationTree,
   type MarqueeHydrationComponents,
 } from '../../.storybook/marquee-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as MarqueeHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesMarqueeHydration({ page }: { page: Page }): Promise<void>
     () => renderMarqueeHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="marquee-hydration-root">${markup}</div>`,
   );
   const root = page.locator('[data-marquee-root]');

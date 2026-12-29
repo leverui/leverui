@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 const rendererPath = fileURLToPath(
@@ -30,7 +31,8 @@ async function verifiesLinkHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('hydrated-overlay-link');
   expect(markup).toContain('data-variant="plain"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="link-hydration-root">${markup}</div>`,
   );
   const ids = [

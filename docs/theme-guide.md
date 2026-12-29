@@ -1,14 +1,34 @@
 # Customize Lever UI with CSS
 
-Themes are plain CSS, so there are no types to generate. Import the default
-styles before your own stylesheet.
+To change how Lever UI looks, override its CSS variables and classes in a CSS
+file. The variables start with `--lui-` and the classes start with `.lui-`. For
+example:
+
+```css
+/* theme.css */
+:root {
+  --lui-radii-md: 0.75rem;
+}
+
+.lui-button {
+  border-radius: 0;
+}
+```
+
+Import the file in the app entry. Any file name works.
 
 ```tsx
-import '@leverui/components/styles.css';
 import './theme.css';
 ```
 
-Set `--lui-*` variables on `:root` in `theme.css` to change the whole app.
+No other stylesheet import is needed. Lever UI's own styles load when a
+component is imported, and a rule in `theme.css` overrides them. It does not
+matter whether the app imports `theme.css` before or after the components. See
+[Component styles](component-styles.md#custom-css).
+
+## Change the whole app
+
+Set `--lui-*` variables on `:root`:
 
 ```css
 :root {
@@ -18,7 +38,12 @@ Set `--lui-*` variables on `:root` in `theme.css` to change the whole app.
 }
 ```
 
-Give a `Theme` a class to theme one section.
+[Theme variables](theme-variables/README.md) lists every variable.
+
+## Change one section
+
+Wrap the section in `Theme`, give it a class, and set the variables on that
+class:
 
 ```tsx
 import { Button, Theme } from '@leverui/components';
@@ -43,14 +68,19 @@ import { Button, Theme } from '@leverui/components';
 }
 ```
 
-- `appearance="light"` keeps the section light when the app goes dark. A
-  `Theme` without `appearance` inherits the surrounding mode.
-- The overrides are fixed colors. They do not adapt to the mode.
-- To change a section's background, set a semantic variable such as
-  `--lui-colors-bg`. Changing a scale color does not replace it.
-- `blue-solid` and `blue-subtle` restyle the Button variants.
+| In the example             | What it does                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| `appearance="light"`       | Keeps the section light when the app is dark. Leave it out to follow the app's mode. |
+| `--lui-colors-bg`          | Sets the section's background.                                                       |
+| `--lui-colors-fg`          | Sets the section's text color.                                                       |
+| `--lui-colors-blue-solid`  | Colors the solid blue Button.                                                        |
+| `--lui-colors-blue-subtle` | Colors the subtle blue Button.                                                       |
 
-## Component CSS hooks
+The colors in the example are fixed. They stay the same in light and dark mode.
+
+## Change one component
+
+Add a `class` to the component and write CSS for it:
 
 ```tsx
 import { Box } from '@leverui/components';
@@ -64,22 +94,24 @@ import { Box } from '@leverui/components';
 }
 ```
 
-Set `--lui-tabs-indicator-bg`, `--lui-tabs-indicator-shadow`, and
-`--lui-tabs-trigger-radius` on the Tabs root to restyle its indicator.
-`--lui-private-*` variables are not public.
+For a new variant, add a class in the same way and write the CSS for each of
+its states. [Button](components/button.md) has an example.
 
-Check root and nested overrides in light and dark modes. For a new variant,
-add your own class with CSS for its states and breakpoints.
+Some components have variables of their own. For example, set these on the Tabs
+root to restyle its indicator:
 
-### Part classes and attributes
+| Variable                      | Sets                               |
+| ----------------------------- | ---------------------------------- |
+| `--lui-tabs-indicator-bg`     | The indicator's background.        |
+| `--lui-tabs-indicator-shadow` | The indicator's shadow.            |
+| `--lui-tabs-trigger-radius`   | The corner radius of each trigger. |
+
+Do not set `--lui-private-*` variables. They are internal.
+
+## Change one part
 
 Every part has a class named after its component and part, such as
-`.lui-popover__trigger`. Style parts with these classes.
-
-Every part also has a `data-` attribute with the same name, such as
-`data-popover-trigger`. Its value is an id that ties the part to its component.
-Only parts that another part points to, such as a trigger and its content, get
-an `id`. Pass `id` to a part when you need one.
+`.lui-popover__trigger`:
 
 ```css
 .lui-popover__trigger[data-state='open'] {
@@ -87,12 +119,15 @@ an `id`. Pass `id` to a part when you need one.
 }
 ```
 
+Every part also has a `data-` attribute with the same name, such as
+`data-popover-trigger`.
+
+A part has an `id` only when another part points to it, as a tab's content
+points to its trigger. Pass `id` to a part that needs one.
+
 ## Put a popup above other content
 
-A popup's `z-index` goes on the element that positions it, not on its content.
-For Popover, Menu, Select, Combobox, HoverCard, Tooltip, DatePicker, and
-ColorPicker, set it on `.lui-<component>__positioner`. For toasts, set it
-on `.lui-toast__toaster`.
+Set `z-index` on the element that positions the popup, not on its content:
 
 ```css
 .lui-menu__positioner {
@@ -100,6 +135,14 @@ on `.lui-toast__toaster`.
 }
 ```
 
-Positioners, and the dialog and drawer backdrops, stack at
-`calc(<layer z-index> + var(--layer-index))`, so a popup opened from another
-popup lands above it.
+| Popup       | Selector                        |
+| ----------- | ------------------------------- |
+| Popover     | `.lui-popover__positioner`      |
+| Menu        | `.lui-menu__positioner`         |
+| Select      | `.lui-select__positioner`       |
+| Combobox    | `.lui-combobox__positioner`     |
+| HoverCard   | `.lui-hoverCard__positioner`    |
+| Tooltip     | `.lui-tooltip__positioner`      |
+| DatePicker  | `.lui-date-picker__positioner`  |
+| ColorPicker | `.lui-color-picker__positioner` |
+| Toast       | `.lui-toast__toaster`           |

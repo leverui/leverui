@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.native-select {
   .lui-native-select__root:not([data-unstyled]) {
     height: fit-content;
     display: flex;

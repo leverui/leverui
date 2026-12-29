@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.date-input {
   .lui-date-input__root:not([data-unstyled])[data-variant='outline'] {
     --lui-private-date-input-background: transparent;
     --lui-private-date-input-border-width: 1px;

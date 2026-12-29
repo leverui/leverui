@@ -6,6 +6,7 @@ import type {
   SpinnerPropsProvider as SpinnerPropsProviderExport,
 } from '../../src';
 import { renderSpinnerHydrationTree } from '../../.storybook/spinner-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Spinner: typeof SpinnerExport;
@@ -32,7 +33,8 @@ async function verifiesSpinnerHydration({ page }: { page: Page }): Promise<void>
     () => renderSpinnerHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="spinner-hydration-root">${markup}</div>`,
   );
   const spinner = page.locator('#hydrated-spinner');

@@ -5,6 +5,7 @@ import {
   renderHighlightHydrationTree,
   type HighlightHydrationComponents,
 } from '../../.storybook/highlight-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 /** The emitted server entry must expose the source-typed components below. */
@@ -29,7 +30,8 @@ async function verifiesHighlightHydration({ page }: { page: Page }): Promise<voi
   expect(markup).toContain('lui-mark');
   expect(markup.match(/<mark\b/g)).toHaveLength(1);
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.lui-mark{outline:2px solid rgb(1, 2, 3)}</style><div id="highlight-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#highlight-hydration-root');

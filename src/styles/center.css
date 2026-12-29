@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.center {
   .lui-center:not([data-unstyled]) {
     display: flex;
     align-items: var(--lui-center-align, center);

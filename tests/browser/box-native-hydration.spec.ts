@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { Box as BoxExport, BoxProps } from '../../src';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const { Box } = (await import(serverEntry)) as { Box: typeof BoxExport };
@@ -30,7 +31,8 @@ async function verifiesNativeBoxHydration({ page }: { page: Page }): Promise<voi
       }),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.consumer-native-box{padding:13px}</style><div id="box-native-hydration-root">${markup}</div>`,
   );
   const box = page.locator('#native-hydrated-box');

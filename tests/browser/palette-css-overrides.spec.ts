@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Button as ButtonExport, Theme as ThemeExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Button: typeof ButtonExport;
@@ -49,7 +50,7 @@ async function verifiesPaletteOverrides({ page }: { page: Page }): Promise<void>
     .brand-scope { --lui-colors-blue-solid: rgb(140, 60, 70); }
   `;
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${overrides}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${overrides}</style>${markup}`);
 
   await expect(page.locator('#default-button')).toHaveCSS('background-color', 'rgb(37, 99, 235)');
   await expect(page.locator('#direct-button')).toHaveCSS('background-color', 'rgb(98, 84, 199)');

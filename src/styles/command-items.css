@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.command {
   .lui-command__item:not([data-unstyled]) {
     position: relative;
     user-select: none;

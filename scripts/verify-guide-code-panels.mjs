@@ -4,56 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readGuidePanels } from './guide-code-panel-reader.mjs';
+import { consumerEntry, importedPackages, writePanel } from './guide-panel-consumer.mjs';
 import { withPackedPreview } from './packed-consumer-preview.mjs';
 import { installConsumer, prepareConsumer, run, runTypecheck } from './packed-consumer-setup.mjs';
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
 const slugs = process.argv.slice(2);
-const providedPackages = new Set(['@leverui/components', 'solid-js']);
-/** The app-entry import that loads the package styles once; examples do not repeat it. */
-const packageStylesheetImport = "import '@leverui/components/styles.css';";
-
-/** List the third-party packages that the copied examples import. */
-function importedPackages(panels) {
-  const source = panels
-    .flat(2)
-    .map(
-      /** Read one displayed file's source text. */
-      (file) => file.source,
-    )
-    .join('\n');
-  const names = [...source.matchAll(/(?:from |import\(|import )'([^.'][^']*)'/g)].map(
-    /** Reduce an import specifier to its package name, keeping a scope when present. */
-    (match) =>
-      match[1]
-        .split('/')
-        .slice(0, match[1].startsWith('@') ? 2 : 1)
-        .join('/'),
-  );
-  return [...new Set(names)].filter(
-    /** Keep packages that the consumer project does not already provide. */
-    (name) => !providedPackages.has(name),
-  );
-}
-
-/** Find the component a copied example exports for mounting. */
-function exportedComponent(source, location) {
-  const match = source.match(/export (?:default )?function (\w+)/);
-  assert.ok(match, `${location} must export a component.`);
-  return match[1];
-}
-
-/** Write one example's displayed source and return how the entry should mount it. */
-async function writePanel(directory, slug, index, files) {
-  const folder = `guide/${slug}/${index}`;
-  const [example] = files;
-  assert.ok(example, `${slug} ${index} has no code.`);
-  await mkdir(join(directory, 'src', folder), { recursive: true });
-  await writeFile(join(directory, 'src', folder, 'example.tsx'), `${example.source}\n`);
-  const name = exportedComponent(example.source, `${slug} ${index}`);
-  return { id: `${slug}-${index}`, folder, name, file: 'example.tsx' };
-}
-
 /** Copy complete programs from the guide so they are compiled but not mounted. */
 async function writeGuideFences(directory, slug) {
   const guide = await readFile(join(projectDirectory, `docs/components/${slug}.md`), 'utf8');
@@ -66,32 +22,6 @@ async function writeGuideFences(directory, slug) {
     await mkdir(folder, { recursive: true });
     await writeFile(join(folder, 'example.tsx'), `${match[1]}\n`);
   }
-}
-
-/** Build the app entry: import the package stylesheet once, then mount each example. */
-function consumerEntry(mounts) {
-  const imports = mounts.map(
-    /** Alias each copied component to a unique local name. */
-    (mount, index) =>
-      `import { ${mount.name} as Example${index} } from './${mount.folder}/${mount.file.replace(/\.tsx?$/, '')}';`,
-  );
-  const sections = mounts.map(
-    /** Give each example a selector the browser check can target. */
-    (mount, index) => `<section data-guide="${mount.id}"><Example${index} /></section>`,
-  );
-  return `${packageStylesheetImport}
-import { render } from '@solidjs/web';
-${imports.join('\n')}
-
-/** Render each copied example in a standalone Solid app. */
-function GuideExamples() {
-  return <main>${sections.join('')}</main>;
-}
-
-const target = document.getElementById('app');
-if (!target) throw new Error('Missing guide consumer mount point.');
-render(GuideExamples, target);
-`;
 }
 
 /** Add any extra packages the examples import. */
@@ -115,7 +45,8 @@ async function verifyConsumer(page, mounts) {
     /** Keep runtime failures for the final assertion. */
     (error) => errors.push(error.message),
   );
-  await page.locator('[data-guide]').first().waitFor();
+  // An example can have no height, such as an absolutely placed one, so wait for it to exist.
+  await page.locator('[data-guide]').first().waitFor({ state: 'attached' });
   await page.waitForTimeout(800);
   assert.equal(await page.locator('[data-guide]').count(), mounts.length);
   const empty = await page.locator('[data-guide]').evaluateAll(

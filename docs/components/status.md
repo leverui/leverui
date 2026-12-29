@@ -118,7 +118,7 @@ Also takes `class`, `style`, standard HTML attributes, and a callback `ref`.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css`, then style `.lui-status__root` and
+Style `.lui-status__root` and
 `.lui-status__indicator`. These class names will not change.
 
 Root attributes: `data-size`, `data-size-sm` through `data-size-2xl` for sizes

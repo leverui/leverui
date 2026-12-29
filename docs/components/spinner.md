@@ -12,8 +12,6 @@ import { Spinner } from '@leverui/components';
 
 ## Guides
 
-Import `@leverui/components/styles.css` once in your app.
-
 `size` is responsive. `colorPalette` sets the
 `--lui-colors-color-palette-*` variables on the spinner, for use in a class
 or in `style`. Change the color and speed in your own class. Set

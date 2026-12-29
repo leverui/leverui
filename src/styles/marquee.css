@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.marquee {
   .lui-marquee__root:not([data-unstyled]) {
     position: relative;
     width: 100%;

@@ -5,6 +5,7 @@ import {
   renderShowHydrationTree,
   type ShowHydrationOptions,
 } from '../../.storybook/show-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = { Show: typeof ShowExport };
 const serverEntry = '../../dist/server/index.js';
@@ -17,7 +18,8 @@ async function mountServerTree(page: Page, options: ShowHydrationOptions): Promi
     () => renderShowHydrationTree(server.Show, options),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<div id="show-hydration-root">${markup}</div>`,
   );
   return markup;

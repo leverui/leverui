@@ -51,8 +51,10 @@ async function verifiesNumericState({ page }: { page: Page }): Promise<void> {
   await expect(numberFields(page)).toHaveValue('5');
 
   await openStory(page, 'min-max');
-  await numberFields(page).fill('100');
-  await numberFields(page).press('Tab');
+  await numberFields(page).press('ControlOrMeta+a');
+  await numberFields(page).pressSequentially('100');
+  await expect(numberFields(page)).toHaveValue('100');
+  await numberFields(page).blur();
   await expect(numberFields(page)).toHaveValue('50');
 
   await openStory(page, 'disabled');

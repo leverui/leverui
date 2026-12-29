@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import { renderConsumerSpacingExample } from '../../.storybook/consumer-spacing-example';
 import type { Box as BoxExport } from '../../src';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as { Box: typeof BoxExport };
@@ -38,7 +39,8 @@ async function verifiesConsumerSpacingHydration({ page }: { page: Page }): Promi
   expect(markup).toContain('consumer-spacing-compact');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
   await expect(page.getByTestId('hydration-host')).toBeVisible();
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>${consumerCss}</style><div id="hydration-root">${markup}</div>`,
   );
 

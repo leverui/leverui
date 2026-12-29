@@ -19,12 +19,21 @@ add this rule once. An icon with its own `size` keeps it. Components that size
 their own icons, such as `Button`, still do.
 
 ```css
+/* icons.css */
 @layer lui.base {
   :where(.lucide[width='24'][height='24']) {
     width: 1em;
     height: 1em;
   }
 }
+```
+
+Import the layer order before `icons.css`, because its rule is inside a Lever
+UI layer. See [Component styles](../component-styles.md#custom-css).
+
+```tsx
+import '@leverui/components/styles/layers.css';
+import './icons.css';
 ```
 
 To size and color an icon component, render `Icon` as a `span` around it. The
@@ -57,7 +66,7 @@ size it. Named sizes are 12, 16, 20, 24, 28, and 32 pixels in the default
 theme. `size` is never passed as a native `size` attribute. Responsive: pass an
 object keyed by breakpoint or an array.
 
-Import `@leverui/components/styles.css` once. Restyle with `class` or `style`,
+Restyle with `class` or `style`,
 target `.lui-icon`, or set `--lui-icon-size` on a named size. No
 `!important` needed. The SVG `color` attribute takes a CSS color, not a token
 name such as `red.500`. Use `var(--lui-colors-red-500)` in CSS.

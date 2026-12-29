@@ -111,8 +111,6 @@ picture.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` before your own CSS.
-
 Variables, for a whole theme or one root:
 `--lui-empty-state-padding-inline`, `--lui-empty-state-padding-block`,
 `--lui-empty-state-gap`, `--lui-empty-state-indicator-size`,

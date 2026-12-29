@@ -6,6 +6,7 @@ import {
   renderSpanCssHydrationTree,
   type SpanCssHydrationComponents,
 } from '../../.storybook/span-css-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SpanCssHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesSpanCssHydration({ page }: { page: Page }): Promise<void>
   );
   expect(markup).toContain('lui-span');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>${consumerCss}</style><div id="span-css-hydration-root">${markup}</div>`,
   );
   const span = page.locator('#hydrated-css-span');
@@ -71,7 +73,8 @@ async function verifiesScriptFreeSpan({ page }: { page: Page }): Promise<void> {
   );
   expect(markup).toContain('lui-span');
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-inline{font-weight:700}</style>${markup}`,
   );
   const span = page.locator('#script-free-span');

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -26,7 +27,8 @@ async function verifiesDateInputHydration({ page }: { page: Page }): Promise<voi
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="date-input-hydration-root">${markup}</div>`,
   );
   const host = page.locator('#date-input-hydration-root');

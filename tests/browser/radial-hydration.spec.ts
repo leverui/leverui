@@ -3,6 +3,7 @@ import { generateHydrationScript, renderToString } from '@solidjs/web';
 import { expect, test, type Page } from '@playwright/test';
 import type { RadialHydrationComponents } from '../../.storybook/radial-hydration-tree';
 import { renderRadialHydrationTree } from '../../.storybook/radial-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as RadialHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesPublishedRadialHydration({ page }: { page: Page }): Promi
       ),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="radial-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#radial-hydration-root');

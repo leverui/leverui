@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Float as FloatExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Float: typeof FloatExport;
@@ -168,7 +169,8 @@ async function verifiesServerFloat({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/\s(?:placement|offset|offsetX|offsetY|css)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
   await page.setViewportSize({ width: 600, height: 700 });
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><div id="server-float-parent" style="position:relative;width:200px;height:120px">${markup}</div>`,
   );
   const parent = page.locator('#server-float-parent');

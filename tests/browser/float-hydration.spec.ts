@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { FloatHydrationComponents } from '../../.storybook/float-hydration-tree';
 import { renderFloatHydrationTree } from '../../.storybook/float-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as FloatHydrationComponents;
@@ -32,7 +33,8 @@ async function verifiesFloatHydration({ page }: { page: Page }): Promise<void> {
     () => renderFloatHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="float-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-float');

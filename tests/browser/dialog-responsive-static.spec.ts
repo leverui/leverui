@@ -3,6 +3,7 @@ import { expect, test, type Browser } from '@playwright/test';
 import { renderToString } from '@solidjs/web';
 import type { DialogHydrationComponents } from '../../.storybook/dialog-hydration-tree';
 import { renderDialogHydrationTree } from '../../.storybook/dialog-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as DialogHydrationComponents;
@@ -20,7 +21,7 @@ async function verifiesStaticResponsiveDialog({ browser }: { browser: Browser })
       /** Keep the authored size attributes on initially visible server content. */
       () => renderDialogHydrationTree(components, true, { mdDown: 'full', md: 'lg' }),
     );
-    await page.setContent(`<style>${stylesheet}</style><div>${markup}</div>`);
+    await setPageContent(page, `<style>${stylesheet}</style><div>${markup}</div>`);
     const content = page.getByTestId('hydrated-dialog-content');
     await expect(content).toBeVisible();
     await expect(content).toHaveAttribute('data-size-md-down', 'full');

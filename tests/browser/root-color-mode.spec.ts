@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Box as BoxExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Box: typeof BoxExport;
@@ -45,7 +46,7 @@ function setLightMode(): void {
 async function verifiesRootMode({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderModeExample);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
 
   const box = page.getByTestId('mode-box');
   await page.evaluate(clearRootMode);

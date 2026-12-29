@@ -65,8 +65,25 @@ function rejectsPrimitiveComponent() {
   );
 }
 
+/** Box's own stylesheets pass, and another component's stylesheet fails. */
+function rejectsOtherStylesheets() {
+  /** Locate one package stylesheet. */
+  const stylesheet = (name) => `${packageRoot}/dist/styles/${name}.css`;
+  const own = ['layers', 'shared', 'box'].map(stylesheet);
+  assert.doesNotThrow(
+    /** Check the stylesheets that Box imports. */
+    () => assertBoxOnlyModules([...boxModules, ...own], packageRoot),
+  );
+  assert.throws(
+    /** Check a stylesheet of an unused component. */
+    () => assertBoxOnlyModules([...boxModules, ...own, stylesheet('button')], packageRoot),
+    /another component's styles/,
+  );
+}
+
 test('allows Box and static Zag modules', acceptsStaticModules);
 test('requires the Box browser module', rejectsMissingBox);
 test('rejects every other Lever UI component', rejectsUnusedComponent);
 test('rejects alternate Zag interaction files', rejectsOtherZagCode);
 test('rejects interaction primitives', rejectsPrimitiveComponent);
+test("rejects other components' stylesheets", rejectsOtherStylesheets);

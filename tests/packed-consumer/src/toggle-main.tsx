@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './toggle.css';
 import { render } from '@solidjs/web';
 import { PackedToggle } from './toggle-example';

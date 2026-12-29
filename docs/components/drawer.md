@@ -99,7 +99,7 @@ ends there.
 
 ## Customize with CSS
 
-Load the [package stylesheet](../getting-started.md) first. The root takes only
+The root takes only
 the listed `size`, `placement`, and `contained` values, plus `unstyled`. It
 does not take a recipe object.
 

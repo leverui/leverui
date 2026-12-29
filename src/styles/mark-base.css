@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.mark {
   .lui-mark:not([data-unstyled], [data-lui-private-style-runtime]) {
     background-color: var(--lui-private-mark-background, transparent);
     color: var(--lui-private-mark-color, inherit);

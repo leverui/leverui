@@ -6,6 +6,7 @@ import type { CardRoot as CardRootExport } from '../../src/components/card-root'
 import type { CardRootProps } from '../../src/components/card-props';
 import type { CardTitle as CardTitleExport } from '../../src/components/card-title';
 import type { CardBody as CardBodyExport } from '../../src/components/card-body';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const { CardRoot, CardTitle, CardBody } = (await import(serverEntry)) as {
@@ -50,7 +51,7 @@ async function verifiesResponsiveCardCss({ page }: { page: Page }): Promise<void
   );
   expect(markup).toContain('data-variant-2xl="subtle"');
   expect(markup).not.toContain('data-lui-private-style-runtime');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const complete = page.locator('#complete-card');
   const sparse = page.locator('#sparse-card');
   for (const [width, border] of [

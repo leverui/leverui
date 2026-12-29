@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Button as ButtonExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Button: typeof ButtonExport;
@@ -111,7 +112,7 @@ async function verifiesServerButton({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<style[^>]*>[^<]+<\/style>/);
   expect(markup).not.toMatch(/<button[^>]*\s(?:variant|size)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const button = page.locator('#server-button');
   await expect(button).toHaveCSS('height', '44px');
   await expect(button).toHaveCSS('border-width', '1px');
@@ -137,7 +138,7 @@ async function verifiesNativeStyleContract({ page }: { page: Page }): Promise<vo
       }),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const button = page.getByRole('button', { name: 'Native action' });
   await expect(button).toHaveClass(/lui-button/);
   await expect(button).toHaveClass(/consumer-native-button/);

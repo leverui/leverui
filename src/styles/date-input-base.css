@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.date-input {
   .lui-date-input__root:not([data-unstyled]) {
     display: flex;
     flex-direction: column;

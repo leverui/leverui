@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { SimpleGridHydrationComponents } from '../../.storybook/simple-grid-hydration-tree';
 import { renderSimpleGridHydrationTree } from '../../.storybook/simple-grid-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SimpleGridHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesSimpleGridHydration({ page }: { page: Page }): Promise<vo
     () => renderSimpleGridHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="simple-grid-hydration-root">${markup}</div>`,
   );
   const grid = page.locator('#hydrated-simple-grid');

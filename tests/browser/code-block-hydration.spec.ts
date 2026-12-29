@@ -5,6 +5,7 @@ import {
   renderCodeBlockHydrationTree,
   type CodeBlockHydrationComponents,
 } from '../../.storybook/code-block-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as CodeBlockHydrationComponents;
@@ -27,7 +28,8 @@ async function verifiesCodeBlockHydration({ page }: { page: Page }): Promise<voi
     () => renderCodeBlockHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>#hydrated-custom-code-block { --lui-code-block-radius: 23px; }</style><div id="code-block-hydration-root">${markup}</div>`,
   );
   const code = page.locator('#hydrated-code-block-code');

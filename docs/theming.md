@@ -1,10 +1,10 @@
 # Lever UI theming
 
-Lever UI ships its default presentation in authored CSS. Import the package
-stylesheet once, then import application CSS for token and component overrides:
+Lever UI ships its default presentation in authored CSS. Importing a component
+loads its styles, so import only application CSS for token and component
+overrides:
 
 ```tsx
-import '@leverui/components/styles.css';
 import './theme.css';
 import { Button } from '@leverui/components';
 
@@ -19,8 +19,8 @@ See the [consumer theme guide](theme-guide.md) for a complete example.
 
 Foundation tokens use `--lui-*` names. A token such as
 `--lui-colors-blue-500` can be overridden at the root; semantic roles such
-as `--lui-colors-bg` describe how components use those values. Import your
-CSS after the package stylesheet:
+as `--lui-colors-bg` describe how components use those values. Set them in
+the app's CSS:
 
 ```css
 :root {
@@ -83,11 +83,16 @@ semantic values. See [scoped CSS themes](custom-systems.md) for examples.
 
 ## Component hooks and cascade
 
-The stylesheet uses named layers in this order:
+The styles use named layers in this order:
 
 ```css
 @layer lui.reset, lui.base, lui.tokens, lui.recipes, lui.utilities;
 ```
+
+Inside `lui.recipes`, each component has its own layer, such as
+`lui.recipes.button`. The layers have one fixed order. When two components
+style the same element, the component later in that order wins. See
+[Component styles](component-styles.md#layers).
 
 The stylesheet has no page-wide rules. It does not reset, color, or set fonts on
 `html`, `body`, or your own elements. The `reset` layer applies only to elements
@@ -112,8 +117,8 @@ container queries cover responsive choices; see [responsive styles](responsive-s
 
 ## Server rendering
 
-The package stylesheet supplies defaults before JavaScript runs. Render the
-same Solid component tree on the server and client, include the stylesheet in
-the client build, and hydrate the server markup. No provider style cache or
+The component styles supply defaults before JavaScript runs. Render the
+same Solid component tree on the server and client, and hydrate the server
+markup. No provider style cache or
 runtime presentation tags are required. See [server rendering](server-rendering.md)
 for the application setup and [theme guide](theme-guide.md) for override order.

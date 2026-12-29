@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { WrapHydrationComponents } from '../../.storybook/wrap-hydration-tree';
 import { renderWrapHydrationTree } from '../../.storybook/wrap-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as WrapHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesWrapHydration({ page }: { page: Page }): Promise<void> {
     () => renderWrapHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="wrap-hydration-root">${markup}</div>`,
   );
   const wrap = page.locator('#hydrated-wrap');

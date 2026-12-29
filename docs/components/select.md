@@ -137,7 +137,7 @@ work.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once, before your own CSS. Built in:
+Built in:
 `size="xs" | "sm" | "md" | "lg"` and `variant="outline" | "subtle" | "ghost"`,
 both responsive. The root and its parts have `data-size` and `data-variant`
 attributes, plus attributes for interaction states. The trigger fills its width

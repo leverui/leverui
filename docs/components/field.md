@@ -91,10 +91,9 @@ the nearest field's state with `Field.Context` or `useFieldContext`.
 
 ## Customize with CSS
 
-Load the [package stylesheet](../getting-started.md) first. Classes:
+Classes:
 `.lui-field__root`, `__label`, `__helperText`, `__errorText`,
-`__requiredIndicator`. Or add your own class to a part and style it after the
-Lever UI stylesheet.
+`__requiredIndicator`. Or add your own class to a part and style it.
 
 `--lui-field-label-width` sets the label column width in a horizontal
 field. Default: `80px`.

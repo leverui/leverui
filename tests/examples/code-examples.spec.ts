@@ -22,7 +22,9 @@ async function verifiesCodeTables({ page }: { page: Page }): Promise<void> {
     await expect(page.locator('#storybook-root .lui-code').first()).toContainText('Lever UI v3!');
     if (id === 'variant-matrix') {
       await expect(page.locator('#storybook-root .lui-code').first()).toHaveCSS('height', '32px');
-      await expect(page.locator('#storybook-root tbody tr').first()).toHaveCSS('height', '70px');
+      // Browsers place the baseline-aligned row within half a pixel of each other.
+      const row = await page.locator('#storybook-root tbody tr').first().boundingBox();
+      expect(Math.abs((row?.height ?? 0) - 70)).toBeLessThanOrEqual(0.5);
     }
   }
 }

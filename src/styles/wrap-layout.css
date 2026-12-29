@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.wrap {
   .lui-wrap:not([data-unstyled]) {
     display: flex;
     flex-wrap: wrap;

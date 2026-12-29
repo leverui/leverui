@@ -109,9 +109,9 @@ export function ClipboardWithLink(): JSX.Element {
     <Clipboard.Root value="https://leverui.com">
       <Clipboard.Trigger
         asChild={
-          /** Keep the trigger's keyboard and copy behavior on the span. */
+          /** Render a real button so the keyboard can focus and activate it. */
           (getProps) => (
-            <Link as="span" {...getProps()} class="clipboard-example-link">
+            <Link as="button" {...getProps()} class="clipboard-example-link">
               <Clipboard.Indicator />
               <Clipboard.ValueText />
             </Link>

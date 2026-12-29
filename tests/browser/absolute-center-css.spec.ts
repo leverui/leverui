@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { AbsoluteCenter as CenterExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   AbsoluteCenter: typeof CenterExport;
@@ -58,7 +59,8 @@ async function verifiesAuthoredAbsoluteCenter({ page }: { page: Page }): Promise
   const nestedLtr = `<div dir="rtl"><div class="frame" id="nested-ltr-frame" dir="ltr">${renderCenter('horizontal', 'nested-ltr')}</div></div>`;
   const markup = `${frames}${nestedLtr}<div class="frame" id="unstyled-frame">${renderCenter('both', 'unstyled', true)}</div>`;
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}.frame{position:relative;width:200px;height:100px}.lui-absolute-center{width:40px;height:20px}</style>${markup}`,
   );
   for (const id of ['both', 'horizontal', 'rtl-both', 'rtl-horizontal', 'nested-ltr']) {

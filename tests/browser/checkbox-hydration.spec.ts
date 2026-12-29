@@ -12,6 +12,7 @@ import type {
   useCheckbox as UseCheckboxExport,
 } from '../../src';
 import { renderCheckboxHydrationTree } from '../../.storybook/checkbox-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   CheckboxControl: typeof ControlExport;
@@ -63,7 +64,8 @@ async function verifiesCheckboxHydration({ page }: { page: Page }): Promise<void
     () => renderCheckboxHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="checkbox-hydration-root">${markup}</div>`,
   );
   const updatesInput = page.getByRole('checkbox', { name: 'Hydrated updates' });

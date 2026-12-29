@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './launch-browser.mjs';
 
 /** Reserve an available localhost port for one isolated preview process. */
 async function availablePort() {
@@ -51,7 +51,7 @@ export async function withPackedPreview(directory, path, verify, beforeNavigatio
   );
   try {
     await waitForPreview(preview, url);
-    const browser = await chromium.launch();
+    const browser = await launchBrowser();
     try {
       const page = await browser.newPage();
       const errors = [];

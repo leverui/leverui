@@ -5,6 +5,7 @@ import {
   renderMarkHydrationTree,
   type MarkHydrationComponents,
 } from '../../.storybook/mark-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 /** The published server entry must expose the source-typed Mark components. */
@@ -31,7 +32,8 @@ async function verifiesMarkHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<mark[^>]*\svariant=/);
   await page.setViewportSize({ width: 600, height: 800 });
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.lui-mark{outline:2px solid rgb(1, 2, 3)}</style><div id="mark-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#mark-hydration-root');

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 const rendererPath = fileURLToPath(
@@ -31,7 +32,8 @@ async function verifiesKbdHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('data-size="sm"');
   await page.setViewportSize({ width: 600, height: 720 });
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="kbd-hydration-root">${markup}</div>`,
   );
   const local = page.locator('#hydrated-key');

@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import { render } from '@solidjs/web';
 import { PackedAlert } from './alert-example';
 

@@ -61,11 +61,16 @@ async function verifiesPreviewAndPaste({ page }: { page: Page }): Promise<void> 
 
   await openStory(page, 'paste-event');
   await page.getByPlaceholder('Paste image here...').evaluate(
-    /** Send a real ClipboardEvent with one image file to the input. */
+    /** Send a ClipboardEvent with one image file to the input. */
     (input) => {
       const transfer = new DataTransfer();
       transfer.items.add(new File(['image'], 'pasted.png', { type: 'image/png' }));
-      input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true }));
+      const paste = new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true });
+      // Firefox empties the files of a script-made paste event, so attach them directly.
+      if (paste.clipboardData?.files.length !== 1) {
+        Object.defineProperty(paste, 'clipboardData', { value: transfer });
+      }
+      input.dispatchEvent(paste);
     },
   );
   await expect(page.locator('[data-file-upload-item-preview-image]')).toBeVisible();

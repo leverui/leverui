@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.radiomark {
   .lui-radiomark:not([data-unstyled]) {
     &[data-variant='solid'] {
       --lui-private-radiomark-border: var(--lui-colors-border-emphasized);

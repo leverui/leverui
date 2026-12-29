@@ -75,9 +75,6 @@ With more than one pagination on a page, give each its own accessible label.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once for the default page text weight
-and ellipsis look.
-
 Classes: `.lui-pagination__root`, `.lui-pagination__item`,
 `.lui-pagination__ellipsis`, `.lui-pagination__prevTrigger`,
 `.lui-pagination__nextTrigger`, and `.lui-pagination__page-text` for

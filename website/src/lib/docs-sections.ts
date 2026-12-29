@@ -31,6 +31,7 @@ export const overviewPlacement: Readonly<
   '/docs/colors': { section: 'theming', group: 'Guides' },
   '/docs/responsive-styles': { section: 'theming', group: 'Guides' },
   '/docs/custom-systems': { section: 'theming', group: 'Guides' },
+  '/docs/component-styles': { section: 'theming', group: 'Guides' },
   '/docs/tailwind': { section: 'theming', group: 'Guides' },
 };
 

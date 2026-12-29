@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { AvatarHydrationComponents } from '../../.storybook/avatar-hydration-tree';
 import { renderAvatarHydrationTree } from '../../.storybook/avatar-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as AvatarHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesAvatarHydration({ page }: { page: Page }): Promise<void> 
     () => renderAvatarHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="avatar-hydration-root">${markup}</div>`,
   );
   // The root's `id` is its machine id, which Zag 2 writes on the scoped part attribute.

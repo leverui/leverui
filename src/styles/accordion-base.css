@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.accordion {
   .lui-accordion__root:not([data-unstyled]) {
     width: 100%;
     --lui-private-accordion-radius: var(--lui-radii-l2);

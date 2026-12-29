@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.heading {
   @media (min-width: 1536px) {
     .lui-heading:not([data-unstyled]) {
       &[data-size-2xl='xs'] {

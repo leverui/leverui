@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.skip-nav {
   .lui-skip-nav:not([data-unstyled]) {
     display: inline-flex;
     background: var(--lui-colors-bg-panel);

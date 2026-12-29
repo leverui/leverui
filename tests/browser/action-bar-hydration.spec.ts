@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { ActionBarHydrationComponents } from '../../.storybook/action-bar-hydration-tree';
 import { renderActionBarHydrationTree } from '../../.storybook/action-bar-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as ActionBarHydrationComponents;
@@ -36,7 +37,8 @@ async function verifiesHydration(
     () => renderActionBarHydrationTree(components, initiallyOpen, portalled),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="action-bar-hydration-root">${markup}</div>`,
   );
   const positioner = page.getByTestId('hydrated-action-bar-positioner');

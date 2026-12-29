@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { FieldsetHydrationComponents } from '../../.storybook/fieldset-hydration-tree';
 import { renderFieldsetHydrationTree } from '../../.storybook/fieldset-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as FieldsetHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesFieldsetHydration({ page }: { page: Page }): Promise<void
     () => renderFieldsetHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style data-lui-default>${defaultCss}</style><div id="fieldset-hydration-root">${markup}</div>`,
   );
   const group = page.getByTestId('hydrated-fieldset');

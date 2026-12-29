@@ -9,6 +9,7 @@ import type {
   StackSeparator as SeparatorExport,
   VStack as VStackExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   HStack: typeof HStackExport;
@@ -79,7 +80,7 @@ async function verifiesStackCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainStacks);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const plain = page.locator('#plain-stack');
   const separated = page.locator('#separator-stack');
   const line = separated.locator('.lui-stack-separator');
@@ -138,7 +139,7 @@ function renderStyledStack(): JSX.Element {
 async function verifiesStyledStack({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderStyledStack);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const stack = page.locator('#mixed-stack');
   const line = stack.locator('.lui-stack-separator');
   await expect(stack).toHaveCSS('flex-direction', 'row');

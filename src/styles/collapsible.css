@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.collapsible {
   .lui-collapsible__root:not([data-unstyled]) .lui-collapsible__content:not([data-unstyled]) {
     overflow: hidden;
   }

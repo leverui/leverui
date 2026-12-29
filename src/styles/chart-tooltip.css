@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.chart-tooltip {
   .lui-chart-tooltip {
     position: absolute;
     display: flex;

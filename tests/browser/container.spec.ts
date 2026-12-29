@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Container as ContainerExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Container: typeof ContainerExport;
@@ -119,7 +120,7 @@ async function verifiesServerContainer({ page }: { page: Page }): Promise<void> 
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
   await page.setViewportSize({ width: 1700, height: 800 });
   /* The library has no page reset, so the page clears the body margin itself. */
-  await page.setContent(`<style>${defaultCss} body { margin: 0; }</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss} body { margin: 0; }</style>${markup}`);
   const root = page.locator('#server-container');
   await expect(root).toHaveCSS('display', 'flex');
   await expect(root).toHaveCSS('align-items', 'center');

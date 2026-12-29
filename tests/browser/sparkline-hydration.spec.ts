@@ -3,6 +3,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { SparklineHydrationComponents } from '../../.storybook/sparkline-hydration-tree';
 import { renderSparklineHydrationTree } from '../../.storybook/sparkline-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as SparklineHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesSparklineHydration({ page }: { page: Page }): Promise<voi
     () => renderSparklineHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="sparkline-hydration-root" style="width:192px">${markup}</div>`,
   );
   const chart = page.locator('#sparkline-hydration-root svg');
@@ -62,7 +64,10 @@ async function verifiesStaticSparklineCss({ browser }: { browser: Browser }): Pr
       /** Render the same published chart without a client runtime. */
       () => renderSparklineHydrationTree(components),
     );
-    await page.setContent(`<style>${defaultCss}</style><div style="width:192px">${markup}</div>`);
+    await setPageContent(
+      page,
+      `<style>${defaultCss}</style><div style="width:192px">${markup}</div>`,
+    );
     const chart = page.getByRole('img', { name: 'Hydrated Sparkline' });
     await expect(chart).toHaveCSS('width', '192px');
     await expect(chart.locator('.lui-sparkline__line')).toHaveCSS('stroke-width', '2px');

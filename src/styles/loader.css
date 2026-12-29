@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.loader {
   :where([dir='ltr']) {
     --lui-private-loader-inline-translate: -50%;
   }

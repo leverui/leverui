@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.sticky {
   .lui-sticky:not([data-unstyled]) {
     position: sticky;
     top: var(--lui-sticky-top, 0px);

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import { renderSharedStyleExample } from '../../.storybook/shared-style-example';
 import type { Box as BoxExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerParts = { Box: typeof BoxExport };
 const serverEntry = '../../dist/server/index.js';
@@ -32,7 +33,8 @@ function markSibling(element: Element): void {
 async function verifiesSharedRuleLifetime({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderServerExample);
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.shared-padding { padding: var(--lui-spacing-4); }</style><div id="hydration-root">${markup}</div>`,
   );
 

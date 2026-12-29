@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.select {
   @media (min-width: 480px) {
     .lui-select__root:not([data-unstyled])[data-size-sm='xs'],
     .lui-select__content:not([data-unstyled])[data-size-sm='xs'] {

@@ -1,9 +1,9 @@
 # Scoped CSS themes
 
-Import the package stylesheet once, before your own CSS.
+Importing a component loads its default styles. Import custom CSS in the app
+entry.
 
 ```tsx
-import '@leverui/components/styles.css';
 import './theme.css';
 import { Button, Theme } from '@leverui/components';
 

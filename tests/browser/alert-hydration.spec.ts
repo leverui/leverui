@@ -5,6 +5,7 @@ import {
   renderAlertHydrationTree,
   type AlertHydrationComponents,
 } from '../../.storybook/alert-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as AlertHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesAlertHydration({ page }: { page: Page }): Promise<void> {
     () => renderAlertHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="alert-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-alert');

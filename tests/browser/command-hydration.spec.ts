@@ -3,6 +3,7 @@ import { generateHydrationScript, renderToString } from '@solidjs/web';
 import { expect, test, type Page } from '@playwright/test';
 import type { Command } from '../../src/components/command-exports';
 import { renderCommandHydrationTree } from '../../.storybook/command-hydration-tree.mjs';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 const serverEntry = '../../dist/server/index.js';
@@ -31,7 +32,8 @@ async function verifiesCommandHydration({ page }: { page: Page }): Promise<void>
     () => renderCommandHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="command-hydration-root">${markup}</div>`,
   );
   const input = page.getByTestId('hydrated-command-input');

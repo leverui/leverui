@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { svgTextPosition } from './svg-text-position';
 
 /** Open a public Radar Chart story in the rendered iframe. */
 async function openStory(page: Page, id: string): Promise<void> {
@@ -70,15 +71,13 @@ async function checksReferenceMetrics({ page }: { page: Page }): Promise<void> {
   const value = page.locator('#storybook-root [data-radar-point="0"] text');
   await expect(category).toHaveCSS('font-size', '12px');
   await expect(value).toHaveCSS('font-size', '12px');
-  const categoryBox = await category.boundingBox();
-  const valueBox = await value.boundingBox();
-  expect(categoryBox?.y).toBeCloseTo(68.8, 0);
-  expect(valueBox?.y).toBeCloseTo(104.9, 0);
+  expect((await svgTextPosition(category)).start.y).toBeCloseTo(80.8, 0);
+  expect((await svgTextPosition(value)).start.y).toBeCloseTo(116.9, 0);
 
   await openStory(page, 'basic');
   const ticks = page.locator('#storybook-root [data-radar-grid] text').filter({ hasText: '35' });
   await expect(ticks).toHaveCSS('font-size', '12px');
-  expect((await ticks.boundingBox())?.x).toBeCloseTo(665, 0);
+  expect((await svgTextPosition(ticks)).start.x).toBeCloseTo(667.8, 0);
 
   await openStory(page, 'multiple');
   await expect(page.locator('#storybook-root [data-radar-series] path').first()).toHaveCSS(

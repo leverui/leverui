@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Container as ContainerExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Container: typeof ContainerExport;
@@ -35,7 +36,7 @@ async function verifiesContainerCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainContainers);
   await page.setViewportSize({ width: 600, height: 800 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const plain = page.locator('#plain-container');
   const responsive = page.locator('#responsive-container');
   await expect(plain).not.toHaveAttribute('data-lui-private-style-runtime', '');

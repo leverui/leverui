@@ -9,13 +9,25 @@ async function verifiesSkipNavStories({ page }: { page: Page }): Promise<void> {
   }
 }
 
+/** Safari's Tab key skips links unless Option is held, so it needs its own key. */
+const linkTabKeys: Record<string, string> = { webkit: 'Alt+Tab' };
+
+/** The key that moves focus to the next link in every other browser. */
+const defaultLinkTabKey = 'Tab';
+
 /** Use the keyboard to follow the skip link to its custom target. */
-async function verifiesSkipNavFocus({ page }: { page: Page }): Promise<void> {
+async function verifiesSkipNavFocus({
+  page,
+  browserName,
+}: {
+  page: Page;
+  browserName: string;
+}): Promise<void> {
   await page.goto('/iframe.html?id=components-skip-nav--custom-id');
   const skipLink = page.getByRole('link', { name: 'Skip to main content' });
   await expect(skipLink).toHaveAttribute('href', '#main-target');
   await expect(page.locator('#main-target')).toHaveCount(1);
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(linkTabKeys[browserName] ?? defaultLinkTabKey);
   await expect(skipLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main-target')).toBeFocused();

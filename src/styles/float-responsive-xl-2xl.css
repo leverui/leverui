@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.float {
   @media (min-width: 1280px) {
     .lui-float {
       &[data-placement-xl^='top-'] {

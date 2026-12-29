@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.checkbox-group {
   .lui-checkbox-group:not([data-unstyled]) {
     display: flex;
     flex-direction: column;

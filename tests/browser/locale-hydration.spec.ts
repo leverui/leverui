@@ -6,6 +6,7 @@ import type {
   useLocaleContext as UseLocaleContextExport,
 } from '../../src';
 import { renderLocaleHydrationTree } from '../../.storybook/locale-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   LocaleProvider: typeof LocaleProviderExport;
@@ -33,7 +34,8 @@ async function verifiesPublishedLocaleHydration({ page }: { page: Page }): Promi
   );
   expect(markup).toContain('ar-EG:rtl:false');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<div id="locale-hydration-root">${markup}</div>`,
   );
   const stable = page.getByTestId('locale-hydration-stable');

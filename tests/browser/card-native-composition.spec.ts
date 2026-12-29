@@ -7,6 +7,7 @@ import type { CardRoot as CardRootExport } from '../../src/components/card-root'
 import type { CardTitle as CardTitleExport } from '../../src/components/card-title';
 import type { CardBody as CardBodyExport } from '../../src/components/card-body';
 import type { CardBodyProps, CardRootProps } from '../../src/components/card-props';
+import { setPageContent } from './page-content';
 
 type GetChildProps = Parameters<RenderChild>[0];
 
@@ -75,7 +76,7 @@ async function verifiesNativeCardComposition({ page }: { page: Page }): Promise<
   expect(markup).toMatch(/<article[^>]*id="owned-card"/);
   expect(markup).toMatch(/<h2[^>]*id="owned-title"/);
   expect(markup).not.toContain('data-lui-private-style-runtime');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('#selected-card')).toHaveCSS('display', 'flex');
   await expect(page.locator('#selected-body')).toHaveCSS('padding-top', '28px');
   await expect(page.locator('#owned-card')).toHaveCSS('display', 'flex');

@@ -5,6 +5,7 @@ import {
   renderDataListHydrationTree,
   type DataListHydrationComponents,
 } from '../../.storybook/data-list-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as DataListHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesDataListHydration({ page }: { page: Page }): Promise<void
     () => renderDataListHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="data-list-hydration-root">${markup}</div>`,
   );
   const list = page.locator('#hydrated-data-list');

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { expect } from '@playwright/test';
 
 /** Verify installed selection, recipe CSS, and a plain CSS override. */
 export async function verifyPackedSegmentGroup(page) {
@@ -18,8 +19,8 @@ export async function verifyPackedSegmentGroup(page) {
     '31px',
   );
   assert.equal(await react.isChecked(), true);
-  await solid.click({ force: true });
-  assert.equal(await solid.isChecked(), true);
+  await page.getByText('Solid', { exact: true }).click();
+  await expect(solid).toBeChecked();
   assert.equal(await page.getByTestId('packed-segment-group-value').textContent(), 'Solid');
   assert.equal(
     await page.getByTestId('packed-segment-group-form').evaluate(

@@ -7,6 +7,7 @@ import {
   renderSimpleIconHydrationTree,
   type IconHydrationComponents,
 } from '../../.storybook/icon-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as IconHydrationComponents;
@@ -28,7 +29,8 @@ async function verifiesSimpleIconHydration({ page }: { page: Page }): Promise<vo
     () => renderSimpleIconHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="simple-icon-hydration-root">${markup}</div>`,
   );
   const icon = page.locator('#hydrated-simple-icon');
@@ -61,7 +63,8 @@ async function verifiesProviderIconHydration({ page }: { page: Page }): Promise<
     () => renderProviderIconHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="provider-icon-hydration-root">${markup}</div>`,
   );
   const nodes = [page.locator('#hydrated-provider-icon'), page.locator('#hydrated-provider-path')];
@@ -95,7 +98,8 @@ async function verifiesIconHydration({ page }: { page: Page }): Promise<void> {
     () => renderIconHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="icon-hydration-root">${markup}</div>`,
   );
   const icon = page.locator('#hydrated-icon');

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.color-mode {
   /* The placeholder ColorModeButton shows before hydration. */
   .lui-color-mode-button-placeholder {
     width: var(--lui-sizes-9);

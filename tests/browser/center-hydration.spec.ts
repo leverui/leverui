@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { CenterHydrationComponents } from '../../.storybook/center-hydration-tree';
 import { renderCenterHydrationTree } from '../../.storybook/center-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as CenterHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesCenterHydration({ page }: { page: Page }): Promise<void> 
     () => renderCenterHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="center-hydration-root">${markup}</div>`,
   );
   const center = page.locator('#hydrated-center');

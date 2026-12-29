@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Field as FieldExport, Input as InputExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Field: typeof FieldExport;
@@ -89,7 +90,7 @@ async function verifiesServerInput({ page }: { page: Page }): Promise<void> {
   expect(openingTag).toBeDefined();
   expect(openingTag?.match(/\svalue=/g)).toHaveLength(1);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const input = page.locator('#server-input');
   await expect(input).toHaveCSS('height', '44px');
   await expect(input).toHaveCSS('border-top-width', '1px');

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.combobox {
   @media (min-width: 1024px) {
     .lui-combobox__root:not([data-unstyled])[data-size-lg='xs'],
     .lui-combobox__content:not([data-unstyled])[data-size-lg='xs'] {

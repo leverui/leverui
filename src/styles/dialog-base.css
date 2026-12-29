@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.dialog {
   .lui-dialog__backdrop[data-lui-dialog-css] {
     background: var(--lui-colors-black-alpha-500);
     position: fixed;

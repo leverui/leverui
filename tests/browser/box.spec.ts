@@ -3,6 +3,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Box as BoxExport } from '../../src';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const { Box } = (await import(serverEntry)) as { Box: typeof BoxExport };
@@ -140,7 +141,10 @@ async function verifiesServerBox({ browser }: { browser: Browser }): Promise<voi
   try {
     const page = await context.newPage();
     await page.setViewportSize({ width: 600, height: 700 });
-    await page.setContent(`<style>${defaultCss}</style><style>${contractCss}</style>${markup}`);
+    await setPageContent(
+      page,
+      `<style>${defaultCss}</style><style>${contractCss}</style>${markup}`,
+    );
     const box = page.locator('#server-box');
     await expect(box).toHaveCSS('padding', '8px');
     await expect(box).toHaveCSS('background-color', 'rgb(239, 68, 68)');
@@ -160,7 +164,8 @@ async function verifiesPlainBoxCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainServerBox);
   expect(markup).toMatch(/class="lui-box consumer-plain-box\b/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-plain-box{--lui-colors-bg-panel:rgb(12,34,56);background:var(--lui-colors-bg-panel);padding:12px}</style>${markup}`,
   );
   const box = page.locator('#plain-server-box');

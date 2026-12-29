@@ -115,7 +115,7 @@ Also takes `class`, `style`, standard HTML attributes, and a callback `ref`.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css`, then write plain CSS for the stable
+Write plain CSS for the stable
 part classes: `.lui-stat__group`, `.lui-stat__root`,
 `.lui-stat__label`, `.lui-stat__valueText`, `.lui-stat__valueUnit`,
 `.lui-stat__helpText`, and `.lui-stat__indicator`.

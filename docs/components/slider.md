@@ -202,7 +202,7 @@ With no value text, put the label directly under `Root`. Keep the state only in
 
 ## Customize with CSS
 
-Load the package stylesheet once. Variables: `--lui-slider-thumb-size`,
+Variables: `--lui-slider-thumb-size`,
 `--lui-slider-track-size`, `--lui-slider-marker-size`,
 `--lui-slider-track-color`, `--lui-slider-range-color`,
 `--lui-slider-thumb-color`, `--lui-slider-thumb-border-color`.

@@ -24,6 +24,7 @@ const overviewFiles = import.meta.glob(
     '../../../docs/server-rendering.md',
     '../../../docs/responsive-styles.md',
     '../../../docs/custom-systems.md',
+    '../../../docs/component-styles.md',
     '../../../docs/tailwind.md',
     '../../../docs/ai-agents.md',
   ],

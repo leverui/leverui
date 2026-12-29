@@ -4,6 +4,7 @@ import { createComponent } from 'solid-js';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import type { Text as TextExport, TextPropsProvider as PropsProviderExport } from '../../src';
 import { renderTextHydrationTree } from '../../.storybook/text-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Text: typeof TextExport;
@@ -89,7 +90,10 @@ async function verifiesServerText({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<article[^>]*\s(?:textStyle|lineClamp)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${responsiveTextCss}</style>${markup}`);
+  await setPageContent(
+    page,
+    `<style>${defaultCss}</style><style>${responsiveTextCss}</style>${markup}`,
+  );
   const article = page.locator('#server-text');
   await expect(article).toHaveCSS('font-size', '14px');
   await expect(article).toHaveCSS('-webkit-line-clamp', '2');
@@ -114,7 +118,8 @@ async function verifiesTextHydration({ page }: { page: Page }): Promise<void> {
   );
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style data-lui-default>${defaultCss}</style><style>${responsiveTextCss}</style><div id="text-hydration-root">${markup}</div>`,
   );
   const text = page.locator('#hydrated-text');

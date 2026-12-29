@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.flex {
   .lui-flex {
     --lui-private-flex-align-base: initial;
     --lui-private-flex-align-sm: initial;

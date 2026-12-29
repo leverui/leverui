@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { CloseButton as CloseButtonExport, IconButton as IconButtonExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   CloseButton: typeof CloseButtonExport;
@@ -44,7 +45,7 @@ async function verifiesIconActionCss({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toContain('data-lui-private-style-runtime');
   expect(markup).not.toMatch(/<style[^>]*>[^<]+<\/style>/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const icon = page.locator('#icon-action');
   const close = page.locator('#close-action');
   await expect(icon).toHaveCSS('padding-left', '0px');
@@ -67,7 +68,7 @@ async function verifiesNativeIconAction({ page }: { page: Page }): Promise<void>
   const markup = renderToString(renderNativeAction);
   expect(markup).not.toContain('data-lui-private-style-runtime');
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const button = page.locator('#native-icon-action');
   await expect(button).toHaveCSS('padding-left', '0px');
   await expect(button).toHaveCSS('background-color', 'rgb(239, 68, 68)');

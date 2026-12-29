@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './launch-browser.mjs';
 
 const siteUrl = process.env.LEVERUI_SITE_URL ?? 'http://127.0.0.1:4173';
 /** Guides whose page has code samples but no live previews. */
-const guidesWithoutPreviews = new Set(['portal', 'use-payment-inputs']);
+const guidesWithoutPreviews = new Set([
+  'axes',
+  'cartesian-grid',
+  'environment-provider',
+  'locale-provider',
+  'portal',
+  'use-chart',
+  'use-payment-inputs',
+]);
 
 /** Read one story's displayed files, using the same text a visitor would copy. */
 async function readStoryFiles(story) {
@@ -48,7 +56,7 @@ async function waitForStories(page) {
 /** Collect every example's Code tab from the running documentation site. */
 export async function readGuidePanels(slug) {
   if (guidesWithoutPreviews.has(slug)) return [];
-  const browser = await chromium.launch({ headless: true });
+  const browser = await launchBrowser();
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.goto(`${siteUrl}/docs/components/${slug}`, { waitUntil: 'load' });

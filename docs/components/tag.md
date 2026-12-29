@@ -79,7 +79,7 @@ tag wins.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css`, then style `.lui-tag__root`,
+Style `.lui-tag__root`,
 `.lui-tag__label`, `.lui-tag__startElement`,
 `.lui-tag__endElement`, and `.lui-tag__closeTrigger`. The class names
 do not change.

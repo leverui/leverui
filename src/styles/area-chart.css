@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.area-chart {
   .lui-area-chart .lui-cartesian-chart__area {
     stroke: none;
   }

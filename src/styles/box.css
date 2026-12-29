@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.box {
   .lui-box {
     box-sizing: border-box;
   }

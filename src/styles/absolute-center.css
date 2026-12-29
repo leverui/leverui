@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.absolute-center {
   :where([dir='ltr']) {
     --lui-private-absolute-center-inline-translate: -50%;
   }

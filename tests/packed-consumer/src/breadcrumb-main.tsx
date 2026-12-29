@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './breadcrumb-theme.css';
 import { render } from '@solidjs/web';
 import { PackedBreadcrumb } from './breadcrumb-example';

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { TabsProviderHydrationComponents } from '../../.storybook/tabs-provider-hydration-tree';
 import { renderTabsProviderHydrationTree } from '../../.storybook/tabs-provider-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as TabsProviderHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesProviderHydration({ page }: { page: Page }): Promise<void
     () => renderTabsProviderHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     generateHydrationScript() +
       '<style>' +
       defaultCss +

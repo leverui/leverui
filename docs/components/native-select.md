@@ -132,8 +132,7 @@ defaults can change over time. A prop on a root wins.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once, then override the tokens or the
-part classes in your own stylesheet.
+Override the tokens or the part classes in your own stylesheet.
 
 ```css
 .lui-native-select__field {

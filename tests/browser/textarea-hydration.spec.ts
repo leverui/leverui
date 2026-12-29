@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { TextareaHydrationComponents } from '../../.storybook/textarea-hydration-tree';
 import { renderTextareaHydrationTree } from '../../.storybook/textarea-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as TextareaHydrationComponents;
@@ -25,7 +26,8 @@ async function verifiesTextareaHydration({ page }: { page: Page }): Promise<void
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready&viewMode=story');
   await expect(page.getByTestId('hydration-host')).toBeVisible();
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style data-lui-default>${defaultCss}</style><div id="textarea-hydration-root">${markup}</div>`,
   );
   const notes = page.getByTestId('hydrated-textarea');

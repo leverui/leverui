@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.color-picker {
   .lui-color-picker__root[data-lui-color-picker-css] {
     display: flex;
     flex-direction: column;

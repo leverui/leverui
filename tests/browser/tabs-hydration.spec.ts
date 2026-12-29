@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { TabsHydrationComponents } from '../../.storybook/tabs-hydration-tree';
 import { renderTabsHydrationTree } from '../../.storybook/tabs-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as TabsHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesTabsHydration({ page }: { page: Page }): Promise<void> {
     () => renderTabsHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="tabs-hydration-root">${markup}</div>`,
   );
   const root = page.locator('.lui-tabs__root');
@@ -94,7 +96,7 @@ async function verifiesTabsWithoutRuntimeStyles({ page }: { page: Page }): Promi
     /** Render the published component tree before any browser code runs. */
     () => renderTabsHydrationTree(components),
   );
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const root = page.locator('.lui-tabs__root');
   await expect(root).toHaveAttribute('data-size', 'sm');
   await expect(root).toHaveAttribute('data-variant', 'subtle');

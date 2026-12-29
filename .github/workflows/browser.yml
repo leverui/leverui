@@ -1,6 +1,6 @@
 name: Browser tests
 
-# The browser and example suites take about an hour each, so they run nightly
+# The browser, example and component style suites take about an hour each, so they run nightly
 # instead of on every pull request. They also run when this file changes, and
 # can be started by hand from the Actions tab.
 on:
@@ -54,3 +54,17 @@ jobs:
           name: example-results
           path: test-results
           retention-days: 7
+
+  component-styles:
+    name: Component styles
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/install
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      # Every gallery example, with only the stylesheets of the components on the page.
+      - run: node scripts/verify-gallery-styles.mjs
+      # Every guide's examples, built as an app that installs the packed package.
+      - run: node scripts/verify-guide-styles.mjs

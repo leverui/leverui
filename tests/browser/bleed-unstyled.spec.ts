@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Bleed as BleedExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Bleed: typeof BleedExport;
@@ -37,7 +38,7 @@ function renderUnstyledBleeds(): string {
 /** Keep explicitly requested negative margins when defaults are unstyled. */
 async function verifiesUnstyledBleed({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${renderUnstyledBleeds()}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${renderUnstyledBleeds()}`);
   const native = page.locator('#native-unstyled-bleed');
   const styled = page.locator('#styled-unstyled-bleed');
   await expect(native).toHaveCSS('margin-inline-start', '-16px');

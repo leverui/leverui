@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './action-bar.css';
 import { render } from '@solidjs/web';
 import { PackedActionBar } from './action-bar-example';

@@ -3,6 +3,7 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { BarChartHydrationComponents } from '../../.storybook/bar-chart-hydration-tree';
 import { renderBarChartHydrationTree } from '../../.storybook/bar-chart-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as BarChartHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesBarChartHydration({ page }: { page: Page }): Promise<void
     () => renderBarChartHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="bar-chart-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#bar-chart-hydration-root .lui-bar-chart');
@@ -62,7 +64,7 @@ async function verifiesStaticBarChartCss({ browser }: { browser: Browser }): Pro
       /** Use the same published chart with no browser attachment. */
       () => renderBarChartHydrationTree(components),
     );
-    await page.setContent(`<style>${defaultCss}</style>${markup}`);
+    await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
     const root = page.locator('.lui-bar-chart');
     await expect(root).toHaveCSS('position', 'relative');
     await expect(root.locator('.lui-bar-chart__axes')).toHaveCSS('font-size', '12px');

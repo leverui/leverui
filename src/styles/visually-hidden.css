@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.visually-hidden {
   .lui-visually-hidden:not([data-unstyled]),
   .lui-command-dialog__accessible-label {
     border: 0;

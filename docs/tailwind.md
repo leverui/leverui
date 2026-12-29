@@ -1,14 +1,34 @@
 # Tailwind CSS
 
-Use Tailwind 4 classes on Lever UI components and their parts. Name the cascade
-layers before both imports, with `lui` between Tailwind's `base` and
-`components` layers.
+Use Tailwind 4 classes on Lever UI components and their parts. Tailwind needs
+one `@layer` line in the page's `head`:
+
+```html
+<!-- index.html -->
+<head>
+  <style>
+    @layer theme, base, lui, components, utilities;
+  </style>
+</head>
+```
+
+The `@layer` line puts Lever UI's styles between Tailwind's `base` and
+`components` layers. Keep it in a `style` element in the `head`, so it is the
+first CSS the browser reads.
+
+Do not put the `@layer` line in a stylesheet the app imports. A build may link
+a package's styles before that stylesheet, and the `@layer` line would then
+load too late.
+
+With [server rendering](server-rendering.md), the `head` is in
+`src/Document.tsx`. Put the `style` element first in it.
+
+Import Tailwind in a stylesheet as usual, for example `app.css`. There is no
+Lever UI stylesheet to import.
 
 ```css
-@layer theme, base, lui, components, utilities;
-
+/* app.css */
 @import 'tailwindcss';
-@import '@leverui/components/styles.css';
 ```
 
 Lever UI puts all of its rules in layers inside `lui`. With this order:
@@ -37,11 +57,12 @@ everything else.
 
 ## Import order
 
-Without the `@layer` line, the import order decides which styles win, and both
-orders break something.
+Without the `@layer` line, the load order decides which styles win. The same
+happens when the `@layer` line comes after the first component's styles. Both
+orders break something:
 
-| Order               | Result                                                       |
-| ------------------- | ------------------------------------------------------------ |
-| Lever UI first      | Tailwind's base styles remove component padding and borders. |
-| Tailwind first      | Component styles override Tailwind classes on components.    |
-| With the layer line | Components keep their styles, and Tailwind classes apply.    |
+| Order                   | Result                                                       |
+| ----------------------- | ------------------------------------------------------------ |
+| Lever UI first          | Tailwind's base styles remove component padding and borders. |
+| Tailwind first          | Component styles override Tailwind classes on components.    |
+| The `@layer` line first | Components keep their styles, and Tailwind classes apply.    |

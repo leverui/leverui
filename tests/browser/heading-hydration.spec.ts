@@ -5,6 +5,7 @@ import {
   renderHeadingHydrationTree,
   type HeadingHydrationComponents,
 } from '../../.storybook/heading-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 /** The emitted server entry must expose the source-typed Heading components used below. */
@@ -32,7 +33,8 @@ async function verifiesHeadingHydration({ page }: { page: Page }): Promise<void>
   expect(markup).not.toMatch(/<h2[^>]*\ssize=/);
   await page.setViewportSize({ width: 600, height: 800 });
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.lui-heading{font-weight:300}</style><div id="heading-hydration-root">${markup}</div>`,
   );
   const heading = page.locator('#hydrated-heading');

@@ -38,7 +38,7 @@ reads a signal, the lists update in place.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once in your app. Set
+Set
 `--lui-list-gap` on a list or a wrapping class to change the space between
 items and nested lists.
 

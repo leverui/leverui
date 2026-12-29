@@ -6,6 +6,7 @@ import {
   renderSkipNavHydrationTree,
   type SkipNavHydrationComponents,
 } from '../../.storybook/skip-nav-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SkipNavHydrationComponents;
@@ -27,7 +28,8 @@ async function verifiesSkipNavHydration({ page }: { page: Page }): Promise<void>
     () => renderSkipNavHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="skip-nav-hydration-root">${markup}</div>`,
   );
   const link = page.getByTestId('hydrated-skip-link');

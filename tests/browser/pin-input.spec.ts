@@ -9,11 +9,11 @@ async function verifiesPinInputBrowser({ page }: { page: Page }): Promise<void> 
   await expect(root).toHaveClass(/lui-pin-input__root/, { timeout: 30_000 });
   await expect(first).toHaveClass(/lui-pin-input__input/);
   await expect(page.getByTestId('pin-control')).toHaveClass(/lui-pin-input__control/);
-  await first.fill('1');
+  await first.pressSequentially('1');
   await expect(second).toBeFocused();
-  await second.fill('2');
-  await page.getByTestId('pin-2').fill('3');
-  await page.getByTestId('pin-3').fill('4');
+  await second.pressSequentially('2');
+  await page.getByTestId('pin-2').pressSequentially('3');
+  await page.getByTestId('pin-3').pressSequentially('4');
   await expect(page.getByTestId('pin-completed')).toHaveText('1234');
   await expect(page.locator('input[name="code"]')).toHaveValue('1234');
   await page.getByTestId('pin-toggle').click();

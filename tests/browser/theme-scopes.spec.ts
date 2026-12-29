@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Box as BoxExport, Theme as ThemeExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Box: typeof BoxExport;
@@ -83,7 +84,7 @@ function renderScopes() {
 async function verifiesNestedScopes({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderScopes);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${sampleCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${sampleCss}</style>${markup}`);
 
   for (const id of ['outer-dark', 'inner-dark']) {
     await expect(page.getByTestId(id)).toHaveCSS('background-color', 'rgb(9, 9, 11)');
@@ -113,7 +114,8 @@ async function verifiesLocalOverrides({ page }: { page: Page }): Promise<void> {
     #inherited-scope { --lui-colors-bg: rgb(140, 160, 180); }
   `;
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>${sampleCss}</style><style>${overrides}</style>${markup}`,
   );
 
@@ -152,7 +154,8 @@ async function verifiesRootFoundationOverride({ page }: { page: Page }): Promise
   }
 
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>${sampleCss}</style><style>:root { --lui-colors-blue-500: rgb(98, 84, 199); }</style>${renderToString(renderBrandExample)}`,
   );
 

@@ -15,7 +15,7 @@ import { Prose } from '@leverui/components';
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once in your app. `class="not-prose"`
+`class="not-prose"`
 leaves an element and its children out of the text styles. Target
 `.lui-prose`, or set `--lui-prose-color`, `--lui-prose-max-width`,
 `--lui-prose-font-size`, and `--lui-prose-line-height` on the

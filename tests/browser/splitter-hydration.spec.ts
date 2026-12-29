@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { SplitterHydrationComponents } from '../../.storybook/splitter-hydration-tree';
 import { renderSplitterHydrationTree } from '../../.storybook/splitter-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SplitterHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesSplitterHydration({ page }: { page: Page }): Promise<void
     () => renderSplitterHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="splitter-hydration-root">${markup}</div>`,
   );
   const root = page.locator('[data-splitter-root]');

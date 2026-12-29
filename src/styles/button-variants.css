@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.button {
   .lui-button:not([data-unstyled]) {
     background-color: var(--lui-private-button-bg, transparent);
     color: var(--lui-private-button-fg, inherit);

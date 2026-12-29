@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile, readdir } from 'node:fs/promises';
 import { createComponent, renderToString } from '@solidjs/web';
 import { Box } from '../dist/server/index.js';
+import { styledServerEntry, styledServerEntrySource } from './write-styled-server-entry.mjs';
 
 await access(new URL('../dist/index.js', import.meta.url));
 await access(new URL('../dist/index.d.ts', import.meta.url));
@@ -9,15 +10,48 @@ const defaultCss = await readFile(new URL('../dist/styles.css', import.meta.url)
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
 assert.equal(manifest.exports['./styles.css'], './dist/styles.css');
-assert.deepEqual(manifest.sideEffects, ['**/*.css']);
+// Stylesheets, and the module that holds transitions while a page's stylesheets load.
+assert.deepEqual(manifest.sideEffects, ['**/*.css', './dist/style-load/register.js']);
+await access(new URL('../dist/style-load/register.js', import.meta.url));
 assert.equal(
   import.meta.resolve('@leverui/components/styles.css'),
   new URL('../dist/styles.css', import.meta.url).href,
 );
 assert.match(defaultCss, /@layer lui\.reset,lui\.base,lui\.tokens,lui\.recipes,lui\.utilities;/);
+assert.equal(manifest.exports['./styles/*.css'], './dist/styles/*.css');
+assert.equal(
+  import.meta.resolve('@leverui/components/styles/button.css'),
+  new URL('../dist/styles/button.css', import.meta.url).href,
+);
+assert.equal(
+  import.meta.resolve('@leverui/components/styles/manifest.json'),
+  new URL('../dist/styles/manifest.json', import.meta.url).href,
+);
+const serverTarget = {
+  development: { module: `./dist/${styledServerEntry}`, default: './dist/server/index.js' },
+  default: './dist/server/index.js',
+};
+// The same order as Solid's own entries, so the server build loads wherever Solid's does.
+assert.deepEqual(Object.entries(manifest.exports['.']), [
+  ['types', './dist/index.d.ts'],
+  ['worker', serverTarget],
+  ['browser', './dist/index.js'],
+  ['deno', serverTarget],
+  ['node', serverTarget],
+  ['default', './dist/index.js'],
+]);
+assert.equal(
+  import.meta.resolve('@leverui/components'),
+  new URL('../dist/server/index.js', import.meta.url).href,
+  'Node must load the server entry that imports no stylesheet.',
+);
+assert.equal(
+  await readFile(new URL(`../dist/${styledServerEntry}`, import.meta.url), 'utf8'),
+  styledServerEntrySource,
+);
 assert.match(defaultCss, /--lui-colors-bg:/);
 assert.match(defaultCss, /--lui-spacing-4:/);
-assert.match(defaultCss, /\.lui-box\s*\{\s*box-sizing:\s*border-box[;}]/);
+assert.match(defaultCss, /@layer lui\.recipes\.box\{\.lui-box\{box-sizing:border-box[;}]/);
 assert.doesNotMatch(defaultCss, /chakra/i);
 
 assert.equal(manifest.exports['./styled-system'], undefined);

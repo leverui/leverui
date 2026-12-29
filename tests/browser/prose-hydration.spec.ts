@@ -5,6 +5,7 @@ import {
   renderProseHydrationTree,
   type ProseHydrationComponents,
 } from '../../.storybook/prose-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as ProseHydrationComponents;
@@ -28,7 +29,8 @@ async function verifiesProseHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('<article');
   expect(markup).toContain('lui-prose');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="prose-hydration-root">${markup}</div>`,
   );
   const prose = page.locator('#hydrated-prose');

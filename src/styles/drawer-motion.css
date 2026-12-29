@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.drawer {
   .lui-drawer__backdrop[data-lui-drawer-css] {
     &[data-state='open'] {
       animation-name: fade-in;

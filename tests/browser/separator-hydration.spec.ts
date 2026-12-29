@@ -5,6 +5,7 @@ import {
   renderSeparatorHydrationTree,
   type SeparatorHydrationComponents,
 } from '../../.storybook/separator-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SeparatorHydrationComponents;
@@ -27,7 +28,8 @@ async function verifiesSeparatorHydration({ page }: { page: Page }): Promise<voi
   );
   expect(markup).toContain('aria-orientation="horizontal"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="separator-hydration-root">${markup}</div>`,
   );
   const separator = page.locator('#hydrated-separator');

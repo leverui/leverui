@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.theme {
   .lui-theme {
     color: var(--lui-colors-fg);
   }

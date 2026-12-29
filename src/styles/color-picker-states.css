@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.color-picker {
   /* Slide away from the trigger and fade, by placement (slide-fade). */
   .lui-color-picker__content[data-lui-color-picker-css] {
     transform-origin: var(--transform-origin);

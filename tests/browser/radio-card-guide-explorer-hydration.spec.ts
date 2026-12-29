@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 const consumerCss = await readFile(
@@ -29,7 +31,8 @@ async function hydrateInBrowser(): Promise<void> {
 /** Keep server nodes, selected icon, styles, and native selection through hydration. */
 async function verifiesExplorerHydration({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>${consumerCss}</style><div id="radio-card-guide-explorer-hydration-root">${markup}</div>`,
   );
   const root = page.getByTestId('guide-radio-card-explorer');
@@ -41,7 +44,7 @@ async function verifiesExplorerHydration({ page }: { page: Page }): Promise<void
   await radios.first().evaluate(markServerElement);
   await radios.last().evaluate(markServerElement);
   await selectedIcon.evaluate(markServerElement);
-  const styleCount = await page.locator('style').count();
+  const serverStyles = await readServerStyles(page);
   const errors: string[] = [];
 
   /** Retain page errors from hydration and later selection. */
@@ -58,7 +61,7 @@ async function verifiesExplorerHydration({ page }: { page: Page }): Promise<void
   await expect(radios.first()).toHaveAttribute('data-server-element', 'true');
   await expect(radios.last()).toHaveAttribute('data-server-element', 'true');
   await expect(selectedIcon).toHaveAttribute('data-server-element', 'true');
-  await expect(page.locator('style')).toHaveCount(styleCount);
+  await expectHydrationKeptStyles(page, serverStyles);
   await root.getByText('Vite', { exact: true }).click();
   await expect(radios.nth(1)).toBeChecked();
   await expect(selectedIcon).toHaveCount(1);

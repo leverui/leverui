@@ -6,6 +6,7 @@ import type {
   useEnvironmentContext as useEnvironmentContextExport,
 } from '../../src';
 import { renderEnvironmentHydrationTree } from '../../.storybook/environment-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   EnvironmentProvider: typeof EnvironmentProviderExport;
@@ -33,7 +34,8 @@ async function verifiesEnvironmentHydration({ page }: { page: Page }): Promise<v
   expect(markup).toContain('Portalled after hydration');
   expect(markup).toContain('server');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<div id="environment-hydration-root">${markup}</div>`,
   );
   const stable = page.getByTestId('environment-hydration-stable');

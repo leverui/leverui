@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.dialog {
   @media (width < 1536px) {
     .lui-dialog__content[data-lui-dialog-css][data-size-2xl-down='xs'] {
       --lui-private-dialog-size-max-width: var(--lui-sizes-sm);

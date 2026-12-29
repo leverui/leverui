@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { svgTextPosition } from './svg-text-position';
 
 /** Open one radial chart story in the public preview. */
 async function openStory(page: Page, id: 'basic' | 'legend' | 'label'): Promise<void> {
@@ -46,8 +47,8 @@ async function checksReferenceMetrics({ page }: { page: Page }): Promise<void> {
   await expect(labels.first()).toHaveCSS('font-size', '12px');
   const labelChart = await page.locator('#storybook-root svg[role="img"]').boundingBox();
   if (!labelChart) throw new Error('The labeled Radial Chart SVG must have bounds.');
-  expect(((await labels.first().boundingBox())?.y ?? 0) - labelChart.y).toBeCloseTo(85.9, 0);
-  expect(((await labels.last().boundingBox())?.y ?? 0) - labelChart.y).toBeCloseTo(33.6, 0);
+  expect((await svgTextPosition(labels.first())).start.y - labelChart.y).toBeCloseTo(93.3, 0);
+  expect((await svgTextPosition(labels.last())).start.y - labelChart.y).toBeCloseTo(41, 0);
 
   await openStory(page, 'basic');
   const chartBox = await page.locator('#storybook-root svg').boundingBox();

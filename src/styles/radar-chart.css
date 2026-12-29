@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.radar-chart {
   .lui-radar-chart {
     position: relative;
     width: var(--lui-radar-chart-width, var(--lui-private-radar-chart-width, 384px));

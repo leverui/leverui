@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
 import { countries } from '../../demos/listbox-virtualized-data';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -26,7 +28,8 @@ async function verifiesVirtualizedHydration({ page }: { page: Page }): Promise<v
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="listbox-virtualized-hydration-root">${markup}</div>`,
   );
   const listbox = page.getByRole('listbox', { name: `Select Country (${countries.length} items)` });
@@ -36,7 +39,7 @@ async function verifiesVirtualizedHydration({ page }: { page: Page }): Promise<v
     return options.count();
   }
   const first = page.getByRole('option', { name: 'Andorra' });
-  const styleCount = await page.locator('style').count();
+  const serverStyles = await readServerStyles(page);
   await expect(first).toBeVisible();
   await expect.poll(countOptions).toBeLessThan(countries.length);
   await first.evaluate(markServerNode);
@@ -54,7 +57,7 @@ async function verifiesVirtualizedHydration({ page }: { page: Page }): Promise<v
     'true',
   );
   await expect(first).toHaveAttribute('data-server-node', 'true');
-  await expect(page.locator('style')).toHaveCount(styleCount);
+  await expectHydrationKeptStyles(page, serverStyles);
   await listbox.focus();
   await listbox.press('End');
   const last = page.getByRole('option', { name: 'Zimbabwe' });

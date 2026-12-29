@@ -30,7 +30,7 @@ export function ForcedColorMode(props: ParentProps) {
 
 ### Scoped appearance
 
-Finish the [stylesheet setup](../getting-started.md) first. `Theme` applies
+`Theme` applies
 light or dark mode only to the elements inside it. By default it also gives
 that section the theme's text and background colors.
 

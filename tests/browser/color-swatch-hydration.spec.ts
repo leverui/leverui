@@ -5,6 +5,7 @@ import {
   renderColorSwatchHydrationTree,
   type ColorSwatchHydrationComponents,
 } from '../../.storybook/color-swatch-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as ColorSwatchHydrationComponents;
@@ -27,7 +28,8 @@ async function verifiesColorSwatchHydration({ page }: { page: Page }): Promise<v
     () => renderColorSwatchHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="color-swatch-hydration-root">${markup}</div>`,
   );
   const swatch = page.locator('#hydrated-swatch');

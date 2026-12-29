@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { realpath } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { preview } from 'vite';
+import { launchBrowser } from './launch-browser.mjs';
 
 const appRoot = await realpath(
   resolve(process.argv[2] ?? fileURLToPath(new URL('../examples/solid-starter/', import.meta.url))),
@@ -25,7 +26,7 @@ async function main() {
   try {
     const address = server.httpServer.address();
     assert.ok(address && typeof address !== 'string', 'Vite preview has no TCP port.');
-    browser = await chromium.launch();
+    browser = await launchBrowser();
     const page = await browser.newPage();
     const errors = [];
     page.on(

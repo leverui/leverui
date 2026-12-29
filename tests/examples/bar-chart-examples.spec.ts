@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { svgTextPosition } from './svg-text-position';
 import { waitForFonts } from './fonts';
 import { barChartVariantIds as variantIds } from './bar-chart-variant-ids';
 
@@ -125,11 +126,7 @@ async function checksVariantPresentation({ page }: { page: Page }): Promise<void
   const valueLabel = page.locator('#storybook-root [data-bar-marks] text').first();
   await expect(valueLabel).toHaveCSS('font-size', '12px');
   await waitForFonts(page);
-  const labelY = await valueLabel.evaluate(
-    /** Read the first value label's vertical browser position. */
-    (element) => Math.round(element.getBoundingClientRect().y),
-  );
-  expect(labelY).toBe(71);
+  expect((await svgTextPosition(valueLabel)).start.y).toBeCloseTo(82.6, 0);
   await openStory(page, 'fill-with-value');
   const signedLabel = page.locator('#storybook-root [data-bar-marks] text').first();
   await expect(signedLabel).toHaveCSS('font-weight', '500');
@@ -157,8 +154,11 @@ async function checksVariantPresentation({ page }: { page: Page }): Promise<void
   await expect(seamless).toHaveAttribute('stroke', 'var(--lui-colors-bg)');
   expect(
     await seamless.evaluate(
-      /** Match the first sales bar height at the gallery viewport. */
-      (element) => Math.round(element.getBoundingClientRect().height),
+      /** Match the first sales bar height; its client box also counts the stroke in Firefox. */
+      (element) => {
+        const series = element as SVGGraphicsElement;
+        return Math.round(series.getBBox().height * (series.getScreenCTM()?.d ?? 1));
+      },
     ),
   ).toBe(257);
 }

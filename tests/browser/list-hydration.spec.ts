@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 const rendererPath = fileURLToPath(
@@ -28,7 +29,8 @@ async function verifiesListHydration({ page }: { page: Page }): Promise<void> {
   const markup = renderServerMarkup();
   expect(markup).toContain('hydrated-nested-list');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="list-hydration-root">${markup}</div>`,
   );
   const ids = [

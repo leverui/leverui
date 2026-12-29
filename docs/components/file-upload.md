@@ -123,7 +123,6 @@ anchor props, including `href`.
 
 ## Customize with CSS
 
-Load the [package stylesheet](../getting-started.md) first, then your CSS.
 Every part has a `.lui-file-upload__*` class, including the hidden input.
 
 ```css

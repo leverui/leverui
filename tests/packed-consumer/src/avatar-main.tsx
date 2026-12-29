@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './avatar.css';
 import { render } from '@solidjs/web';
 import { PackedAvatar } from './avatar-example';

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { Dynamic, renderToString, type JSX } from '@solidjs/web';
 import type { Loader as LoaderExport, LoaderOverlay as LoaderOverlayExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Loader: typeof LoaderExport;
@@ -90,7 +91,7 @@ async function verifiesServerLoader({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toContain('id="server-bypass"');
   expect(markup).toContain('lui-loader-overlay');
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('#server-loader')).toHaveCSS('display', 'contents');
   await expect(page.locator('#server-loader .lui-spinner')).toHaveCSS('width', '16px');
   await expect(page.locator('#server-overlay')).toHaveCSS('width', '200px');

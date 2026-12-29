@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './switch.css';
 import { render } from '@solidjs/web';
 import { PackedSwitch } from './switch-example';

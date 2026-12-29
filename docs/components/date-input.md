@@ -149,7 +149,7 @@ sets the text direction and locale for the date inputs inside it.
 
 ## Customize with CSS
 
-Load the Lever UI stylesheet before your own CSS. `size` and `variant` are
+`size` and `variant` are
 responsive. Each part has a class, such as
 `.lui-date-input__segmentGroup`. Style the classes or set
 `--lui-date-input-root-gap`, `--lui-date-input-border-color`,

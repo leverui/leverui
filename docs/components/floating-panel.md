@@ -112,11 +112,7 @@ Open a panel from code anywhere with [`createOverlay`](overlay-manager.md).
 
 ## Customize with CSS
 
-Load the [package stylesheet](../getting-started.md) first. Each part has a
-`lui-floating-panel__<part>` class and a part attribute, such as
-`data-floating-panel-content`. A selector that starts from an element around
-`Root` does not reach a part in a portal. Use a class on the part for one
-panel, a selector for every panel, or `style` for a single value.
+To restyle a part, add a `class` and write CSS for it:
 
 ```tsx
 <FloatingPanel.Content class="notes-panel" style={{ 'max-height': '80vh' }}>
@@ -125,12 +121,22 @@ panel, a selector for every panel, or `style` for a single value.
 ```
 
 ```css
-@layer lui.recipes {
-  .notes-panel[data-lui-floating-panel-css] {
-    border: 1px solid var(--lui-colors-border);
-  }
+.notes-panel {
+  border: 1px solid var(--lui-colors-border);
 }
 ```
+
+| To style            | Use                                                           |
+| ------------------- | ------------------------------------------------------------- |
+| One panel           | A class on the part, as in the example.                       |
+| Every panel         | The part's own class, such as `.lui-floating-panel__content`. |
+| One value on a part | The part's `style` prop.                                      |
+
+Each part also has an attribute, such as `data-floating-panel-content`.
+
+Inside a `Portal`, the panel is no longer inside the element around `Root`. A
+selector that starts from that element, such as
+`.sidebar .lui-floating-panel__content`, does not match.
 
 `--lui-colors-bg-panel` sets the content's default background. `unstyled`
 on a part or on `Root` turns off its Lever UI styles.

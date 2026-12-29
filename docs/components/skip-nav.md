@@ -27,7 +27,7 @@ import { SkipNavContent, SkipNavLink } from '@leverui/components';
 ## Guides
 
 `SkipNavContent` marks where `SkipNavLink` jumps to. The link is hidden until
-it has focus. Finish the [stylesheet setup](../getting-started.md) first.
+it has focus.
 
 Both parts use `lui-skip-nav` as the target id by default. For another
 target, give **both** parts the same `id`. On `SkipNavLink`, `id` sets the

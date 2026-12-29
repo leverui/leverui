@@ -39,6 +39,7 @@ import { verifyPackedCombobox } from './packed-consumer-combobox.mjs';
 import { verifyPackedAccordion } from './packed-consumer-accordion.mjs';
 import { verifyPackedActionBar } from './packed-consumer-action-bar.mjs';
 import { verifyPackedCollapsible } from './packed-consumer-collapsible.mjs';
+import { enableBrowserClipboard } from '../tests/browser/clipboard-test-setup.ts';
 
 const consumerDirectory = process.argv[2];
 assert.ok(consumerDirectory, 'Pass the packed consumer directory.');
@@ -110,6 +111,7 @@ async function verifyBrowser(page, url) {
   await page.goto(new URL('layout.html', url).href);
   await verifyPackedLayout(page);
   await verifyPackedSplitter(page);
+  await enableBrowserClipboard(page);
   await page.goto(new URL('presentation.html', url).href);
   await verifyPackedAvatar(page);
   await verifyPackedBadge(page);

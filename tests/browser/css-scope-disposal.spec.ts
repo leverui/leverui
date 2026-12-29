@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import { renderCssScopeDisposalExample } from '../../.storybook/css-scope-disposal-example';
 import type { Box as BoxExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerParts = {
   Box: typeof BoxExport;
@@ -39,7 +40,8 @@ function markSibling(element: Element): void {
 async function verifiesCssScopeDisposal({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderServerExample);
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style data-testid="scope-css">${scopedCss}</style><div id="hydration-root">${markup}</div>`,
   );
 

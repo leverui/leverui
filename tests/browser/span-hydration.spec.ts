@@ -5,6 +5,7 @@ import {
   renderSpanHydrationTree,
   type SpanHydrationComponents,
 } from '../../.storybook/span-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SpanHydrationComponents;
@@ -27,7 +28,8 @@ async function verifiesSpanHydration({ page }: { page: Page }): Promise<void> {
   );
   expect(markup).toContain('id="hydrated-span"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="span-hydration-root">${markup}</div>`,
   );
   const span = page.locator('#hydrated-span');

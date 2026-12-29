@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.select {
   @media (min-width: 1024px) {
     .lui-select__trigger:not([data-unstyled])[data-variant-lg='outline'] {
       --lui-private-select-background: transparent;

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.sparkline {
   .lui-sparkline:not([data-unstyled]) {
     display: block;
     overflow: visible;

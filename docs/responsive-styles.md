@@ -4,10 +4,10 @@ Adapt a component's styles to the viewport width. Props such as `size` take a
 different value for each breakpoint, and your own CSS can use media queries at
 the same widths.
 
-Load the default stylesheet once, before your own CSS.
+Importing a component loads its default styles. Import custom CSS in the app
+entry.
 
 ```tsx
-import '@leverui/components/styles.css';
 import './app.css';
 import { Box, Button } from '@leverui/components';
 

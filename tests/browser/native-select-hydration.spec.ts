@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { NativeSelectHydrationComponents } from '../../.storybook/native-select-hydration-tree';
 import { renderNativeSelectHydrationTree } from '../../.storybook/native-select-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as NativeSelectHydrationComponents;
@@ -25,7 +26,8 @@ async function verifiesNativeSelectHydration({ page }: { page: Page }): Promise<
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready&viewMode=story');
   await expect(page.getByTestId('hydration-host')).toBeVisible();
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><form id="native-select-form"><div id="native-select-hydration-root">${markup}</div></form>`,
   );
   const select = page.locator('#hydrated-native-select-field');

@@ -16,8 +16,7 @@ import { SimpleGrid } from '@leverui/components';
 ## Guides
 
 Equal-width columns, set with `columns` or `minChildWidth`. Takes the same
-layout aliases and HTML props as [Grid](grid.md). Import the
-[Lever UI stylesheet](../getting-started.md) once.
+layout aliases and HTML props as [Grid](grid.md).
 
 `columns` is the number of columns. Responsive. `minChildWidth="16rem"` gives
 `auto-fit` columns that wrap as space runs out, and overrides `columns`. A

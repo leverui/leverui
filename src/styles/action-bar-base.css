@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.action-bar {
   .lui-action-bar__positioner:not([data-unstyled]) {
     position: fixed;
     display: flex;

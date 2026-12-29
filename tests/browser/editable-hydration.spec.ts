@@ -6,6 +6,7 @@ import {
   type EditableHydrationComponents,
 } from '../../.storybook/editable-hydration-tree';
 import { readEditableSubmitKey } from './editable-submit-key';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as EditableHydrationComponents;
@@ -27,7 +28,8 @@ async function verifiesEditableHydration({ page }: { page: Page }): Promise<void
     () => renderEditableHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="editable-hydration-root">${markup}</div>`,
   );
 

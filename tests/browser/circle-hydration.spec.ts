@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { CircleHydrationComponents } from '../../.storybook/circle-hydration-tree';
 import { renderCircleHydrationTree } from '../../.storybook/circle-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as CircleHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesCircleHydration({ page }: { page: Page }): Promise<void> 
     () => renderCircleHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="circle-hydration-root">${markup}</div>`,
   );
   const circle = page.locator('#hydrated-circle');

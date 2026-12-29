@@ -93,8 +93,6 @@ Also accepts the standard input attributes and events, a `ref`, `class`, and
 
 ## Customize with CSS
 
-Import your CSS after `styles.css`.
-
 ```css
 .account-form {
   --lui-colors-bg-muted: #f4f0fa;

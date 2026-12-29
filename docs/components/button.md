@@ -37,8 +37,7 @@ export function Demo() {
 
 ## Customization
 
-Style with plain CSS and the `--lui-*` variables. Load your CSS after
-`@leverui/components/styles.css`.
+Style with plain CSS and the `--lui-*` variables.
 
 ### Adding a new variant
 

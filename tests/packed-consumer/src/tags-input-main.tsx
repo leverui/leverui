@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './tags-input.css';
 import { render } from '@solidjs/web';
 import { PackedTagsInput } from './tags-input-example';

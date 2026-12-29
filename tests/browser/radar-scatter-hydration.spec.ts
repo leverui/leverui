@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { RadarScatterHydrationComponents } from '../../.storybook/radar-scatter-hydration-tree';
 import { renderRadarScatterHydrationTree } from '../../.storybook/radar-scatter-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as RadarScatterHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesChartHydration({ page }: { page: Page }): Promise<void> {
     () => renderRadarScatterHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="radar-scatter-hydration-root" style="width:420px">${markup}</div>`,
   );
   const radar = page.getByRole('img', { name: 'Hydrated radar chart' });

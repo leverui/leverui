@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Button as ButtonExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = { Button: typeof ButtonExport };
 const serverEntry = '../../dist/server/index.js';
@@ -17,7 +18,8 @@ async function verifiesConsumerOverride({ page }: { page: Page }): Promise<void>
   }
 
   const markup = renderToString(renderExample);
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>:root { --lui-colors-gray-solid: rgb(98, 84, 199); }</style>${markup}`,
   );
 
