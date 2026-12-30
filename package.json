@@ -62,8 +62,7 @@
       "default": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./styles/*.css": "./dist/styles/*.css",
-    "./styles/manifest.json": "./dist/styles/manifest.json",
+    "./styles/layers.css": "./dist/styles/layers.css",
     "./package.json": "./package.json"
   },
   "sideEffects": [

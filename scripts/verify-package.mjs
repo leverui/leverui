@@ -18,15 +18,15 @@ assert.equal(
   new URL('../dist/styles.css', import.meta.url).href,
 );
 assert.match(defaultCss, /@layer lui\.reset,lui\.base,lui\.tokens,lui\.recipes,lui\.utilities;/);
-assert.equal(manifest.exports['./styles/*.css'], './dist/styles/*.css');
 assert.equal(
-  import.meta.resolve('@leverui/components/styles/button.css'),
-  new URL('../dist/styles/button.css', import.meta.url).href,
+  import.meta.resolve('@leverui/components/styles/layers.css'),
+  new URL('../dist/styles/layers.css', import.meta.url).href,
 );
-assert.equal(
-  import.meta.resolve('@leverui/components/styles/manifest.json'),
-  new URL('../dist/styles/manifest.json', import.meta.url).href,
-);
+// A component's stylesheet loads with its module; apps cannot import one by name.
+for (const hidden of ['./styles/*.css', './styles/button.css', './styles/manifest.json']) {
+  assert.equal(manifest.exports[hidden], undefined);
+}
+assert.throws(() => import.meta.resolve('@leverui/components/styles/button.css'));
 const serverTarget = {
   development: { module: `./dist/${styledServerEntry}`, default: './dist/server/index.js' },
   default: './dist/server/index.js',
