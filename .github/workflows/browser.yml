@@ -68,3 +68,5 @@ jobs:
       - run: node scripts/verify-gallery-styles.mjs
       # Every guide's examples, built as an app that installs the packed package.
       - run: node scripts/verify-guide-styles.mjs
+      # The code every guide shows, type checked and mounted in that same kind of app.
+      - run: node scripts/verify-guide-code-panels.mjs

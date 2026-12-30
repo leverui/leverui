@@ -55,9 +55,8 @@ export function Demo() {
 ### Shadow DOM
 
 ```tsx
-import { EnvironmentProvider } from '@leverui/components';
+import { EnvironmentProvider, Portal } from '@leverui/components';
 import { createSignal, Show } from 'solid-js';
-import { Portal } from '@solidjs/web';
 
 export function Demo() {
   const [shadowRoot, setShadowRoot] = createSignal<ShadowRoot>();

@@ -3,13 +3,13 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readGuidePanels } from './guide-code-panel-reader.mjs';
 import { consumerEntry, importedPackages, writePanel } from './guide-panel-consumer.mjs';
+import { useGuideSite } from './guide-site-server.mjs';
+import { requestedGuideSlugs } from './guide-slugs.mjs';
 import { withPackedPreview } from './packed-consumer-preview.mjs';
 import { installConsumer, prepareConsumer, run, runTypecheck } from './packed-consumer-setup.mjs';
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
-const slugs = process.argv.slice(2);
 /** Copy complete programs from the guide so they are compiled but not mounted. */
 async function writeGuideFences(directory, slug) {
   const guide = await readFile(join(projectDirectory, `docs/components/${slug}.md`), 'utf8');
@@ -62,9 +62,12 @@ async function verifyConsumer(page, mounts) {
 
 /** Pack the public package and verify the guides' displayed code outside the repo. */
 async function main() {
-  assert.ok(slugs.length, 'Pass at least one component guide slug.');
+  const slugs = await requestedGuideSlugs();
   const directory = await mkdtemp(join(tmpdir(), 'leverui-guide-panels-'));
+  const stopSite = await useGuideSite();
   try {
+    // The reader takes the site's address when it loads, so load it once the site is known.
+    const { readGuidePanels } = await import('./guide-code-panel-reader.mjs');
     const guides = [];
     for (const slug of slugs) guides.push({ slug, panels: await readGuidePanels(slug) });
     await prepareConsumer(directory, {
@@ -84,17 +87,21 @@ async function main() {
       await writeGuideFences(directory, slug);
     }
     await configureConsumer(directory, mounts);
-    await installConsumer(directory, { offline: true });
+    await installConsumer(directory);
     runTypecheck(['--noEmit', '-p', 'tsconfig.guide.json'], directory);
     run('pnpm', ['exec', 'vite', 'build'], directory);
-    await withPackedPreview(
-      directory,
-      '/',
-      /** Run the shared mount check against the production build. */
-      (page) => verifyConsumer(page, mounts),
-    );
-    console.log(`${mounts.length} copied guide examples passed for: ${slugs.join(', ')}.`);
+    // A guide with code samples but no live examples has nothing to mount.
+    if (mounts.length > 0) {
+      await withPackedPreview(
+        directory,
+        '/',
+        /** Run the shared mount check against the production build. */
+        (page) => verifyConsumer(page, mounts),
+      );
+    }
+    console.log(`${mounts.length} copied guide examples passed for ${slugs.length} guides.`);
   } finally {
+    stopSite();
     await rm(directory, { recursive: true, force: true });
   }
 }
