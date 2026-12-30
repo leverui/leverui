@@ -110,7 +110,8 @@ async function verifyServerStyles(directory) {
     ignoreScripts: true,
     tools: ['typescript', 'vite', '@solidjs/vite-plugin'],
   });
-  await installConsumer(directory, { offline: true });
+  // This check also runs on its own, where no earlier install has cached the registry data an offline install needs.
+  await installConsumer(directory);
   const app = join(directory, fixture);
   const vite = join(directory, 'node_modules/vite/bin/vite.js');
   await withServer(

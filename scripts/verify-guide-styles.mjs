@@ -106,7 +106,8 @@ async function prepareGuides(directory, slugs) {
     if (mounts.length) mountsBySlug.set(slug, mounts);
   }
   await writeFile(join(directory, 'vite.config.ts'), viteConfig);
-  await installConsumer(directory, { offline: true });
+  // This check also runs on its own, where no earlier install has cached the registry data an offline install needs.
+  await installConsumer(directory);
   return mountsBySlug;
 }
 
