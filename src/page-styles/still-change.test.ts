@@ -1,30 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  adoptedSheets as adopted,
+  ScriptedSheet,
+  stubScriptedSheets,
+} from '../../tests/support/fake-fade';
 import { changeWithoutTransitions } from './still-change';
 
-/** A stylesheet made from script, which the test DOM does not provide. */
-class ScriptedSheet {
-  text = '';
-
-  /** Keep the rules the sheet was given. */
-  replaceSync(text: string): void {
-    this.text = text;
-  }
-}
-
-/** Read the stylesheets the page holds from script. */
-function adopted(): ScriptedSheet[] {
-  return document.adoptedStyleSheets as unknown as ScriptedSheet[];
-}
-
 describe('changeWithoutTransitions', () => {
-  beforeEach(() => {
-    vi.stubGlobal('CSSStyleSheet', ScriptedSheet);
-    Object.defineProperty(document, 'adoptedStyleSheets', {
-      value: [],
-      writable: true,
-      configurable: true,
-    });
-  });
+  beforeEach(stubScriptedSheets);
 
   afterEach(() => {
     vi.unstubAllGlobals();

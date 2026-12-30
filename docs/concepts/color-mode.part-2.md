@@ -18,6 +18,8 @@ A ready-made toggle: a sun in light mode, a moon in dark mode. Shows a skeleton
 until the browser takes over. Takes `IconButton` props such as `size` and
 `variant`. `ColorModeIcon` is the icon on its own.
 
+`fade={false}` changes the mode at once. See [The fade](#the-fade).
+
 <!-- example: color-mode/IconButton -->
 
 ## Forced Color Mode

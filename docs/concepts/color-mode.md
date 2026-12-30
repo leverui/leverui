@@ -108,6 +108,10 @@ options.
 
 Call it in any component.
 
+| Option | Type      | Default | Description                                                 |
+| ------ | --------- | ------- | ----------------------------------------------------------- |
+| `fade` | `boolean` | `true`  | Fade from one mode to the other. See [The fade](#the-fade). |
+
 | Returns           | Type                          | Description                  |
 | ----------------- | ----------------------------- | ---------------------------- |
 | `colorMode`       | `Accessor<'light' \| 'dark'>` | Current mode: `colorMode()`. |
@@ -119,17 +123,40 @@ Call it in any component.
 Both functions change the whole page and save the choice. Every component that
 calls `createColorMode` updates together.
 
-### Colors change at once
+### The fade
 
-`setColorMode`, `toggleColorMode`, and `ColorModeButton` change every color on
-the page at the same moment. This prevents a flicker: an element with a CSS
-transition would otherwise fade to its new color while the rest of the page had
-already changed. No setup is needed.
+`setColorMode`, `toggleColorMode`, and `ColorModeButton` fade the whole page
+from one mode to the other. The fade takes 300 ms. No setup is needed.
 
-The flicker can still appear in two cases:
+To change how long the fade takes, set `--lui-color-mode-fade-duration`:
 
-- Code that sets `data-lui-color-mode` itself. Call `setColorMode` instead.
-- Elements inside a shadow root.
+```css
+:root {
+  --lui-color-mode-fade-duration: 500ms;
+}
+```
+
+To change the mode at once, turn the fade off:
+
+```tsx
+const { toggleColorMode } = createColorMode({ fade: false });
+```
+
+The mode also changes at once in these cases:
+
+- The browser cannot fade a page. Chrome 111, Safari 18, and Firefox 144 are
+  the first versions that can.
+- The device asks for reduced motion.
+- The tab is not visible.
+
+During the fade:
+
+- The page shows the new mode one frame after the call. `colorMode()` and the
+  `data-lui-color-mode` attribute change then.
+- The page ignores clicks.
+
+Code that sets `data-lui-color-mode` itself gets no fade. Call `setColorMode`
+instead.
 
 ## `createColorModeValue`
 

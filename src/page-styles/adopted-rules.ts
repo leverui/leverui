@@ -19,6 +19,14 @@ export function adoptRules(
   return sheet;
 }
 
+/** Take a stylesheet that script added out of the page. */
+export function removeRules(page: Document, sheet: CSSStyleSheet): void {
+  page.adoptedStyleSheets = page.adoptedStyleSheets.filter(
+    /** Keep every stylesheet but the one being taken out. */
+    (adopted) => adopted !== sheet,
+  );
+}
+
 /**
  * Apply the page's pending styles, then take out a stylesheet that kept transitions off.
  *
@@ -27,8 +35,5 @@ export function adoptRules(
  */
 export function applyStylesThenRemove(page: Document, sheet: CSSStyleSheet): void {
   page.documentElement.getBoundingClientRect();
-  page.adoptedStyleSheets = page.adoptedStyleSheets.filter(
-    /** Keep every stylesheet but the one being taken out. */
-    (adopted) => adopted !== sheet,
-  );
+  removeRules(page, sheet);
 }

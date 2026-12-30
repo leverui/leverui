@@ -78,6 +78,13 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 - New export: `@leverui/components/styles/layers.css`, which sets the order of
   the layers.
 
+- `setColorMode`, `toggleColorMode`, and `ColorModeButton` fade the whole page
+  from one mode to the other, where the browser can. The page shows the new
+  mode one frame after the call, not during it. To change the mode at once,
+  pass `fade: false` to `createColorMode` or `fade={false}` to
+  `ColorModeButton`. To change how long the fade takes, set
+  `--lui-color-mode-fade-duration`.
+
 ### Fixed
 
 - Menu, Select, Combobox, HoverCard, and ColorPicker no longer shake when they
@@ -89,9 +96,8 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 - Safari no longer fades components in from the browser's default styles when
   a page loads.
 - Switching the color mode no longer flickers. An element with a transition
-  faded to its new color while the rest of the page had already changed.
-  `setColorMode`, `toggleColorMode`, and `ColorModeButton` now change every
-  color at once.
+  faded to its new color while the rest of the page had already changed. Every
+  color now changes together.
 - Stack, Wrap, and Bleed resolve custom spacing tokens whose names start with
   a digit, such as `2xs` and `2xl`. They wrote the name as raw CSS before, so
   the gap was lost.
