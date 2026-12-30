@@ -10,6 +10,8 @@ import { withPackedPreview } from './packed-consumer-preview.mjs';
 import { installConsumer, prepareConsumer, run, runTypecheck } from './packed-consumer-setup.mjs';
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
+/** The most examples one page mounts. A page with every guide's examples is too large to load. */
+const examplesPerPage = 100;
 /** Copy complete programs from the guide so they are compiled but not mounted. */
 async function writeGuideFences(directory, slug) {
   const guide = await readFile(join(projectDirectory, `docs/components/${slug}.md`), 'utf8');
@@ -24,8 +26,8 @@ async function writeGuideFences(directory, slug) {
   }
 }
 
-/** Add any extra packages the examples import. */
-async function configureConsumer(directory, mounts) {
+/** Write the build and type check settings for the copied examples. */
+async function configureConsumer(directory) {
   await writeFile(
     join(directory, 'vite.config.ts'),
     "import { defineConfig } from 'vite';\nimport solid from '@solidjs/vite-plugin';\nexport default defineConfig({ plugins: [solid()] });\n",
@@ -34,7 +36,6 @@ async function configureConsumer(directory, mounts) {
     join(directory, 'tsconfig.guide.json'),
     JSON.stringify({ extends: './tsconfig.json', include: ['src/guide/**/*.tsx'], exclude: [] }),
   );
-  await writeFile(join(directory, 'src/main.tsx'), consumerEntry(mounts));
 }
 
 /** Confirm every copied example mounted content without a runtime failure. */
@@ -58,6 +59,27 @@ async function verifyConsumer(page, mounts) {
   );
   assert.deepEqual(empty, []);
   assert.deepEqual(errors, []);
+}
+
+/** Split the examples into pages small enough to load. */
+function pagesOf(mounts) {
+  const pages = [];
+  for (let start = 0; start < mounts.length; start += examplesPerPage) {
+    pages.push(mounts.slice(start, start + examplesPerPage));
+  }
+  return pages;
+}
+
+/** Build one page of examples and confirm each of them mounts. */
+async function verifyPage(directory, mounts) {
+  await writeFile(join(directory, 'src/main.tsx'), consumerEntry(mounts));
+  run('pnpm', ['exec', 'vite', 'build'], directory);
+  await withPackedPreview(
+    directory,
+    '/',
+    /** Run the shared mount check against the production build. */
+    (page) => verifyConsumer(page, mounts),
+  );
 }
 
 /** Pack the public package and verify the guides' displayed code outside the repo. */
@@ -86,19 +108,11 @@ async function main() {
       }
       await writeGuideFences(directory, slug);
     }
-    await configureConsumer(directory, mounts);
+    await configureConsumer(directory);
     await installConsumer(directory);
     runTypecheck(['--noEmit', '-p', 'tsconfig.guide.json'], directory);
-    run('pnpm', ['exec', 'vite', 'build'], directory);
-    // A guide with code samples but no live examples has nothing to mount.
-    if (mounts.length > 0) {
-      await withPackedPreview(
-        directory,
-        '/',
-        /** Run the shared mount check against the production build. */
-        (page) => verifyConsumer(page, mounts),
-      );
-    }
+    // A guide with code samples but no live examples adds nothing to mount.
+    for (const page of pagesOf(mounts)) await verifyPage(directory, page);
     console.log(`${mounts.length} copied guide examples passed for ${slugs.length} guides.`);
   } finally {
     stopSite();
