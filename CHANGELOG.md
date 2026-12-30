@@ -88,6 +88,10 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
   [Customize with CSS](https://leverui.com/docs/theme-guide#animate-a-popup-by-its-side).
 - Safari no longer fades components in from the browser's default styles when
   a page loads.
+- Switching the color mode no longer flickers. An element with a transition
+  faded to its new color while the rest of the page had already changed.
+  `setColorMode`, `toggleColorMode`, and `ColorModeButton` now change every
+  color at once.
 - Stack, Wrap, and Bleed resolve custom spacing tokens whose names start with
   a digit, such as `2xs` and `2xl`. They wrote the name as raw CSS before, so
   the gap was lost.

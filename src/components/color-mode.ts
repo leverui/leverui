@@ -1,4 +1,5 @@
 import { createSignal, onSettled, type Accessor } from 'solid-js';
+import { changeWithoutTransitions } from '../page-styles/still-change';
 
 /** The document's light or dark appearance. */
 export type ColorMode = 'light' | 'dark';
@@ -58,10 +59,16 @@ function appliedColorMode(): ColorMode {
 /** Apply a mode to the document and remember it when storage is available. */
 function applyColorMode(mode: ColorMode): void {
   const root = document.documentElement;
-  root.setAttribute(colorModeAttribute, mode);
-  root.classList.toggle('dark', mode === 'dark');
-  root.classList.toggle('light', mode === 'light');
-  root.style.colorScheme = mode;
+  changeWithoutTransitions(
+    document,
+    /** Switch every color at once, so no element fades to the new mode on its own. */
+    () => {
+      root.setAttribute(colorModeAttribute, mode);
+      root.classList.toggle('dark', mode === 'dark');
+      root.classList.toggle('light', mode === 'light');
+      root.style.colorScheme = mode;
+    },
+  );
   try {
     localStorage.setItem(colorModeStorageKey, mode);
   } catch {

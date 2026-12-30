@@ -119,6 +119,18 @@ Call it in any component.
 Both functions change the whole page and save the choice. Every component that
 calls `createColorMode` updates together.
 
+### Colors change at once
+
+`setColorMode`, `toggleColorMode`, and `ColorModeButton` change every color on
+the page at the same moment. This prevents a flicker: an element with a CSS
+transition would otherwise fade to its new color while the rest of the page had
+already changed. No setup is needed.
+
+The flicker can still appear in two cases:
+
+- Code that sets `data-lui-color-mode` itself. Call `setColorMode` instead.
+- Elements inside a shadow root.
+
 ## `createColorModeValue`
 
 Picks one of two values by mode. `value()` returns the first in light mode and

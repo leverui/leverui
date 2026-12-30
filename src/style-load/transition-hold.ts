@@ -1,3 +1,9 @@
+import {
+  adoptRules,
+  applyStylesThenRemove,
+  canAdoptStylesheets,
+} from '../page-styles/adopted-rules';
+
 /** The relation that marks a link as a stylesheet, and the one that marks it as an optional theme. */
 const stylesheetRelation = 'stylesheet';
 const alternateRelation = 'alternate';
@@ -45,30 +51,6 @@ function eventFired(target: EventTarget, names: readonly string[]): Promise<void
   );
 }
 
-/** Report whether script can add a stylesheet to the page, which older browsers cannot. */
-function canAdoptStylesheets(page: Document, view: Window & typeof globalThis): boolean {
-  return (
-    'adoptedStyleSheets' in page &&
-    typeof view.CSSStyleSheet === 'function' &&
-    'replaceSync' in view.CSSStyleSheet.prototype &&
-    typeof view.matchMedia === 'function'
-  );
-}
-
-/**
- * Apply the loaded stylesheets, then let transitions run again.
- *
- * Measuring the page makes the browser apply the styles now, while the hold is still in place.
- * Lifting the hold afterwards changes only `transition`, which starts nothing.
- */
-function release(page: Document, hold: CSSStyleSheet): void {
-  page.documentElement.getBoundingClientRect();
-  page.adoptedStyleSheets = page.adoptedStyleSheets.filter(
-    /** Keep every stylesheet but the hold. */
-    (sheet) => sheet !== hold,
-  );
-}
-
 /**
  * Keep Lever UI's elements from starting transitions while the page's stylesheets load.
  *
@@ -80,12 +62,10 @@ function release(page: Document, hold: CSSStyleSheet): void {
 export function holdTransitionsWhileStylesLoad(page: Document): void {
   const view = page.defaultView;
   if (!view || !page.head || page.readyState === loadedState) return;
-  if (!canAdoptStylesheets(page, view)) return;
+  if (!canAdoptStylesheets(page, view) || typeof view.matchMedia !== 'function') return;
   const loading = loadingStylesheets(page, view);
   if (loading.length === 0) return;
-  const hold = new view.CSSStyleSheet();
-  hold.replaceSync(holdRule);
-  page.adoptedStyleSheets = [...page.adoptedStyleSheets, hold];
+  const hold = adoptRules(page, view, holdRule);
   const stylesheetsSettled = Promise.all(
     loading.map(
       /** Wait for one stylesheet to load or fail. */
@@ -95,6 +75,6 @@ export function holdTransitionsWhileStylesLoad(page: Document): void {
   // A stylesheet that failed before this ran fires no further event, so the window's load ends the wait.
   void Promise.race([stylesheetsSettled, eventFired(view, ['load'])]).then(
     /** Lift the hold once the stylesheets are in. */
-    () => release(page, hold),
+    () => applyStylesThenRemove(page, hold),
   );
 }
