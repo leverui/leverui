@@ -11,7 +11,7 @@ async function verifiesHoverCardContract({ page }: { page: Page }): Promise<void
   await expect(content).toBeVisible();
   await expect(page.getByTestId('hover-open')).toHaveText('true');
   await expect(content).toHaveJSProperty('tagName', 'DIV');
-  await expect(content).toHaveClass(/hoverCard__content/);
+  await expect(content).toHaveClass(/lui-hover-card__content/);
   await expect(content).toHaveCSS('padding', '20px');
   await expect(page.getByTestId('hover-arrow')).toBeVisible();
   await expect(page.getByTestId('hover-arrow').locator('[data-hover-card-arrow-tip]')).toHaveCount(

@@ -141,7 +141,7 @@ Set `z-index` on the element that positions the popup, not on its content:
 | Menu        | `.lui-menu__positioner`         |
 | Select      | `.lui-select__positioner`       |
 | Combobox    | `.lui-combobox__positioner`     |
-| HoverCard   | `.lui-hoverCard__positioner`    |
+| HoverCard   | `.lui-hover-card__positioner`   |
 | Tooltip     | `.lui-tooltip__positioner`      |
 | DatePicker  | `.lui-date-picker__positioner`  |
 | ColorPicker | `.lui-color-picker__positioner` |

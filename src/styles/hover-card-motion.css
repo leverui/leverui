@@ -1,5 +1,5 @@
 @layer lui.recipes.hover-card {
-  .lui-hoverCard__content:not([data-unstyled]) {
+  .lui-hover-card__content:not([data-unstyled]) {
     &[data-state='open'] {
       animation-duration: var(--lui-durations-fast);
 

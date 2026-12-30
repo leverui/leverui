@@ -27,6 +27,10 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 - `@leverui/components/styles.css` ships without whitespace or comments, which
   makes it about 16% smaller. Rules and values are unchanged.
 
+- **Breaking:** HoverCard's classes are now written with a hyphen, like every
+  other component's: `.lui-hover-card__content`, not
+  `.lui-hoverCard__content`. Rename `.lui-hoverCard__*` selectors in CSS.
+
 - **Breaking:** Importing a component now loads its styles. Remove the
   stylesheet import from an app that uses a bundler:
 

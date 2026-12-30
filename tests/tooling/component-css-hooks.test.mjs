@@ -20,14 +20,14 @@ async function loads(sheets, hook) {
 /** Classes, recipe helper names, and style attributes count; variables and other attributes do not. */
 function findsAppliedHooks() {
   const code = [
-    'template(`<div class="lui-dialog__content lui-hoverCard__arrow">`)',
+    'template(`<div class="lui-dialog__content lui-hover-card__arrow">`)',
     'composeRecipeClassNames("tabs__list", local.class)',
     'recipeClassName(`menu__${slot}`)',
     'el.setAttribute("data-lui-drawer-css", "")',
     'style: "color: var(--lui-colors-bg)", "data-lui-icon": ""',
   ].join('\n');
   const { bases, styled } = moduleHooks(code);
-  assert.deepEqual([...bases].sort(), ['dialog', 'drawer', 'hoverCard', 'menu', 'tabs']);
+  assert.deepEqual([...bases].sort(), ['dialog', 'drawer', 'hover-card', 'menu', 'tabs']);
   assert.equal(styled, true);
 }
 
