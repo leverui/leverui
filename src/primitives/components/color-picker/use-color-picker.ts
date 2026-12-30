@@ -3,6 +3,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/solid';
 import { type Accessor, createMemo, createUniqueId } from 'solid-js';
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index';
 import type { MaybeAccessor, Optional } from '../../types';
+import { createOpenPlacement } from '../../positioning/open-placement';
 import { runIfFn } from '../../utils/run-if-fn';
 import { useFieldContext } from '../field/index';
 
@@ -18,6 +19,7 @@ export const useColorPicker = (
   const environment = useEnvironmentContext();
   const field = useFieldContext();
 
+  const openPlacement = createOpenPlacement();
   const machineProps = createMemo<colorPicker.Props>(() => ({
     id,
     ids: {
@@ -30,9 +32,9 @@ export const useColorPicker = (
     readOnly: field?.().readOnly,
     required: field?.().required,
     getRootNode: environment().getRootNode,
-    ...runIfFn(props),
+    ...openPlacement.props(runIfFn(props)),
   }));
 
   const service = useMachine(colorPicker.machine, machineProps);
-  return createMemo(() => colorPicker.connect(service, normalizeProps));
+  return openPlacement.connect(createMemo(() => colorPicker.connect(service, normalizeProps)));
 };

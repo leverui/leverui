@@ -8,6 +8,14 @@ const staticStorybook = process.env.LEVERUI_STORYBOOK_STATIC === '1';
 const exampleGallery = process.env.LEVERUI_STORYBOOK_EXAMPLES === '1';
 const switchGuideOnly = process.env.LEVERUI_SWITCH_GUIDE_ONLY === '1';
 const releaseBrowsers = process.env.LEVERUI_RELEASE_BROWSERS === '1';
+const channelBrowser = process.env.LEVERUI_BROWSER ?? 'chromium';
+const browserChannel = process.env.LEVERUI_BROWSER_CHANNEL;
+const slowTimeout = 180_000;
+
+/** Use an installed build for the browser LEVERUI_BROWSER names, when a channel is set. */
+function installedBuild(browser: string): { channel?: string } {
+  return browserChannel && browser === channelBrowser ? { channel: browserChannel } : {};
+}
 if (!Number.isInteger(storybookPort) || storybookPort < 1 || storybookPort > 65535) {
   throw new Error('LEVERUI_STORYBOOK_PORT must be a valid port number.');
 }
@@ -23,7 +31,7 @@ export default defineConfig({
   testDir: exampleGallery ? './tests/examples' : './tests/browser',
   ...(switchGuideOnly && { testMatch: '**/switch-guide-*.spec.ts' }),
   // GitHub's machines are slower, and gallery tests open many stories in one test.
-  timeout: process.env.CI ? 180_000 : 60_000,
+  timeout: process.env.CI ? slowTimeout : 60_000,
   expect: { timeout: 15_000 },
   workers: 2,
   use: {
@@ -33,11 +41,16 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], ...installedBuild('chromium') },
     },
     ...(releaseBrowsers
       ? [
-          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+          {
+            name: 'firefox',
+            // Firefox opens each story more slowly than Chromium does.
+            timeout: slowTimeout,
+            use: { ...devices['Desktop Firefox'], ...installedBuild('firefox') },
+          },
           { name: 'webkit', use: { ...devices['Desktop Safari'] } },
         ]
       : []),

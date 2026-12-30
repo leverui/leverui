@@ -5,6 +5,7 @@ import {
   renderBlockquoteHydrationTree,
   type BlockquoteHydrationComponents,
 } from '../../.storybook/blockquote-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as BlockquoteHydrationComponents;
@@ -28,7 +29,8 @@ async function verifiesBlockquoteHydration({ page }: { page: Page }): Promise<vo
   expect(markup).toContain('data-variant="solid"');
   expect(markup).toContain('data-justify="start"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="blockquote-hydration-root">${markup}</div>`,
   );
   const quote = page.locator('#hydrated-blockquote');

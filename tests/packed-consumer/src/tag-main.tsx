@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './tag-theme.css';
 import { render } from '@solidjs/web';
 import { PackedTag } from './tag-example';

@@ -5,6 +5,7 @@ import {
   renderQrCodeHydrationTree,
   type QrCodeHydrationComponents,
 } from '../../.storybook/qr-code-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as QrCodeHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesQrHydration({ page }: { page: Page }): Promise<void> {
     () => renderQrCodeHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="qr-hydration-root">${markup}</div>`,
   );
   // Zag 2 writes a root's machine id only on its scoped part attribute; parts

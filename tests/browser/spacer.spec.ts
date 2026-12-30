@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Spacer as SpacerExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Spacer: typeof SpacerExport;
@@ -106,7 +107,8 @@ async function verifiesServerSpacer({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('lui-spacer');
   expect(markup).not.toMatch(/<div[^>]*\s(?:css|unstyled|asChild)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><div style="display:flex;width:180px"><span style="width:40px"></span>${markup}<span style="width:40px"></span></div>`,
   );
   const spacer = page.locator('#server-spacer');

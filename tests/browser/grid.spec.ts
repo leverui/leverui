@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Grid as GridExport, GridItem as GridItemExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Grid: typeof GridExport;
@@ -134,7 +135,7 @@ async function verifiesServerGrid({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<(?:div|section)[^>]*\s(?:templateColumns|colSpan|css)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
   await page.setViewportSize({ width: 600, height: 700 });
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const grid = page.locator('#server-grid');
   const item = page.locator('#server-grid-item');
   await expect(grid).toHaveCSS('display', 'grid');

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.command {
   .lui-command__itemGroup:not([data-unstyled]) {
     display: flex;
     flex-direction: column;

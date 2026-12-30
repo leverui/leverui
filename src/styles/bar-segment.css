@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.bar-segment {
   .lui-bar-segment__root {
     display: flex;
     flex-direction: column;

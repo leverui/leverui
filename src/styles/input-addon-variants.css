@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.input-addon {
   .lui-input-addon:not([data-unstyled])[data-variant='outline'] {
     --lui-private-input-addon-border-width: 1px;
     --lui-private-input-addon-border-color: var(--lui-colors-border);

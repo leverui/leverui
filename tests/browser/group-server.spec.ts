@@ -7,6 +7,7 @@ import type {
   ButtonGroup as ButtonGroupExport,
   Group as GroupExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Button: typeof ButtonExport;
@@ -85,7 +86,7 @@ async function verifiesServerGroup({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<div[^>]*\s(?:orientation|attached|grow|skip|css)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
   await page.setViewportSize({ width: 600, height: 700 });
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const defaultGroup = page.locator('#server-group-default');
   const attached = page.locator('#server-group-attached');
   const responsive = page.locator('#server-group-responsive');

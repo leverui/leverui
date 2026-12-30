@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { Radiomark as RadiomarkExport, RadiomarkProps } from '../../src';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const { Radiomark } = (await import(serverEntry)) as { Radiomark: typeof RadiomarkExport };
@@ -57,7 +58,7 @@ async function verifiesResponsiveCss({ page }: { page: Page }): Promise<void> {
       specimen({ id: `direct-${width}`, checked: true, size, variant, filled }),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${responsive}${direct.join('')}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${responsive}${direct.join('')}`);
   await expect(page.locator('#responsive-mark')).toHaveAttribute('data-filled-2xl', 'false');
   for (const { width } of cases) {
     await page.setViewportSize({ width, height: 600 });
@@ -79,7 +80,7 @@ async function verifiesUncheckedFill({ page }: { page: Page }): Promise<void> {
   const subtle = specimen({ id: 'unchecked-subtle', variant: 'subtle', filled: true });
   const inverted = specimen({ id: 'unchecked-inverted', variant: 'inverted', filled: false });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${responsive}${subtle}${inverted}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${responsive}${subtle}${inverted}`);
   await page.setViewportSize({ width: 600, height: 600 });
   expect(await appearance(page, 'unchecked-responsive')).toEqual(
     await appearance(page, 'unchecked-subtle'),
@@ -110,7 +111,8 @@ async function verifiesConsumerCss({ page }: { page: Page }): Promise<void> {
     'aria-label': 'Selected',
   });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>
       .consumer-mark { color: rgb(12, 34, 56); }
       .consumer-palette {
@@ -162,7 +164,7 @@ async function verifiesFocusAndInvalid({ page }: { page: Page }): Promise<void> 
     'data-invalid': '',
   });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${blue}${red}${invalid}${explicit}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${blue}${red}${invalid}${explicit}`);
   const blueRing = await page.locator('#blue-focus').evaluate(
     /** Read the authored palette-dependent outline color. */
     (element) => getComputedStyle(element).outlineColor,

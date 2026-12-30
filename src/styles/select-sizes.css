@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.select {
   .lui-select__root:not([data-unstyled])[data-size='xs'],
   .lui-select__content:not([data-unstyled])[data-size='xs'] {
     --lui-private-select-trigger-height: var(--lui-sizes-8);

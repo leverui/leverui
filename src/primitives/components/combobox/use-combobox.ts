@@ -3,6 +3,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/solid';
 import { type Accessor, createMemo, createUniqueId } from 'solid-js';
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index';
 import type { MaybeAccessor, Optional } from '../../types';
+import { createOpenPlacement } from '../../positioning/open-placement';
 import { runIfFn } from '../../utils/run-if-fn';
 import type { CollectionItem, ListCollection } from '../collection/index';
 import { useFieldContext } from '../field/index';
@@ -28,6 +29,7 @@ export const useCombobox = <T extends CollectionItem>(
   const id = createUniqueId();
   const field = useFieldContext();
 
+  const openPlacement = createOpenPlacement();
   const machineProps = createMemo(() => ({
     id,
     ids: {
@@ -40,9 +42,11 @@ export const useCombobox = <T extends CollectionItem>(
     invalid: field?.().invalid,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
-    ...runIfFn(props),
+    ...openPlacement.props(runIfFn(props)),
   }));
 
   const service = useMachine(combobox.machine, machineProps);
-  return createMemo(() => combobox.connect<PropTypes, T>(service, normalizeProps));
+  return openPlacement.connect(
+    createMemo(() => combobox.connect<PropTypes, T>(service, normalizeProps)),
+  );
 };

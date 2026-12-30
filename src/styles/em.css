@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.em {
   .lui-em:not([data-unstyled]) {
     font-style: italic;
   }

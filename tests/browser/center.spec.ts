@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Center as CenterExport, CenterProps } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Center: typeof CenterExport;
@@ -145,7 +146,7 @@ async function verifiesServerCenter({ page }: { page: Page }): Promise<void> {
     expect(markup).toContain('Server center');
     expect(markup).not.toMatch(/<div[^>]*\sinline=/);
     await page.setViewportSize({ width: 600, height: 700 });
-    await page.setContent(`<style>${defaultCss}</style>${markup}`);
+    await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
     const center = page.locator('#server-center');
     await expect(center).toHaveCSS('display', 'flex');
     await expect(center).toHaveCSS('align-items', 'center');
@@ -162,7 +163,7 @@ async function verifiesPlainCenterCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainServerCenters);
   await page.setViewportSize({ width: 400, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const inline = page.locator('#plain-server-center');
   await expect(inline).toHaveAttribute('data-inline', 'true');
   await expect(inline).toHaveCSS('display', 'inline-flex');

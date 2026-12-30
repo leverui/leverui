@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Icon as IconExport, IconPropsProvider as PropsProviderExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Icon: typeof IconExport;
@@ -99,7 +100,7 @@ async function verifiesServerIcon({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('aria-hidden="true"');
   expect(markup).not.toMatch(/<svg[^>]*\ssize=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('#server-icon')).toHaveCSS('width', '24px');
   await expect(page.locator('#server-icon')).toHaveCSS('height', '24px');
 }

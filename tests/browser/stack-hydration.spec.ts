@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { StackHydrationComponents } from '../../.storybook/stack-hydration-tree';
 import { renderStackHydrationTree } from '../../.storybook/stack-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as StackHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesStackHydration({ page }: { page: Page }): Promise<void> {
     () => renderStackHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="stack-hydration-root">${markup}</div>`,
   );
   const stack = page.locator('#hydrated-stack');

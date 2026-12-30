@@ -6,6 +6,7 @@ import type {
   PasswordStrengthMeter as PasswordStrengthMeterExport,
 } from '../../src';
 import { renderPasswordHydrationTree } from '../../.storybook/password-input-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerComponents = {
   PasswordInput: typeof PasswordInputExport;
@@ -32,7 +33,8 @@ async function verifiesPasswordHydration({ page }: { page: Page }): Promise<void
     () => renderPasswordHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="password-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-password-root');

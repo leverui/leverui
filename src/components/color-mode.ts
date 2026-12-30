@@ -1,4 +1,6 @@
 import { createSignal, onSettled, type Accessor } from 'solid-js';
+import { changeWithFade } from '../page-styles/faded-change';
+import { changeWithoutTransitions } from '../page-styles/still-change';
 
 /** The document's light or dark appearance. */
 export type ColorMode = 'light' | 'dark';
@@ -10,6 +12,14 @@ export interface ColorModeControls {
   readonly setColorMode: (mode: ColorMode) => void;
   /** Switch the document to the opposite mode. */
   readonly toggleColorMode: () => void;
+}
+
+export interface ColorModeOptions {
+  /**
+   * Fade from one mode to the other. `false` changes the mode at once.
+   * @default true
+   */
+  readonly fade?: boolean | undefined;
 }
 
 const colorModeAttribute = 'data-lui-color-mode';
@@ -55,13 +65,29 @@ function appliedColorMode(): ColorMode {
   return document.documentElement.getAttribute(colorModeAttribute) === 'dark' ? 'dark' : 'light';
 }
 
-/** Apply a mode to the document and remember it when storage is available. */
-function applyColorMode(mode: ColorMode): void {
+/** The mode asked for last, until the page shows it. A fade applies a mode a moment later. */
+let requestedMode: ColorMode | undefined;
+
+/** Write a mode to the document. */
+function writeColorMode(mode: ColorMode): void {
   const root = document.documentElement;
   root.setAttribute(colorModeAttribute, mode);
   root.classList.toggle('dark', mode === 'dark');
   root.classList.toggle('light', mode === 'light');
   root.style.colorScheme = mode;
+  if (requestedMode === mode) requestedMode = undefined;
+}
+
+/** Apply a mode to the document and remember it when storage is available. */
+function applyColorMode(mode: ColorMode, fade: boolean): void {
+  requestedMode = mode;
+  // Both ways change every color together, so no element fades to the new mode on its own.
+  const change = fade ? changeWithFade : changeWithoutTransitions;
+  change(
+    document,
+    /** Switch the document to the mode. */
+    () => writeColorMode(mode),
+  );
   try {
     localStorage.setItem(colorModeStorageKey, mode);
   } catch {
@@ -69,14 +95,16 @@ function applyColorMode(mode: ColorMode): void {
   }
 }
 
-/** Switch the document to the opposite mode. */
-function toggleColorMode(): void {
-  applyColorMode(appliedColorMode() === 'dark' ? 'light' : 'dark');
+/** Name the mode opposite the one asked for last, or the one the document shows. */
+function oppositeColorMode(): ColorMode {
+  return (requestedMode ?? appliedColorMode()) === 'dark' ? 'light' : 'dark';
 }
 
 /** Follow the document's color mode from a component and change it. */
-export function createColorMode(): ColorModeControls {
+export function createColorMode(options: ColorModeOptions = {}): ColorModeControls {
   const [colorMode, setCurrentMode] = createSignal<ColorMode>('light');
+  /** Read the option on each change, so a reactive value is followed. */
+  const fades = (): boolean => options.fade !== false;
 
   onSettled(
     /** Start watching only in the browser, after hydration has finished. */
@@ -98,7 +126,13 @@ export function createColorMode(): ColorModeControls {
     },
   );
 
-  return { colorMode, setColorMode: applyColorMode, toggleColorMode };
+  return {
+    colorMode,
+    /** Switch the document to a mode. */
+    setColorMode: (mode) => applyColorMode(mode, fades()),
+    /** Switch the document to the opposite mode. */
+    toggleColorMode: () => applyColorMode(oppositeColorMode(), fades()),
+  };
 }
 
 /** Pick the light or dark value for the current mode. */

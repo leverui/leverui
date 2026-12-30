@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './skip-nav.css';
 import { render } from '@solidjs/web';
 import { PackedSkipNav } from './skip-nav-example';

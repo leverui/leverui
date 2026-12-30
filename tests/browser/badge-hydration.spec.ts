@@ -5,6 +5,7 @@ import {
   renderBadgeHydrationTree,
   type BadgeHydrationComponents,
 } from '../../.storybook/badge-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as BadgeHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesBadgeHydration({ page }: { page: Page }): Promise<void> {
     () => renderBadgeHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="badge-hydration-root">${markup}</div>`,
   );
   const badge = page.locator('#hydrated-badge');

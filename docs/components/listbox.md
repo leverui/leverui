@@ -148,7 +148,7 @@ and item groups go inside it.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once. `variant` is responsive, such as
+`variant` is responsive, such as
 `variant={{ base: 'plain', md: 'solid' }}`, and shows on the element as
 `data-variant` attributes. `colorPalette` on the root sets the selection color
 `solid` uses.

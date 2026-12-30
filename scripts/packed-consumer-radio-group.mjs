@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { expect } from '@playwright/test';
 
 /** Verify native selection, package styling, and a consumer CSS override. */
 export async function verifyPackedRadioGroup(page) {
@@ -15,8 +16,8 @@ export async function verifyPackedRadioGroup(page) {
     ),
     '29px',
   );
-  await solid.check({ force: true });
-  assert.equal(await solid.isChecked(), true);
+  await page.getByText('Solid', { exact: true }).click();
+  await expect(solid).toBeChecked();
   assert.equal(await page.getByTestId('packed-radio-group-value').textContent(), 'solid');
   assert.equal(
     await page.getByTestId('packed-radio-group-form').evaluate(

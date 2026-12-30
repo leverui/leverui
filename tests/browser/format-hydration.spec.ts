@@ -4,6 +4,7 @@ import {
   renderFormatHydrationTree,
   type FormatHydrationComponents,
 } from '../../.storybook/format-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 /** Assume the emitted server entry matches source types; rendering exercises each export. */
@@ -39,7 +40,8 @@ async function verifiesFormatHydration({ page }: { page: Page }): Promise<void> 
   expect(markup).toContain(currency('en-US', 1450.45));
   expect(markup).toContain(bytes('en-US', 1450.45));
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<div id="format-hydration-root">${markup}</div>`,
   );
   const stable = page.getByTestId('format-hydration-stable');

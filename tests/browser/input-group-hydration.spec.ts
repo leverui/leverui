@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { InputGroupHydrationComponents } from '../../.storybook/input-group-hydration-tree';
 import { renderInputGroupHydrationTree } from '../../.storybook/input-group-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as InputGroupHydrationComponents;
@@ -25,7 +26,8 @@ async function verifiesInputGroupHydration({ page }: { page: Page }): Promise<vo
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready&viewMode=story');
   await expect(page.getByTestId('hydration-host')).toBeVisible();
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="input-group-hydration-root">${markup}</div>`,
   );
   const input = page.locator('#hydrated-input-group-field');

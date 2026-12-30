@@ -476,6 +476,7 @@ export {
   type ColorMode,
   type ColorModeControls,
   type ColorModeDefault,
+  type ColorModeOptions,
   type ColorModeScriptOptions,
 } from './components/color-mode';
 export {

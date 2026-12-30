@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { expect } from '@playwright/test';
 
 /** Verify installed Collapsible behavior and a consumer-owned CSS rule. */
 export async function verifyPackedCollapsible(page) {
@@ -8,7 +9,7 @@ export async function verifyPackedCollapsible(page) {
   assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
   await trigger.click();
   await content.waitFor({ state: 'visible' });
-  assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   assert.equal(
     await content.evaluate(
       /** Read the consumer stylesheet on the installed content slot. */
@@ -18,5 +19,5 @@ export async function verifyPackedCollapsible(page) {
   );
   await trigger.click();
   await content.waitFor({ state: 'hidden' });
-  assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 }

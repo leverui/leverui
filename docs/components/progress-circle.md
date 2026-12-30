@@ -106,7 +106,7 @@ only as often as is useful.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` before your own stylesheet. Set
+Set
 `--lui-progress-circle-size` or `--lui-progress-circle-thickness` on a
 Circle root. Default thickness: 4, 5, 6, 7, or 8 pixels, smallest size to
 largest. For a single SVG, `Circle` also accepts `--size` and `--thickness`.

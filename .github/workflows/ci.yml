@@ -50,6 +50,9 @@ jobs:
       - uses: ./.github/actions/install
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:packed-consumer
+      - run: node scripts/verify-split-styles.mjs
+      - run: node scripts/verify-server-styles.mjs
+      - run: node scripts/verify-tailwind-styles.mjs
 
   format:
     name: Prettier

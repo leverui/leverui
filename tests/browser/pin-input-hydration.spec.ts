@@ -5,6 +5,7 @@ import {
   renderPinInputHydrationTree,
   type PinInputHydrationComponents,
 } from '../../.storybook/pin-input-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as PinInputHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesPinInputHydration({ page }: { page: Page }): Promise<void
     () => renderPinInputHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="pin-input-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#pin-input-hydration-root > section');
@@ -69,7 +71,7 @@ async function verifiesPinInputHydration({ page }: { page: Page }): Promise<void
   await expect(root).toHaveAttribute('data-root-ref', 'true');
   await expect(first).toHaveAttribute('data-parent-ref', 'true');
   await expect(first).toHaveAttribute('data-child-ref', 'true');
-  await first.fill('4');
+  await first.pressSequentially('4');
   await expect(first).toHaveValue('4');
   await expect(second).toBeFocused();
   await expect(hidden).toHaveValue('4');

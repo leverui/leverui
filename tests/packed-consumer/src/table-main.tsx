@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './table-theme.css';
 import { render } from '@solidjs/web';
 import { PackedTable } from './table-example';

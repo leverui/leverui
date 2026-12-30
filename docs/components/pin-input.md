@@ -105,7 +105,7 @@ inside a Solid owner and pass the accessor to `PinInput.RootProvider`.
 
 ## Customize with CSS
 
-Load the Lever UI stylesheet first. The class names are stable.
+The class names are stable.
 
 ```css
 .lui-pin-input__input {

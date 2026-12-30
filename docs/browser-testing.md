@@ -55,6 +55,30 @@ stories, while `pnpm test:examples` checks the public gallery. Run
 or `pnpm build:storybook:internal` to build the test index.
 Set `LEVERUI_RELEASE_BROWSERS=1` for the Playwright release run across Chromium,
 Firefox, and WebKit.
+
+To run the tests in an installed browser, set `LEVERUI_BROWSER` to the browser
+and `LEVERUI_BROWSER_CHANNEL` to the build, such as `firefox` and
+`moz-firefox`.
+
+Playwright cannot yet drive every test step in an installed Firefox. Tests with
+these steps fail there and pass in Playwright's own Firefox, which the release
+run uses:
+
+- Request reduced motion.
+- Double-click.
+- Fill an email or number field.
+- Open a file chooser from the keyboard.
+- Tab out of the page.
+
+Tests must allow for three differences in Safari:
+
+- Tab skips links. A test that tabs to a link presses Option+Tab in WebKit.
+- A click on a checkbox or its label does not move focus to it.
+- A page's script can run before its stylesheets have loaded. The package keeps
+  its transitions off until they have, and the packed checks fail in WebKit if
+  that stops working. See
+  [Component styles](component-styles.md#page-load-in-safari).
+
 For focused story-only checks, build Storybook once and serve its static assets:
 
 ```sh

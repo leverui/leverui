@@ -112,7 +112,7 @@ Also takes native textarea attributes, event handlers, refs, `class`, and
 
 ## Customize with CSS
 
-Import your own CSS after `styles.css`. Override a public token, or style the
+Override a public token, or style the
 stable `.lui-textarea` class. The defaults sit in a CSS layer, so normal
 CSS overrides them. `data-size`, `data-variant`, and
 `data-lui-color-palette` also work in selectors.

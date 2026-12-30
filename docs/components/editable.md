@@ -85,8 +85,6 @@ export function EditableName() {
 
 ## Customize with CSS
 
-Import the Lever UI stylesheet before your own CSS.
-
 Classes: `.lui-editable__root`, `.lui-editable__preview`,
 `.lui-editable__input`, `.lui-editable__textarea`. The textarea also has
 the input class.

@@ -155,7 +155,7 @@ use `as` or `asChild`.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css`, then override the `--lui-*` tokens
+Override the `--lui-*` tokens
 or style the part classes. The class names are stable.
 
 ```css

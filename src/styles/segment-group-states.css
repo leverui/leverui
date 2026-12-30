@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.segment-group {
   .lui-segment-group__item:not([data-unstyled])::before {
     content: '';
     position: absolute;

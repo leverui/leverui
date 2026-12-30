@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './select.css';
 import { render } from '@solidjs/web';
 import { PackedSelect } from './select-example';

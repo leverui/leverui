@@ -8,6 +8,7 @@ import type {
   CloseButton as CloseButtonExport,
   IconButton as IconButtonExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerActions = {
   Button: typeof ButtonExport;
@@ -74,7 +75,7 @@ async function verifiesProviderFreeButtonCss({ page }: { page: Page }): Promise<
     .join('');
 
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.getByRole('button', { name: 'Save' })).toHaveCSS('height', '40px');
   await expect(page.getByRole('button', { name: 'Options' })).toHaveCSS('padding-left', '0px');
   await expect(page.getByRole('button', { name: 'Close' })).toHaveAttribute(
@@ -95,7 +96,7 @@ async function verifiesResponsiveButtonCss({ page }: { page: Page }): Promise<vo
   expect(markup).toContain('data-size-2xl="2xl"');
   expect(markup).not.toContain('data-lui-private-style-runtime');
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const button = page.locator('#responsive-button');
   for (const [width, height] of [
     [400, '40px'],
@@ -119,7 +120,7 @@ async function verifiesResponsiveVariantCss({ page }: { page: Page }): Promise<v
   expect(markup).toContain('data-variant-2xl="plain"');
   expect(markup).not.toContain('data-lui-private-style-runtime');
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const button = page.locator('#responsive-variant-button');
   for (const [width, background] of [
     [400, 'rgb(219, 234, 254)'],

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.stack-separator {
   .lui-stack-separator:not([data-unstyled]) {
     border-width: 0;
     align-self: stretch;

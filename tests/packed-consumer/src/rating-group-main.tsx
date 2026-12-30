@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './rating-group.css';
 import { render } from '@solidjs/web';
 import { PackedRatingGroup } from './rating-group-example';

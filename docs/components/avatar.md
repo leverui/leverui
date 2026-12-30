@@ -89,7 +89,7 @@ the group to change the overlap.
 
 ## Customize with CSS
 
-Give the root or a part a `class`. Load your CSS after the Lever UI stylesheet.
+Give the root or a part a `class`.
 
 Classes: `.lui-avatar__root`, `.lui-avatar__image`,
 `.lui-avatar__fallback`, `.lui-avatar__icon`, `.lui-avatar-group`.

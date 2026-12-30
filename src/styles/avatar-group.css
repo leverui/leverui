@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.avatar-group {
   .lui-avatar-group:not([data-unstyled]) {
     --lui-group-gap: 0px;
 

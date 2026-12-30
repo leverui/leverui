@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { FieldHydrationComponents } from '../../.storybook/field-hydration-tree';
 import { renderFieldHydrationTree } from '../../.storybook/field-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as FieldHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesFieldHydration({ page }: { page: Page }): Promise<void> {
     () => renderFieldHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="field-hydration-root">${markup}</div>`,
   );
   const input = page.getByTestId('hydrated-field-input');

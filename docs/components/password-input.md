@@ -35,8 +35,6 @@ Score it yourself and pass the result.
 
 ## Customize with CSS
 
-Import `styles.css` once, before your own CSS.
-
 `PasswordInput`: `.lui-password-input` on the group,
 `.lui-password-input__visibility-trigger` on the button, plus the
 `data-visible` and `data-disabled` attributes. The button is a native

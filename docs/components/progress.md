@@ -110,7 +110,7 @@ For a fast task, update the text at a pace that is useful to hear.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` before your own stylesheet. Set the
+Set the
 public `--lui-*` variables or style the stable `.lui-progress__*`
 classes, such as `.lui-progress__range`.
 

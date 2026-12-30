@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { ContainerHydrationComponents } from '../../.storybook/container-hydration-tree';
 import { renderContainerHydrationTree } from '../../.storybook/container-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as ContainerHydrationComponents;
@@ -25,7 +26,8 @@ async function verifiesContainerHydration({ page }: { page: Page }): Promise<voi
   );
   await page.setViewportSize({ width: 1700, height: 800 });
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="container-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-container');

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.checkbox-card {
   @media (min-width: 1024px) {
     .lui-checkbox-card:not([data-unstyled]) {
       &[data-size-lg='sm'] {

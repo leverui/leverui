@@ -5,6 +5,7 @@ import {
   renderPaginationHydrationTree,
   type PaginationHydrationComponents,
 } from '../../.storybook/pagination-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as PaginationHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesPaginationHydration({ page }: { page: Page }): Promise<vo
     () => renderPaginationHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="pagination-hydration-root">${markup}</div>`,
   );
   const root = page.locator('[data-pagination-root]');

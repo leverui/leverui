@@ -1,4 +1,4 @@
-/** Keep action presentation after shared layout and before joined Group rules. */
+/** Keep Button, Icon Button, and Toggle rules in their own cascade order. */
 export const buttonCssFiles = [
   'button-base.css',
   'button-sizes.css',

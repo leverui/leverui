@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Sticky as StickyExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Sticky: typeof StickyExport;
@@ -124,7 +125,7 @@ async function verifiesServerSticky({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/\s(?:css|unstyled|asChild)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
   const sticky = page.locator('#server-sticky');
   await expect(sticky).toHaveCSS('position', 'sticky');
   await expect(sticky).toHaveCSS('top', '16px');

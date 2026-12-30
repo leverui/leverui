@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.input-addon {
   @media (min-width: 480px) {
     .lui-input-addon:not([data-unstyled])[data-size-sm='2xs'] {
       --lui-private-input-addon-font-size: var(--lui-font-sizes-xs);

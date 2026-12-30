@@ -1,11 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
+import { setPageContent } from './page-content';
 
 const css = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
 /** Render authored Drawer hooks without a component runtime or style cache. */
 async function loadDrawerCss(page: Page): Promise<void> {
-  await page.setContent(`
+  await setPageContent(
+    page,
+    `
     <style>${css}</style>
     <div id="positioner" class="lui-drawer__positioner" data-lui-drawer-css
       data-placement="end">
@@ -16,7 +19,8 @@ async function loadDrawerCss(page: Page): Promise<void> {
         <footer id="footer" class="lui-drawer__footer" data-lui-drawer-css>Footer</footer>
       </div>
     </div>
-  `);
+  `,
+  );
 }
 
 /** Check the stylesheet's geometry, motion, and logical RTL direction. */

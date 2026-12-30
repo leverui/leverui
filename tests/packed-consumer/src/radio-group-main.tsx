@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './theme.css';
 import { render } from '@solidjs/web';
 import { PackedRadioGroup } from './radio-group-example';

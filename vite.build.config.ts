@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import solid from '@solidjs/vite-plugin';
+import { componentCssImports } from './scripts/component-css-imports.mjs';
 import {
   externalDependenciesPlugin,
   externalImportPath,
@@ -8,7 +9,11 @@ import {
 } from './vite.external';
 
 export default defineConfig({
-  plugins: [externalDependenciesPlugin(), solid({ ssr: true, solid: { hydratable: true } })],
+  plugins: [
+    externalDependenciesPlugin(),
+    solid({ ssr: true, solid: { hydratable: true } }),
+    componentCssImports(),
+  ],
   resolve: {
     alias: [
       {
@@ -26,6 +31,8 @@ export default defineConfig({
     lib: {
       entry: {
         index: resolve(import.meta.dirname, 'src/index.ts'),
+        // Styled modules import this file; scripts/component-css-imports.mjs adds the import.
+        'style-load/register': resolve(import.meta.dirname, 'src/style-load/register.ts'),
       },
       formats: ['es'],
     },

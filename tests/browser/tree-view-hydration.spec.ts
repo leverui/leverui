@@ -5,22 +5,12 @@ import {
   renderTreeViewHydrationTree,
   type TreeViewHydrationComponents,
 } from '../../.storybook/tree-view-hydration-tree';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as TreeViewHydrationComponents;
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
-
-/** Read every style element's CSS, so hydration cannot add or change one unseen. */
-async function styleElements(page: Page): Promise<string[]> {
-  return page.locator('style').evaluateAll(
-    /** Retain the emitted CSS of each style element. */
-    (elements) =>
-      elements.map(
-        /** Record one style element after server rendering or hydration. */
-        (element) => element.textContent ?? '',
-      ),
-  );
-}
 
 /** Mark an SSR item before hydration to detect native replacement. */
 function markServerNode(element: Element): void {
@@ -43,13 +33,14 @@ async function verifiesTreeViewHydration({ page }: { page: Page }): Promise<void
     () => renderTreeViewHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="tree-view-hydration-root">${markup}</div>`,
   );
   const leaf = page.getByTestId('hydrated-tree-leaf');
   await expect(leaf).toHaveAttribute('role', 'row');
   await leaf.evaluate(markServerNode);
-  const serverStyles = await styleElements(page);
+  const serverStyles = await readServerStyles(page);
   const errors: string[] = [];
 
   /** Capture hydration errors rather than relying on visible state alone. */
@@ -61,7 +52,7 @@ async function verifiesTreeViewHydration({ page }: { page: Page }): Promise<void
   await page.evaluate(hydrateTreeViewInBrowser);
   await expect(page.locator('#tree-view-hydration-root')).toHaveAttribute('data-hydrated', 'true');
   await expect(leaf).toHaveAttribute('data-server-node', 'true');
-  expect(await styleElements(page)).toEqual(serverStyles);
+  await expectHydrationKeptStyles(page, serverStyles);
   await leaf.click();
   await expect(leaf).toHaveAttribute('aria-selected', 'true');
   await expect(leaf).toHaveAttribute('data-server-node', 'true');

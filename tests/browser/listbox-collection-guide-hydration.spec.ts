@@ -6,6 +6,8 @@ import {
   expectCollectionGuideActive,
   expectCollectionGuideOptions,
 } from './listbox-collection-guide-contract';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -93,7 +95,8 @@ async function verifyHydration(page: Page, guide: ListboxCollectionGuide): Promi
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="listbox-collection-guide-hydration-root">${markup}</div>`,
   );
   const listbox = page.getByRole('listbox');
@@ -103,7 +106,7 @@ async function verifyHydration(page: Page, guide: ListboxCollectionGuide): Promi
   await options.first().evaluate(markServerNode);
   await options.last().evaluate(markServerNode);
   const originalId = await listbox.getAttribute('id');
-  const styleCount = await page.locator('style').count();
+  const serverStyles = await readServerStyles(page);
   const errors: string[] = [];
 
   /** Retain errors from attachment and subsequent keyboard use. */
@@ -121,7 +124,7 @@ async function verifyHydration(page: Page, guide: ListboxCollectionGuide): Promi
   await expect(options.first()).toHaveAttribute('data-server-node', 'true');
   await expect(options.last()).toHaveAttribute('data-server-node', 'true');
   await expect(listbox).toHaveAttribute('id', originalId ?? '');
-  await expect(page.locator('style')).toHaveCount(styleCount);
+  await expectHydrationKeptStyles(page, serverStyles);
   await exerciseHydratedGuide(listbox, options, guide);
   expect(errors).toEqual([]);
 }

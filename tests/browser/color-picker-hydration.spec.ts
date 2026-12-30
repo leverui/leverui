@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -26,7 +27,8 @@ async function verifiesColorPickerHydration({ page }: { page: Page }): Promise<v
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="color-picker-hydration-root">${markup}</div>`,
   );
   const host = page.locator('#color-picker-hydration-root');

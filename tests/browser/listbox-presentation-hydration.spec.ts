@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 type Variant = 'checkmark' | 'description' | 'icon';
 const labels: Record<Variant, readonly string[]> = {
@@ -64,7 +66,8 @@ async function verifiesPresentationHydration(
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="listbox-presentation-hydration-root">${markup}</div>`,
   );
   const listbox = page.getByRole('listbox');
@@ -72,7 +75,7 @@ async function verifiesPresentationHydration(
   const first = options.first();
   const last = options.last();
   const id = await listbox.getAttribute('id');
-  const styleCount = await page.locator('style').count();
+  const serverStyles = await readServerStyles(page);
   await expectAccessibleOptions(options, variant);
   await expectInitialSelection(first, variant, selected);
   await first.evaluate(markServerNode);
@@ -94,7 +97,7 @@ async function verifiesPresentationHydration(
   await expect(last).toHaveAttribute('data-server-node', 'true');
   await expectAccessibleOptions(options, variant);
   await expectInitialSelection(first, variant, selected);
-  await expect(page.locator('style')).toHaveCount(styleCount);
+  await expectHydrationKeptStyles(page, serverStyles);
   await expect(listbox).toHaveAttribute('id', id ?? '');
   await listbox.focus();
   await listbox.press('Home');

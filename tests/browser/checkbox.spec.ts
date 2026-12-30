@@ -8,6 +8,7 @@ import type {
   CheckboxLabel as LabelExport,
   CheckboxRoot as RootExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   CheckboxControl: typeof ControlExport;
@@ -120,7 +121,7 @@ async function verifiesServerCheckbox({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('data-state="checked"');
   expect(markup).not.toMatch(/<label[^>]*\s(?:variant|size|defaultChecked)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('[data-checkbox-root]')).toHaveAttribute('data-state', 'checked');
   await expect(page.locator('[data-checkbox-control]')).toHaveCSS('width', '24px');
   await expect(page.locator('.lui-checkbox__indicator [data-glyph="checked"]')).toHaveCSS(

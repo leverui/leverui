@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 type Variant = 'filter' | 'keyboard-priority';
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
@@ -50,7 +52,8 @@ async function verifiesInputHydration(page: Page, variant: Variant): Promise<voi
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="listbox-input-hydration-root">${markup}</div>`,
   );
   const listbox = page.getByRole('listbox');
@@ -60,7 +63,7 @@ async function verifiesInputHydration(page: Page, variant: Variant): Promise<voi
   const last = options.last();
   const listboxId = await listbox.getAttribute('id');
   const inputId = await input.getAttribute('id');
-  const styleCount = await page.locator('style').count();
+  const serverStyles = await readServerStyles(page);
   await expectAccessibleOptions(options, variant);
   await first.evaluate(markServerNode);
   await last.evaluate(markServerNode);
@@ -84,7 +87,7 @@ async function verifiesInputHydration(page: Page, variant: Variant): Promise<voi
   await expect(input).toHaveAttribute('data-server-node', 'true');
   await expect(listbox).toHaveAttribute('id', listboxId ?? '');
   expect(await input.getAttribute('id')).toBe(inputId);
-  await expect(page.locator('style')).toHaveCount(styleCount);
+  await expectHydrationKeptStyles(page, serverStyles);
 
   if (variant === 'filter') {
     await input.fill('NUXT');

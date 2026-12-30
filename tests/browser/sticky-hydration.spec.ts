@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { StickyHydrationComponents } from '../../.storybook/sticky-hydration-tree';
 import { renderStickyHydrationTree } from '../../.storybook/sticky-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as StickyHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesStickyHydration({ page }: { page: Page }): Promise<void> 
     () => renderStickyHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="sticky-hydration-root">${markup}</div>`,
   );
   const sticky = page.locator('#hydrated-sticky');

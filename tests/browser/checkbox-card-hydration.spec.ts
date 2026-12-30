@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { CheckboxCard as CardExport } from '../../src';
 import { renderCheckboxCardHydrationTree } from '../../.storybook/checkbox-card-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   CheckboxCard: typeof CardExport;
@@ -40,7 +41,8 @@ async function verifiesCardHydration({ page }: { page: Page }): Promise<void> {
     () => renderCheckboxCardHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="checkbox-card-hydration-root">${markup}</div>`,
   );
   const first = page.getByRole('checkbox', { name: 'Hydrated card' });

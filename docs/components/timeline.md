@@ -68,8 +68,6 @@ wins. The part classes also work on plain HTML elements inside a Timeline root.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` first.
-
 - `.lui-timeline__root`
 - `.lui-timeline__item`
 - `.lui-timeline__connector`

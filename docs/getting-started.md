@@ -38,26 +38,16 @@ export default defineConfig({ plugins: [solid()] });
 
 The types pass strict checks without `skipLibCheck`.
 
-## Import the stylesheet
+## Styles
 
-Import it once in your app entry, before your own stylesheet.
-
-```tsx
-import '@leverui/components/styles.css';
-import './theme.css';
-```
-
-Override `--lui-*` variables in `theme.css` to change colors, radius, and
-more. See [Customize with CSS](theme-guide.md).
-
-Using Tailwind? See [Tailwind CSS](tailwind.md) for the layer order.
+Importing a component loads its styles. No stylesheet import is needed.
 
 ## Render a component
 
 ```tsx
 import { Button } from '@leverui/components';
 
-/** Render an action using the default stylesheet. */
+/** Render an action. Importing Button loads its styles. */
 function App() {
   return <Button colorPalette="blue">Continue</Button>;
 }
@@ -67,5 +57,7 @@ function App() {
 
 - [Components](concepts/overview.md): every component, with examples.
 - [Server rendering](server-rendering.md): render pages on the server.
+- [Customize with CSS](theme-guide.md): change how the components look.
+- [Tailwind CSS](tailwind.md): use Tailwind classes on the components.
 - [Accessibility](accessibility.md): labels, keyboard, and focus.
 - New to Solid 2? Read the [Solid docs](https://docs.solidjs.com).

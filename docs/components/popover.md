@@ -171,7 +171,7 @@ work.
 
 ## Customize with CSS
 
-Load the [package stylesheet](../getting-started.md) first. Set `class` or
+Set `class` or
 `style` on any part, or override the variables on `Popover.Content`.
 
 ```css

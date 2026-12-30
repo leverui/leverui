@@ -16,6 +16,11 @@ import './styles/site-theme-shell.css';
 import './styles/site-theme-docs.css';
 import './styles/site-theme-overlays.css';
 import './styles/site-theme-playground.css';
+import { holdTransitionsWhileStylesLoad } from '../../src/style-load/transition-hold';
+
+// The site loads the library from its source, which does not start the transition hold as the
+// built package does.
+if (typeof document !== 'undefined') holdTransitionsWhileStylesLoad(document);
 
 /**
  * Every public page, each loaded as its own chunk. A page's code loads when a link to it is

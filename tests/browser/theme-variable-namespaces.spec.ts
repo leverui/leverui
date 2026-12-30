@@ -5,6 +5,7 @@ import { renderToString } from '@solidjs/web';
 import type { Button as ButtonExport, ButtonProps } from '../../src/components/button';
 import type { CardRoot as CardRootExport } from '../../src/components/card-root';
 import type { CardRootProps } from '../../src/components/card-props';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Button: typeof ButtonExport;
@@ -54,16 +55,18 @@ function readShadow(): string {
 async function verifiesPaletteNamespace({ page }: { page: Page }): Promise<void> {
   const markup = renderThemeSamples();
   const base = `<style>${defaultCss}</style>`;
-  await page.setContent(`${base}${markup}`);
+  await setPageContent(page, `${base}${markup}`);
   const defaultColor = await page.evaluate(readButtonColor);
   expect(defaultColor).toBe('rgb(37, 99, 235)');
 
-  await page.setContent(
+  await setPageContent(
+    page,
     `${base}<style>:root { --color-palette-solid: rgb(255, 0, 0); }</style>${markup}`,
   );
   expect(await page.evaluate(readButtonColor)).toBe(defaultColor);
 
-  await page.setContent(
+  await setPageContent(
+    page,
     `${base}<style>:root { --lui-colors-blue-solid: rgb(255, 0, 0); }</style>${markup}`,
   );
   expect(await page.evaluate(readButtonColor)).toBe('rgb(255, 0, 0)');
@@ -73,16 +76,18 @@ async function verifiesPaletteNamespace({ page }: { page: Page }): Promise<void>
 async function verifiesPublicShadowVariable({ page }: { page: Page }): Promise<void> {
   const markup = renderThemeSamples();
   const base = `<style>${defaultCss}</style>`;
-  await page.setContent(`${base}${markup}`);
+  await setPageContent(page, `${base}${markup}`);
   const defaultShadow = await page.evaluate(readShadow);
   expect(defaultShadow).not.toBe('none');
 
-  await page.setContent(
+  await setPageContent(
+    page,
     `${base}<style>#theme-shadow { --shadow-color: rgb(255, 0, 0); }</style>${markup}`,
   );
   expect(await page.evaluate(readShadow)).toBe(defaultShadow);
 
-  await page.setContent(
+  await setPageContent(
+    page,
     `${base}<style>:root { --lui-shadows-md: 0 0 0 3px rgb(255, 0, 0); }</style>${markup}`,
   );
   expect(await page.evaluate(readShadow)).toContain('rgb(255, 0, 0)');

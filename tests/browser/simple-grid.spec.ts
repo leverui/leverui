@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { SimpleGrid as GridExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   SimpleGrid: typeof GridExport;
@@ -106,7 +107,7 @@ async function verifiesServerGrid({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/\s(?:columns|minChildWidth)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('#server-simple-grid')).toHaveCSS('display', 'grid');
   await expect(page.locator('#server-simple-grid')).toHaveCSS(
     'grid-template-columns',

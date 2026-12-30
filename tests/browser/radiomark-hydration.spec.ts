@@ -5,6 +5,7 @@ import {
   renderRadiomarkHydrationTree,
   type RadiomarkHydrationComponents,
 } from '../../.storybook/radiomark-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as RadiomarkHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesRadiomarkHydration({ page }: { page: Page }): Promise<voi
     () => renderRadiomarkHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="radiomark-hydration-root">${markup}</div>`,
   );
   const host = page.locator('#radiomark-hydration-root');

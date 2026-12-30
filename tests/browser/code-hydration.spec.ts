@@ -5,6 +5,7 @@ import {
   renderCodeHydrationTree,
   type CodeHydrationComponents,
 } from '../../.storybook/code-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as CodeHydrationComponents;
@@ -28,7 +29,8 @@ async function verifiesCodeHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('data-size="xs"');
   expect(markup).toContain('data-variant="solid"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="code-hydration-root">${markup}</div>`,
   );
   const code = page.locator('#hydrated-code');

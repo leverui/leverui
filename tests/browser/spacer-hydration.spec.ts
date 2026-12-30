@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { SpacerHydrationComponents } from '../../.storybook/spacer-hydration-tree';
 import { renderSpacerHydrationTree } from '../../.storybook/spacer-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as SpacerHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesSpacerHydration({ page }: { page: Page }): Promise<void> 
     () => renderSpacerHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="spacer-hydration-root">${markup}</div>`,
   );
   const spacer = page.locator('#hydrated-spacer');

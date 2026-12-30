@@ -31,10 +31,10 @@ async function verifiesFloatingLabel({ page }: { page: Page }): Promise<void> {
   await input.focus();
   await expect(label).toHaveAttribute('data-float');
   await input.fill('me@example.com');
-  await input.press('Tab');
+  await input.blur();
   await expect(label).toHaveAttribute('data-float');
   await input.fill('');
-  await input.press('Tab');
+  await input.blur();
   await expect(label).not.toHaveAttribute('data-float');
 }
 

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.group {
   .lui-group:not([data-unstyled]):has(
       > :nth-child(2 of :not(style):not([data-lui-group-skip]):not([data-lui-group-auto-skip]))
     ) {

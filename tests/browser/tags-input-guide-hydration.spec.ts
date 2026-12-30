@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
 import { settleTagFrame } from './tags-input-guide-frame';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -28,7 +29,8 @@ async function verifiesGuideHydration({ page }: { page: Page }): Promise<void> {
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="tags-input-guide-hydration-root">${markup}</div>`,
   );
 

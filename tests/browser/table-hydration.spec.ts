@@ -5,6 +5,7 @@ import {
   renderTableHydrationTree,
   type TableHydrationComponents,
 } from '../../.storybook/table-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as TableHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesTableHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('<tbody');
   expect(markup).toContain('lui-table__cell');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="table-hydration-root">${markup}</div>`,
   );
   const cell = page.locator('#hydrated-table-cell');

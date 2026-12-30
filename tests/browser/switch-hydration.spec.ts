@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -25,7 +26,8 @@ async function verifiesSwitchHydration({ page }: { page: Page }): Promise<void> 
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="switch-hydration-root">${markup}</div>`,
   );
   const inputs = page.getByRole('checkbox');
@@ -94,7 +96,7 @@ async function verifiesSwitchWithoutRuntime({ page }: { page: Page }): Promise<v
     new URL('../../.tmp/switch-hydration.html', import.meta.url),
     'utf8',
   );
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const root = page.locator('.lui-switch__root').first();
   await expect(root).toHaveAttribute('data-size', 'md');
   await expect(root.locator('.lui-switch__control')).toHaveCSS('width', '40px');

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.input-addon {
   @media (min-width: 1024px) {
     .lui-input-addon:not([data-unstyled])[data-variant-lg='outline'] {
       --lui-private-input-addon-border-width: 1px;

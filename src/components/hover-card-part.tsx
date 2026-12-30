@@ -80,7 +80,7 @@ export function renderHoverCardPart(input: HoverCardPartInput): JSX.Element {
       /** Compose a stable public hook with consumer classes. */
       get class() {
         return composeRecipeClassNames(
-          `hoverCard__${slot}`,
+          `hover-card__${slot}`,
           undefined,
           local.class,
           local.className,

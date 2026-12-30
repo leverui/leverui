@@ -5,6 +5,7 @@ import {
   renderEmptyStateHydrationTree,
   type EmptyStateHydrationComponents,
 } from '../../.storybook/empty-state-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as EmptyStateHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesEmptyStateHydration({ page }: { page: Page }): Promise<vo
     () => renderEmptyStateHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="empty-state-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-empty-state');

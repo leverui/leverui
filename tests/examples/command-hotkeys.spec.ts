@@ -28,7 +28,9 @@ test('Command shares actions between its menu and scoped hotkeys', async ({ page
 
   await page.keyboard.press('c');
   await expect(page.getByText('Ran Create issue (shortcut)')).toBeVisible();
-  await page.keyboard.press('Control+k');
+  // The example binds mod+k, which is Command on Apple platforms and Control elsewhere.
+  const modifier = (await trigger.textContent())?.includes('⌘') ? 'Meta' : 'Control';
+  await page.keyboard.press(`${modifier}+k`);
   await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible();
 });
 

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { Dynamic, renderToString, type JSX } from '@solidjs/web';
 import type { AspectRatio as RatioExport, AspectRatioProps } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   AspectRatio: typeof RatioExport;
@@ -69,7 +70,7 @@ async function verifiesAuthoredAspectRatio({ page }: { page: Page }): Promise<vo
   ].join('');
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   expect(Math.abs((await height(page, 'default')) - 180)).toBeLessThan(1.5);
   expect(Math.abs((await height(page, 'responsive')) - 240)).toBeLessThan(1.5);
   expect(Math.abs((await height(page, 'array')) - 240)).toBeLessThan(1.5);

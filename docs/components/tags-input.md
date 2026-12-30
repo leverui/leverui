@@ -139,8 +139,7 @@ work. `--lui-private-tags-input-*` variables are for internal sizing.
 }
 ```
 
-Add `class="email-tags"` to `TagsInput.Root` to scope these to one field. Load
-your CSS after `styles.css`.
+Add `class="email-tags"` to `TagsInput.Root` to scope these to one field.
 
 ## Explorer
 

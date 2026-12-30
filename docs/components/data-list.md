@@ -95,8 +95,6 @@ work, such as `orientation={{ base: 'vertical', md: 'horizontal' }}`.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once.
-
 Classes: `.lui-data-list__root`, `.lui-data-list__item`,
 `.lui-data-list__itemLabel`, `.lui-data-list__itemValue`.
 

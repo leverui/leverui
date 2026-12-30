@@ -21,6 +21,7 @@ const overviewRoutes = [
   '/docs/server-rendering',
   '/docs/responsive-styles',
   '/docs/custom-systems',
+  '/docs/component-styles',
   '/docs/tailwind',
   '/docs/ai-agents',
 ];

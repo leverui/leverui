@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 const markup = await readFile(
@@ -25,7 +26,8 @@ async function hydrateInBrowser(): Promise<void> {
 /** Verify Dialog portals, Listbox options, and focus across hydration. */
 async function verifiesDialogHydration({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style data-listbox-default-css>${defaultCss}</style><div id="listbox-dialog-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#listbox-dialog-hydration-root');

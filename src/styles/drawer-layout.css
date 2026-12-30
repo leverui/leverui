@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.drawer {
   .lui-drawer__header[data-lui-drawer-css] {
     display: flex;
     align-items: center;

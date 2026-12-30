@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { VisuallyHidden as HiddenExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   VisuallyHidden: typeof HiddenExport;
@@ -45,7 +46,8 @@ async function verifiesHiddenCss({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
   const markup = renderHiddenExamples();
   expect(markup).not.toMatch(/id="default-hidden"[^>]*style="[^"]*clip/);
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-hidden { width: 5px; }</style>${markup}`,
   );
   const defaultHidden = page.locator('#default-hidden');

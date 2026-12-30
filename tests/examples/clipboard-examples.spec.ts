@@ -61,10 +61,13 @@ async function verifiesInputCopy({ page }: { page: Page }): Promise<void> {
 async function verifiesLinkCopy({ page }: { page: Page }): Promise<void> {
   await enableBrowserClipboard(page);
   await page.goto('/iframe.html?id=components-clipboard--link');
-  const trigger = page.locator('[data-clipboard-trigger]');
+  const trigger = page.getByRole('button', { name: /to clipboard$/ });
+  await expect(trigger).toHaveAccessibleName('Copy to clipboard');
   await expect(trigger).toContainText(exampleUrl);
   await trigger.focus();
+  await expect(trigger).toBeFocused();
   await page.keyboard.press('Enter');
+  await expect(trigger).toHaveAccessibleName('Copied to clipboard');
   expect(
     await page.evaluate(
       /** Read the value copied by the keyboard trigger. */

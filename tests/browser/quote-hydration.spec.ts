@@ -5,6 +5,7 @@ import {
   renderQuoteHydrationTree,
   type QuoteHydrationComponents,
 } from '../../.storybook/quote-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as QuoteHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesQuoteHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('cite="https://example.com/hydrated"');
   expect(markup).toContain('lui-quote');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.plain-quote{font-weight:400}</style><div id="quote-hydration-root">${markup}</div>`,
   );
   const quote = page.locator('#hydrated-quote');

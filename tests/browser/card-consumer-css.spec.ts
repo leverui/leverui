@@ -6,6 +6,7 @@ import type { CardRoot as CardRootExport } from '../../src/components/card-root'
 import type { CardTitle as CardTitleExport } from '../../src/components/card-title';
 import type { CardBody as CardBodyExport } from '../../src/components/card-body';
 import type { CardRootProps } from '../../src/components/card-props';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const { CardRoot, CardTitle, CardBody } = (await import(serverEntry)) as {
@@ -52,7 +53,7 @@ function renderConsumerCards(): JSX.Element {
 async function verifiesConsumerCardCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderConsumerCards);
   expect(markup).not.toContain('data-lui-private-style-runtime');
-  await page.setContent(`<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
   await expect(page.locator('#packed-custom-card')).toHaveCSS(
     'background-image',
     /linear-gradient/,

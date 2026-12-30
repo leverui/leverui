@@ -15,9 +15,18 @@ import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [solid({ start: { nodeServer: true }, ssr: true })],
+  plugins: [
+    solid({
+      start: { nodeServer: true },
+      ssr: true,
+      css: { devInline: { include: /@leverui\/components/ } },
+    }),
+  ],
 });
 ```
+
+`css.devInline` is needed only in development. Without it, the page shows
+unstyled content for a moment after each reload. A built app does not need it.
 
 `start` lets the plugin own the entries, so there is no `index.html`, no server
 entry, and no client entry to write. `nodeServer` adds a ready-made Node server
@@ -29,7 +38,6 @@ The plugin renders the default export of `src/App.tsx`.
 
 ```tsx
 // src/App.tsx
-import '@leverui/components/styles.css';
 import { Button, Field, Input } from '@leverui/components';
 import { createSignal } from 'solid-js';
 import type { JSX } from '@solidjs/web';
@@ -56,8 +64,8 @@ export default function App(): JSX.Element {
 }
 ```
 
-Import your own CSS after the Lever UI stylesheet. See the
-[theme guide](theme-guide.md).
+Importing a component loads its styles. No stylesheet import is needed. To
+change how the components look, see [Customize with CSS](theme-guide.md).
 
 ### 3. Run it
 
@@ -97,10 +105,11 @@ export default function Document(props: { children?: JSX.Element }): JSX.Element
 
 The plugin adds the stylesheet and the client script to the `head` for you.
 
-## Other hosts
+## Run without the Node server
 
-`dist/server/server.js` works anywhere that speaks the web `Request` and
-`Response` types, such as Workers, Deno, and Bun.
+The build also writes `dist/server/server.js`, for a runtime other than Node,
+such as Workers, Deno, or Bun. It takes a web `Request` and returns a
+`Response`:
 
 ```js
 import app, { handleRequest } from './dist/server/server.js';

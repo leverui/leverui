@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Square as SquareExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Square: typeof SquareExport;
@@ -128,7 +129,7 @@ async function verifiesServerSquare({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<div[^>]*\s(?:size|css)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const square = page.locator('#server-square');
   await expect(square).toHaveCSS('position', 'fixed');
   expectNear((await requiredBox(square)).width, 32);

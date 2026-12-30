@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 
-/** Verify Code Block styling, copy, collapse, and reactive source in the installed app. */
+/**
+ * Verify Code Block styling, copy, collapse, and reactive source in the installed app.
+ * The caller enables the clipboard before it opens the page.
+ */
 export async function verifyPackedCodeBlock(page) {
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   const root = page.locator('#packed-code-block');
   const content = root.locator('.lui-code-block__content');
   const code = page.locator('#packed-code-block-code');
@@ -50,7 +52,7 @@ export async function verifyPackedCodeBlock(page) {
   await page.locator('#packed-code-block-copy').click();
   assert.equal(
     await page.evaluate(
-      /** Read the copied live source from Chromium's clipboard. */
+      /** Read the copied live source from the clipboard. */
       () => navigator.clipboard.readText(),
     ),
     'first\nsecond\nthird',

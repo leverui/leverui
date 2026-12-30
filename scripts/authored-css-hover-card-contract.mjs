@@ -3,9 +3,9 @@ export const hoverCardContracts = [
   {
     family: 'hover-card',
     required: [
-      '.lui-hoverCard__content:not([data-unstyled])',
-      '.lui-hoverCard__arrow:not([data-unstyled])',
-      '.lui-hoverCard__arrowTip:not([data-unstyled])',
+      '.lui-hover-card__content:not([data-unstyled])',
+      '.lui-hover-card__arrow:not([data-unstyled])',
+      '.lui-hover-card__arrowTip:not([data-unstyled])',
       "[data-size='xs']",
       "[data-size='lg']",
       "[data-size-sm='sm']",

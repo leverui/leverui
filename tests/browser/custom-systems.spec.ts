@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import { renderCustomSystemsExample } from '../../.storybook/custom-systems-example';
 import type { Box as BoxExport, Button as ButtonExport, Theme as ThemeExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Box: typeof BoxExport;
@@ -72,7 +73,8 @@ async function verifiesCustomSystemsHydration({ page }: { page: Page }): Promise
   const markup = renderToString(renderServerExample);
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
   await expect(page.getByTestId('hydration-host')).toBeVisible();
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>${scopedCss}</style><div id="hydration-root">${markup}</div>`,
   );
 

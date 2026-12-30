@@ -96,7 +96,7 @@ inside it. A prop on a dialog wins. `size` can be responsive.
 
 ## Customize with CSS
 
-Load the [package stylesheet](../getting-started.md) first, then your CSS. Each
+Each
 part has a stable class, such as `.lui-dialog__content` or
 `.lui-dialog__header`, and takes `class` and `style`. `unstyled` turns off
 the default styles and keeps the part classes.

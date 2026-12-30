@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.mark {
   @media (min-width: 1024px) {
     .lui-mark:not([data-unstyled], [data-lui-private-style-runtime]) {
       &[data-variant-lg='subtle'] {

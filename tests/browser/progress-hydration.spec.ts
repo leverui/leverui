@@ -5,6 +5,7 @@ import {
   renderProgressHydrationTree,
   type ProgressHydrationComponents,
 } from '../../.storybook/progress-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as ProgressHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesProgressHydration({ page }: { page: Page }): Promise<void
     () => renderProgressHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="progress-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#progress-hydration-root');

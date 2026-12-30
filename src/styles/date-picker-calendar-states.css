@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.date-picker {
   :is(
       .lui-date-picker__viewTrigger,
       .lui-date-picker__prevTrigger,

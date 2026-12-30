@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { Field as FieldExport, Input as InputExport } from '../../src';
 import { renderInputHydrationTree } from '../../.storybook/input-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Field: typeof FieldExport;
@@ -30,7 +31,8 @@ async function verifiesInputHydration({ page }: { page: Page }): Promise<void> {
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready&viewMode=story');
   await expect(page.getByTestId('hydration-host')).toBeVisible();
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="input-hydration-root">${markup}</div>`,
   );
   const uncontrolled = page.getByTestId('hydrated-uncontrolled');

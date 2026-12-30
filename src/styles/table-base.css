@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.table {
   .lui-table__root:not([data-unstyled]) {
     width: 100%;
     border-collapse: collapse;

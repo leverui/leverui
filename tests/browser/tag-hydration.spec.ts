@@ -5,6 +5,7 @@ import {
   renderTagHydrationTree,
   type TagHydrationComponents,
 } from '../../.storybook/tag-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as TagHydrationComponents;
@@ -28,7 +29,8 @@ async function verifiesTagHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('lui-tag__label');
   expect(markup).toContain('aria-label="Close"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="tag-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-tag');

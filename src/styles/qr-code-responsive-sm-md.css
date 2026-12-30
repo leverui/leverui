@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.qr-code {
   @media (min-width: 480px) {
     .lui-qr-code__root:not([data-unstyled])[data-size-sm='2xs'] {
       --lui-private-qr-code-size: 40px;

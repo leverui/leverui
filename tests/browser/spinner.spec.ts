@@ -6,6 +6,7 @@ import type {
   Spinner as SpinnerExport,
   SpinnerPropsProvider as SpinnerPropsProviderExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Spinner: typeof SpinnerExport;
@@ -82,7 +83,8 @@ async function verifiesServerSpinner({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toContain('data-lui-private-style-runtime');
   expect(markup).not.toMatch(/<span[^>]*\ssize=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-spinner { --lui-spinner-track-color: rgb(10, 20, 30); animation-duration: 0.8s; }</style>${markup}`,
   );
   const spinner = page.locator('#server-spinner');

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { ChartTooltipCard as TooltipExport } from '../../src/charts/chart-tooltip-card';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/charts/chart-tooltip-card.js';
 const { ChartTooltipCard } = (await import(serverEntry)) as {
@@ -24,7 +25,8 @@ async function verifiesTooltipCss({ page }: { page: Page }): Promise<void> {
       }),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>:root { --lui-chart-tooltip-bg: rgb(12, 34, 56); --lui-chart-tooltip-radius: 9px; }</style><div style="position: relative">${markup}</div>`,
   );
   const tooltip = page.locator('.lui-chart-tooltip');

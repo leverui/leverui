@@ -3,6 +3,7 @@ import { createComponent } from 'solid-js';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import { readFile } from 'node:fs/promises';
 import type { Box as BoxExport } from '../../src';
+import { setPageContent } from './page-content';
 
 // The server bundle has one shared declaration entry at dist/index.d.ts.
 const serverEntry = '../../dist/server/index.js';
@@ -33,7 +34,8 @@ async function verifiesStyledHydration({ page }: { page: Page }): Promise<void> 
   const markup = renderToString(renderExample);
 
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.hydrated-box { color: rebeccapurple; }</style><div id="hydration-root">${markup}</div>`,
   );
 

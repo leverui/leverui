@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
+import { clickFocusesControls } from './launch-browser.mjs';
 
 /** Require an installed component's generated ID before comparing ARIA links. */
 async function requiredAttribute(locator, name) {
@@ -25,7 +26,7 @@ async function verifyCheckbox(page) {
   const root = page.getByTestId('packed-checkbox-root');
   await expect(input).not.toBeChecked();
   await root.getByText('Packed consent').click();
-  await expect(input).toBeFocused();
+  if (clickFocusesControls(page)) await expect(input).toBeFocused();
   await expect(input).toBeChecked();
   await expect(root).toHaveAttribute('data-state', 'checked');
   const entries = await page.getByTestId('packed-checkbox-form').evaluate(

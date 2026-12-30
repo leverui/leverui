@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { Box as BoxExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Box: typeof BoxExport;
@@ -40,7 +41,8 @@ async function verifiesDefaultHydration({ page }: { page: Page }): Promise<void>
   expect(markup).not.toContain('--lui-colors-blue-500:');
 
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style data-lui-default>${defaultCss}</style><style data-lui-fixture>${fixtureCss}</style><div id="hydration-root">${markup}</div>`,
   );
 

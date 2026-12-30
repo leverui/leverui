@@ -7,6 +7,7 @@ import type {
   HeadingProps,
   HeadingPropsProvider as DefaultsExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Heading: typeof HeadingExport;
@@ -82,7 +83,8 @@ async function verifiesHeadingCss({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
   const markup = renderHeadingExamples();
   expect(markup).not.toMatch(/id="default-heading"[^>]*style=/);
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-heading { font-size: 26px; font-weight: 300; }</style>${markup}`,
   );
   const defaultHeading = page.locator('#default-heading');

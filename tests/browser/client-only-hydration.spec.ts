@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { ClientOnly as ClientOnlyExport } from '../../src';
 import { renderClientOnlyHydrationTree } from '../../.storybook/client-only-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = { ClientOnly: typeof ClientOnlyExport };
 const serverEntry = '../../dist/server/index.js';
@@ -26,7 +27,8 @@ async function verifiesPublishedClientOnlyHydration({ page }: { page: Page }): P
   expect(markup).not.toContain('Mounted only');
   expect(markup).not.toContain('hydrated-client-content');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<div id="client-only-hydration-root">${markup}</div>`,
   );
   const stable = page.getByTestId('client-only-stable');

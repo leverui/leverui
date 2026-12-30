@@ -21,19 +21,15 @@ export function AvatarWithBadge(): JSX.Element {
   );
 }
 
-/** Compare image, initials, and generic fallback for every palette. */
+/** Compare the initials and the generic fallback for every palette. */
 export function AvatarWithColors(): JSX.Element {
   return (
     <Stack gap="2" align="flex-start">
       <For each={colorPalettes}>
-        {/** Render one palette's three Avatar states. */}
+        {/** Render one palette's two fallbacks. */}
         {(colorPalette) => (
           <Stack align="center" direction="row" gap="10">
             <Text style={{ 'min-width': '8ch' }}>{colorPalette}</Text>
-            <Avatar.Root colorPalette={colorPalette}>
-              <Avatar.Fallback name="Mara Ellison" />
-              <Avatar.Image src="/demo-images/avatars/avatar-1.webp" />
-            </Avatar.Root>
             <Avatar.Root colorPalette={colorPalette}>
               <Avatar.Fallback name="Mara Ellison" />
             </Avatar.Root>

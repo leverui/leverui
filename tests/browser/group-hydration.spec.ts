@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { GroupHydrationComponents } from '../../.storybook/group-hydration-tree';
 import { renderGroupHydrationTree } from '../../.storybook/group-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as GroupHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesGroupHydration({ page }: { page: Page }): Promise<void> {
     () => renderGroupHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="group-hydration-root">${markup}</div>`,
   );
   const group = page.locator('#hydrated-group');

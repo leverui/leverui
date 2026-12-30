@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.input {
   .lui-input:not([data-unstyled]) {
     width: 100%;
     min-width: var(--lui-private-input-height);

@@ -3,6 +3,7 @@ import { type PropTypes, normalizeProps, useMachine } from '@zag-js/solid';
 import { type Accessor, createMemo, createUniqueId } from 'solid-js';
 import { useEnvironmentContext, useLocaleContext } from '../../providers/index';
 import type { MaybeAccessor, Optional } from '../../types';
+import { createOpenPlacement } from '../../positioning/open-placement';
 import { runIfFn } from '../../utils/run-if-fn';
 
 export type UseMenuProps = Optional<Omit<menu.Props, 'dir' | 'getRootNode' | 'menubar'>, 'id'>;
@@ -17,15 +18,16 @@ export const useMenu = (props?: MaybeAccessor<UseMenuProps>): UseMenuReturn => {
   const locale = useLocaleContext();
   const environment = useEnvironmentContext();
 
+  const openPlacement = createOpenPlacement();
   const machineProps = createMemo(() => ({
     id,
     dir: locale().dir,
     getRootNode: environment().getRootNode,
-    ...runIfFn(props),
+    ...openPlacement.props(runIfFn(props)),
   }));
 
   const service = useMachine(menu.machine, machineProps);
-  const api = createMemo(() => menu.connect(service, normalizeProps));
+  const api = openPlacement.connect(createMemo(() => menu.connect(service, normalizeProps)));
 
   return {
     api,

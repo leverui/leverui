@@ -2,9 +2,8 @@
 
 <!-- Generated from Lever UI CSS by `pnpm generate:theme-reference`. Do not edit. -->
 
-Every CSS variable in the default stylesheet. To change one, set it in your
-own CSS, loaded after `@leverui/components/styles.css`. See
-[Customize with CSS](../theming.md).
+Every CSS variable in the default styles. To change one, set it in a CSS
+file. See [Customize with CSS](../theme-guide.md).
 
 | Category                              | Variables |
 | ------------------------------------- | --------- |

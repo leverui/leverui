@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString } from '@solidjs/web';
 import type { SkipNavContent as ContentExport, SkipNavLink as LinkExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   SkipNavContent: typeof ContentExport;
@@ -59,7 +60,7 @@ async function verifiesSkipNavCss({ page }: { page: Page }): Promise<void> {
   const markup = renderSkipNavExamples();
   expect(markup).not.toMatch(/style="[^"]*outline/);
   const consumerCss = String.raw`:root { --lui-spacing-2\.5: 1.5rem; } .consumer-skip { top: 18px; } .consumer-destination { outline: 1px solid red; }`;
-  await page.setContent(`<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
   const defaultLink = page.locator('a[href="#default-main"]');
   await expect(defaultLink).toHaveCSS('position', 'absolute');
   await expect(defaultLink).toHaveCSS('clip', 'rect(0px, 0px, 0px, 0px)');

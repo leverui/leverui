@@ -39,7 +39,7 @@ async function verifiesPinInputCss({ page }: { page: Page }): Promise<void> {
   await expect(root).toHaveAttribute('data-attached', 'false');
   await expect(control).not.toHaveCSS('gap', '0px');
   await expect(first).toHaveAttribute('aria-invalid', 'true');
-  await first.fill('1');
+  await first.pressSequentially('1');
   await expect(second).toBeFocused();
 
   const unstyled = page.getByTestId('pin-css-unstyled');

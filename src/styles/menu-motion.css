@@ -1,20 +1,24 @@
-@layer lui.recipes {
+@layer lui.recipes.menu {
   .lui-menu__content[data-lui-menu-css] {
     transform-origin: var(--transform-origin);
 
     &[data-state='open'] {
       animation-duration: var(--lui-durations-fast);
 
-      &[data-placement^='top'] {
+      /* Stay unseen until the positioner has placed the popup; the open animation starts then. */
+      &:not([data-open-placement]) {
+        opacity: 0;
+      }
+      &[data-open-placement^='top'] {
         animation-name: slide-from-bottom, fade-in;
       }
-      &[data-placement^='bottom'] {
+      &[data-open-placement^='bottom'] {
         animation-name: slide-from-top, fade-in;
       }
-      &[data-placement^='left'] {
+      &[data-open-placement^='left'] {
         animation-name: slide-from-right, fade-in;
       }
-      &[data-placement^='right'] {
+      &[data-open-placement^='right'] {
         animation-name: slide-from-left, fade-in;
       }
     }

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { FileUploadHydrationComponents } from '../../.storybook/file-upload-hydration-tree';
 import { renderFileUploadHydrationTree } from '../../.storybook/file-upload-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as FileUploadHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesFileUploadHydration({ page }: { page: Page }): Promise<vo
     () => renderFileUploadHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="file-upload-hydration-root">${markup}</div>`,
   );
   const input = page.locator('#file-upload-hydration-root input[type="file"]');

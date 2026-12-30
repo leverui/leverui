@@ -1,6 +1,7 @@
 import type { StorybookConfig } from 'storybook-solidjs-vite';
 import solid from '@solidjs/vite-plugin';
-import type { PluginOption } from 'vite';
+import { resolve } from 'node:path';
+import type { Plugin, PluginOption } from 'vite';
 import { lucideIconImports } from '../demos/lucide-icon-imports';
 
 /** Flatten Vite's nested plugin arrays into one list. */
@@ -9,6 +10,21 @@ function flattenPlugins(plugins: readonly PluginOption[]): PluginOption[] {
     /** Expand one nested plugin array, keeping single plugins as they are. */
     (plugin) => (Array.isArray(plugin) ? flattenPlugins(plugin) : [plugin]),
   );
+}
+
+const packageStylesheet = resolve(import.meta.dirname, '../dist/styles.css');
+const withoutPackageStyles = process.env.LEVERUI_STORYBOOK_WITHOUT_STYLES === '1';
+
+/** Leave the package stylesheet out, so a check can load the stylesheets it chooses. */
+function omitPackageStyles(): Plugin {
+  return {
+    name: 'leverui-omit-package-styles',
+    enforce: 'pre',
+    /** Give the package stylesheet no content. */
+    load(id) {
+      return id.split('?')[0] === packageStylesheet ? '' : null;
+    },
+  };
 }
 
 const config = {
@@ -39,7 +55,12 @@ const config = {
     );
     return {
       ...config,
-      plugins: [lucideIconImports(), ...plugins, solid({ ssr: true, solid: { hydratable: true } })],
+      plugins: [
+        ...(withoutPackageStyles ? [omitPackageStyles()] : []),
+        lucideIconImports(),
+        ...plugins,
+        solid({ ssr: true, solid: { hydratable: true } }),
+      ],
       define: {
         ...config.define,
         __LEVERUI_STORYBOOK_INTERNAL__: JSON.stringify(

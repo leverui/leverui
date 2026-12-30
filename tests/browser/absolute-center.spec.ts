@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { Dynamic, renderToString, type JSX } from '@solidjs/web';
 import type { AbsoluteCenter as CenterExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   AbsoluteCenter: typeof CenterExport;
@@ -121,7 +122,7 @@ async function verifiesServerCenter({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('Server centered');
   expect(markup).not.toMatch(/<div[^>]*\saxis=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const centered = page.getByTestId('server-center');
   await expect(centered).toHaveCSS('position', 'absolute');
   const result = await placement(page, 'server-parent', 'server-center');

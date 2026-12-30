@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.segment-group {
   @media (min-width: 1024px) {
     .lui-segment-group__root:not([data-unstyled]) {
       &[data-size-lg='xs'] {

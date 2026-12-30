@@ -5,6 +5,7 @@ import {
   renderBarListHydrationTree,
   type BarListHydrationComponents,
 } from '../../.storybook/bar-list-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as BarListHydrationComponents;
@@ -31,7 +32,8 @@ async function verifiesBarListHydration({ page }: { page: Page }): Promise<void>
     () => renderBarListHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="bar-list-hydration-root">${markup}</div>`,
   );
   const first = page.locator('.lui-bar-list__row').first();

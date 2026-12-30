@@ -5,6 +5,7 @@ import {
   renderEmHydrationTree,
   type EmHydrationComponents,
 } from '../../.storybook/em-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as EmHydrationComponents;
@@ -30,7 +31,8 @@ async function verifiesEmHydration({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('lui-em');
   expect(markup).not.toContain('fontStyle=');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.lui-em{font-style:oblique}.em-hydrated-plain{font-style:normal}</style><div id="em-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#em-hydration-root');
@@ -66,7 +68,7 @@ async function verifiesEmWithoutScripts({ page }: { page: Page }): Promise<void>
     () => renderEmHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const emphasized = page.locator('#hydrated-em');
   await expect(emphasized).toHaveJSProperty('tagName', 'EM');
   await expect(emphasized).toHaveClass(/lui-em/);

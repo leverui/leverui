@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -25,7 +26,8 @@ async function verifiesListboxHydration({ page }: { page: Page }): Promise<void>
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="listbox-hydration-root">${markup}</div>`,
   );
   const primary = page.getByRole('listbox', { name: 'Hydrated primary' });
@@ -70,7 +72,7 @@ async function verifiesStaticListboxCss({ page }: { page: Page }): Promise<void>
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(`<style>${defaultCss}</style><div>${markup}</div>`);
+  await setPageContent(page, `<style>${defaultCss}</style><div>${markup}</div>`);
   // The primitive puts the listbox role on List; Content is its styled parent surface.
   const content = page.getByRole('listbox', { name: 'Hydrated primary' }).locator('xpath=..');
   const selected = page.getByTestId('Hydrated primary-solid');

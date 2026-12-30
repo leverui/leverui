@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
 import { imageFixtureSvg } from '../fixtures/listbox-image-explorer-media';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -35,14 +37,15 @@ async function verifiesImageExplorerHydration({ page }: { page: Page }): Promise
   );
   await page.route('**/demo-images/**', serveImage);
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="listbox-image-explorer-hydration-root">${markup}</div>`,
   );
   const listbox = page.getByRole('listbox', { name: 'Explore images' });
   const options = listbox.getByRole('option');
   const selectedOption = options.first();
   const initialImage = page.getByRole('img', { name: 'Snowy peaks' });
-  const styleCount = await page.locator('style').count();
+  const serverStyles = await readServerStyles(page);
   await expect(options).toHaveCount(5);
   await expect(selectedOption).toHaveAttribute('aria-selected', 'true');
   await selectedOption.evaluate(markServerNode);
@@ -63,7 +66,7 @@ async function verifiesImageExplorerHydration({ page }: { page: Page }): Promise
   await expect(options).toHaveCount(5);
   await expect(selectedOption).toHaveAttribute('data-server-node', 'true');
   await expect(initialImage).toHaveAttribute('data-server-node', 'true');
-  await expect(page.locator('style')).toHaveCount(styleCount);
+  await expectHydrationKeptStyles(page, serverStyles);
   await options.nth(1).click();
   await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('img', { name: 'Breaking wave' })).toBeVisible();

@@ -1,0 +1,8 @@
+/* A slow fade, so a transition that a mode change starts is still running when the test looks. */
+.color-mode-slow-probe {
+  background-color: var(--lui-colors-bg);
+  color: var(--lui-colors-fg);
+  transition:
+    background-color 5s,
+    color 5s;
+}

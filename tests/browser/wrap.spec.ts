@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Wrap as WrapExport, WrapItem as WrapItemExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Wrap: typeof WrapExport;
@@ -141,7 +142,7 @@ async function verifiesServerWrap({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/\s(?:align|justify|direction|css|unstyled|asChild)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const wrap = page.locator('#server-wrap');
   await expect(wrap).toHaveCSS('display', 'flex');
   await expect(wrap).toHaveCSS('gap', '8px');

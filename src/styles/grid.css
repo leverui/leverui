@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.grid {
   .lui-grid {
     --lui-private-grid-template-columns-base: initial;
     --lui-private-grid-template-columns-sm: initial;

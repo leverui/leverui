@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString, type JSX } from '@solidjs/web';
 import { renderResponsiveExample } from '../../demos/responsive-example';
 import type { Box as BoxExport, Button as ButtonExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Box: typeof BoxExport;
@@ -92,7 +93,8 @@ async function verifiesResponsiveHydration({ page }: { page: Page }): Promise<vo
   await page.setViewportSize({ width: 400, height: 800 });
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
   await expect(page.getByTestId('hydration-host')).toBeVisible();
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>${responsiveCss}</style><div id="hydration-root">${markup}</div>`,
   );
 

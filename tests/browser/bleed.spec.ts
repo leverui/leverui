@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { Dynamic, renderToString, type JSX } from '@solidjs/web';
 import type { Bleed as BleedExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Bleed: typeof BleedExport;
@@ -133,7 +134,7 @@ async function verifiesServerBleed({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<div[^>]*\sinline=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const root = page.locator('#server-bleed');
   await expect(root).toHaveCSS('margin-inline-start', '-16px');
   const parent = await requiredBox(page.locator('#server-bleed-parent'));
@@ -162,7 +163,8 @@ async function verifiesNativeBleedCss({ page }: { page: Page }): Promise<void> {
       }),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>#native-bleed { --lui-spacing-2: 13px; }</style>${markup}`,
   );
   const outer = page.locator('#native-bleed');

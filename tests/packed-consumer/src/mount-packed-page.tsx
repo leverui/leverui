@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './theme.css';
 import { Theme } from '@leverui/components';
 import { render, type JSX } from '@solidjs/web';

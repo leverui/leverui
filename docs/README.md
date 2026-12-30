@@ -3,6 +3,8 @@
 - [Getting started](getting-started.md): install the alpha package and render
   a first Solid component.
 - [Solid starter](../examples/solid-starter/README.md): runnable consumer app.
+- [Component styles](component-styles.md): how styles load with each component,
+  the cascade layers, and custom CSS.
 - [Tailwind CSS](tailwind.md): use Tailwind classes on components.
 - [AI coding agents](ai-agents.md): point an agent at the bundled guides.
 - [Accessibility](accessibility.md): labels, state, keyboard, focus, and

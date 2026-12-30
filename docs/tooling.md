@@ -46,12 +46,46 @@ authored token or mode CSS. The theme-reference check rejects drift.
 props table lists a prop that the component does not accept, so a renamed or
 removed prop must be updated in its guide in the same change.
 
-`pnpm build` also bundles `src/styles/*.css` into `dist/styles.css` and strips
-its whitespace and comments. Values stay as authored, so a variable reads back
-the same string. The bundler rejects a width query that is not one of the five
-pixel breakpoints. Import `@leverui/components/styles.css` before an
-application's theme CSS. Components read those static rules directly from the
-stylesheet.
+`pnpm build` also bundles `src/styles/*.css` and strips whitespace and
+comments. Values stay as authored, so a variable reads back the same string.
+The bundler rejects a width query that is not one of the five pixel
+breakpoints.
+
+The build writes these stylesheets:
+
+| File                          | Holds                                                |
+| ----------------------------- | ---------------------------------------------------- |
+| `dist/styles/<component>.css` | One component's rules.                               |
+| `dist/styles/layers.css`      | The order of the layers.                             |
+| `dist/styles/shared.css`      | The reset, base styles, tokens, and utility classes. |
+| `dist/styles.css`             | All of them in one file.                             |
+
+Each recipe file in `src/styles` names its component's layer, such as
+`@layer lui.recipes.button`. `src/styles/layer-order.css` lists the layers.
+When two components style the same element, the component later in that list
+wins.
+
+The browser build adds stylesheet imports to every module that applies a
+component class. List a module that builds its class names from variables in
+`scripts/component-css-dynamic-hooks.mjs`. The build fails when an entry there
+names a module or class that no longer exists.
+
+These commands check the styles in a browser:
+
+| Command                     | Checks                                                                                                            |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `pnpm test:split-styles`    | A bundled page renders the same as under `styles.css`, with the stylesheets in any order.                         |
+| `pnpm test:server-styles`   | In a server-rendered app, the dev server's HTML contains the styles, and the built page links only those it uses. |
+| `pnpm test:tailwind-styles` | In a Tailwind app, components keep their styles and Tailwind classes apply, with and without a vendor chunk.      |
+| `pnpm test:gallery-styles`  | Every gallery example renders the same with only its components' stylesheets as under `styles.css`. Runs nightly. |
+| `pnpm test:guide-styles`    | Every guide example renders the same in an app built on the packed package as under `styles.css`. Runs nightly.   |
+
+`pnpm test:split-styles` also checks that stylesheets that load after the
+components mount start no transitions.
+
+These checks and the packed checks run in Chromium. To use another browser, set
+`LEVERUI_BROWSER` to `firefox` or `webkit`. To use an installed build, also set
+`LEVERUI_BROWSER_CHANNEL`, such as `moz-firefox`.
 
 The repository uses the JavaScript TypeScript 6 compiler for type checks and
 declarations. `pnpm typecheck` first builds fresh declarations, then checks

@@ -103,8 +103,6 @@ CSS. Arrow keys work in either orientation.
 
 ## Customize with CSS
 
-Load your stylesheet after `@leverui/components/styles.css`.
-
 ```css
 .my-radio-group {
   display: flex;

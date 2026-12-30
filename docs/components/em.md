@@ -25,7 +25,7 @@ tag. `asChild={(getProps) => <a {...getProps()} />}` renders your own element.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` once, before your own CSS. The italic
+The italic
 style works in server-rendered HTML with no scripts. No CSS objects, general
 style props, or custom recipes.
 

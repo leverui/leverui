@@ -8,6 +8,7 @@ import {
 } from '../../.storybook/text-css-hydration-tree';
 import type { TextProps } from '../../src';
 import type { TextPropsProvider as DefaultsExport } from '../../src';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as TextCssHydrationComponents & {
@@ -96,7 +97,8 @@ function renderTextExamples(): string {
 async function verifiesTextCss({ page }: { page: Page }): Promise<void> {
   const markup = renderTextExamples();
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-text{font-size:19px}</style>${markup}`,
   );
   const plain = page.locator('#plain-text');
@@ -139,7 +141,8 @@ async function verifiesTextCssHydration({ page }: { page: Page }): Promise<void>
     () => renderTextCssHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="text-css-hydration-root">${markup}</div>`,
   );
   const truncated = page.locator('#hydrated-css-truncate');

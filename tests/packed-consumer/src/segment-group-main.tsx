@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './segment-group.css';
 import { render } from '@solidjs/web';
 import { PackedSegmentGroup } from './segment-group-example';

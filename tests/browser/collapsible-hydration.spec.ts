@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { CollapsibleHydrationComponents } from '../../.storybook/collapsible-hydration-tree';
 import { renderCollapsibleHydrationTree } from '../../.storybook/collapsible-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as CollapsibleHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesHydration(page: Page, initiallyOpen: boolean): Promise<vo
     () => renderCollapsibleHydrationTree(components, initiallyOpen),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="collapsible-hydration-root">${markup}</div>`,
   );
   const trigger = page.getByTestId('hydrated-collapsible-trigger');

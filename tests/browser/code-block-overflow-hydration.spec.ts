@@ -5,6 +5,7 @@ import {
   renderOverflowHydrationTree,
   type OverflowHydrationComponents,
 } from '../../.storybook/code-block-overflow-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as OverflowHydrationComponents;
@@ -59,7 +60,8 @@ async function verifiesOverflowHydration({ page }: { page: Page }): Promise<void
   expect(markup).toContain('data-line="1"');
   expect(markup).toContain('data-line="2"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="overflow-hydration-host">${markup}</div>`,
   );
   const host = page.locator('#overflow-hydration-host');

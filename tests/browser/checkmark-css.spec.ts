@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { CheckmarkProps } from '../../src';
 import { appearance, defaultCss, specimen } from './checkmark-css-support';
+import { setPageContent } from './page-content';
 
 /** Compare responsive CSS with equivalent scalar Checkmarks at each width. */
 async function verifiesResponsiveCss({ page }: { page: Page }): Promise<void> {
@@ -31,7 +32,7 @@ async function verifiesResponsiveCss({ page }: { page: Page }): Promise<void> {
       specimen({ id: `scalar-${width}`, checked: true, size, variant, filled }),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${responsive}${scalars.join('')}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${responsive}${scalars.join('')}`);
   const control = page.locator('#responsive-checkmark');
   await expect(control).toHaveAttribute('data-size-md', 'lg');
   await expect(control).toHaveAttribute('data-variant-xl', 'plain');
@@ -64,7 +65,8 @@ async function verifiesPaletteAndUnstyled({ page }: { page: Page }): Promise<voi
     'aria-label': 'Selected',
   });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `<style>${defaultCss}</style><style>.consumer-checkmark { color: rgb(12, 34, 56); } .consumer-palette { --lui-colors-color-palette-solid: rgb(12, 34, 56); }</style>${blue}${red}${custom}${plain}`,
   );
   const blueColor = await appearance(page, 'blue-checkmark');
@@ -101,7 +103,7 @@ async function verifiesFocusAndInvalid({ page }: { page: Page }): Promise<void> 
     'data-invalid': '',
   });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${blue}${red}${invalid}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${blue}${red}${invalid}`);
   /** Read one specimen's palette-dependent focus ring. */
   const readRing = async (id: string): Promise<string> =>
     page.locator(`#${id}`).evaluate(

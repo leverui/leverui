@@ -5,6 +5,7 @@ import {
   renderTimelineHydrationTree,
   type TimelineHydrationComponents,
 } from '../../.storybook/timeline-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as TimelineHydrationComponents;
@@ -28,7 +29,8 @@ async function verifiesTimelineHydration({ page }: { page: Page }): Promise<void
   expect(markup).toContain('role="list"');
   expect(markup).toContain('role="listitem"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="timeline-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-timeline');

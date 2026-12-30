@@ -4,8 +4,7 @@ import { GuideCodeBlock } from './guide-code-block';
 import { HomeExamples } from './home-examples/index';
 import { conceptRoute } from '../lib/concept-pages';
 
-const usage = `import '@leverui/components/styles.css';
-import { Button } from '@leverui/components';
+const usage = `import { Button } from '@leverui/components';
 
 export default function App() {
   return <Button>Save</Button>;
@@ -24,10 +23,7 @@ export function HomeHero(): JSX.Element {
         <div class="hero-copy">
           <span class="hero-announcement">Built for Solid 2</span>
           <h1 id="hero-title">Build your Solid app with ready-made components</h1>
-          <p>
-            Accessible components you style with plain CSS. Import the stylesheet and start
-            building.
-          </p>
+          <p>Accessible components you style with plain CSS.</p>
           <GuideCodeBlock class="hero-code" label="App.tsx" source={usage} showToolbar={false} />
           <div class="hero-actions">
             <Button as="a" href="/docs/getting-started" colorPalette="cyan" size="lg">

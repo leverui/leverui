@@ -6,8 +6,6 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 
 ## 1.0.0-next.1
 
-Second alpha.
-
 ### Changed
 
 - **Breaking:** CSS variables, classes, data attributes, and layer names use
@@ -29,8 +27,77 @@ Second alpha.
 - `@leverui/components/styles.css` ships without whitespace or comments, which
   makes it about 16% smaller. Rules and values are unchanged.
 
+- **Breaking:** HoverCard's classes are now written with a hyphen, like every
+  other component's: `.lui-hover-card__content`, not
+  `.lui-hoverCard__content`. Rename `.lui-hoverCard__*` selectors in CSS.
+
+- **Breaking:** Importing a component now loads its styles. Remove the
+  stylesheet import from an app that uses a bundler:
+
+  ```diff
+  - import '@leverui/components/styles.css';
+    import { Button } from '@leverui/components';
+  ```
+
+  With the import left in, the page loads every component's styles on top of
+  the ones it already has. See
+  [Component styles](https://leverui.com/docs/component-styles).
+
+- **Breaking:** In the browser, the components now need a bundler, because
+  their modules import `.css` files. `styles.css` stays for HTML that a server
+  renders with no browser build.
+
+- **Breaking:** With Tailwind CSS, remove the `@import` of `styles.css` and
+  move the `@layer` line to a `style` element in the page's `head`. See
+  [Tailwind CSS](https://leverui.com/docs/tailwind).
+
+- Each component's rules are now in their own layer inside `lui.recipes`, such
+  as `lui.recipes.button`. The layers have one fixed order. When two components
+  style the same element, the component later in that order wins. Before, some
+  of these cases depended on the position of a rule in `styles.css`.
+  - A rule written directly in `@layer lui.recipes` now overrides every
+    component's own rule.
+  - CSS with a rule inside a Lever UI layer needs
+    `@leverui/components/styles/layers.css` imported before it.
+  - Every example in the gallery renders as before. A combination of
+    components that the gallery does not show may differ where two components
+    style the same element.
+
+- With server rendering, add
+  `css: { devInline: { include: /@leverui\/components/ } }` to the `solid()`
+  plugin options. Without it, the page shows unstyled content for a moment
+  after each reload in development.
+
+- A Lever UI class, such as `lui-button`, has styles only on a page that
+  imports its component. `.lui-visually-hidden` works on any page that uses a
+  Lever UI component.
+
+- Worker and Deno runtimes now load the server build. They loaded the browser
+  build before, which cannot render on a server.
+
+- New export: `@leverui/components/styles/layers.css`, which sets the order of
+  the layers.
+
+- `setColorMode`, `toggleColorMode`, and `ColorModeButton` fade the whole page
+  from one mode to the other, where the browser can. The page shows the new
+  mode one frame after the call, not during it. To change the mode at once,
+  pass `fade: false` to `createColorMode` or `fade={false}` to
+  `ColorModeButton`. To change how long the fade takes, set
+  `--lui-color-mode-fade-duration`.
+
 ### Fixed
 
+- Menu, Select, Combobox, HoverCard, and ColorPicker no longer shake when they
+  change sides. The open animation started again each time the popup moved to
+  another side. It now runs once. CSS that chooses an open animation by
+  `data-placement` must use the new `data-open-placement` attribute instead.
+  See
+  [Customize with CSS](https://leverui.com/docs/theme-guide#animate-a-popup-by-its-side).
+- Safari no longer fades components in from the browser's default styles when
+  a page loads.
+- Switching the color mode no longer flickers. An element with a transition
+  faded to its new color while the rest of the page had already changed. Every
+  color now changes together.
 - Stack, Wrap, and Bleed resolve custom spacing tokens whose names start with
   a digit, such as `2xs` and `2xl`. They wrote the name as raw CSS before, so
   the gap was lost.

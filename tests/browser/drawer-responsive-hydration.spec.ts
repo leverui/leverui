@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { DrawerHydrationComponents } from '../../.storybook/drawer-hydration-tree';
 import { renderDrawerHydrationTree } from '../../.storybook/drawer-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as DrawerHydrationComponents;
@@ -25,7 +26,8 @@ async function verifiesResponsiveHydration({ page }: { page: Page }): Promise<vo
   );
   await page.setViewportSize({ width: 700, height: 700 });
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${css}</style><div id="responsive-drawer-root">${markup}</div>`,
   );
   const content = page.getByTestId('hydrated-drawer-content');

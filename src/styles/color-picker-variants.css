@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.color-picker {
   .lui-color-picker__trigger[data-lui-color-picker-css][data-variant='outline'] {
     border: 1px solid var(--lui-colors-border);
   }

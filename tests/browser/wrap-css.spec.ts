@@ -4,6 +4,7 @@ import { createComponent } from 'solid-js';
 import { Dynamic, renderToString, type JSX } from '@solidjs/web';
 import type { Wrap as WrapExport } from '../../src/components/wrap';
 import type { WrapItem as WrapItemExport } from '../../src/components/wrap-item';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Wrap: typeof WrapExport;
@@ -72,7 +73,7 @@ async function verifiesWrapCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainWraps);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style><style>${consumerCss}</style>${markup}`);
   const plain = page.locator('#plain-wrap');
   const responsive = page.locator('#responsive-wrap');
   const item = page.locator('#responsive-item');
@@ -120,7 +121,7 @@ function renderNativeUnstyledWrap(): JSX.Element {
 async function verifiesNativeUnstyled({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderNativeUnstyledWrap);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const wrap = page.locator('#native-unstyled-wrap');
   await expect(wrap).toHaveAttribute('data-unstyled', '');
   await expect(wrap).toHaveCSS('display', 'block');

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.slider {
   @media (min-width: 1024px) {
     .lui-slider__root:not([data-unstyled]) {
       &[data-size-lg='sm'] {

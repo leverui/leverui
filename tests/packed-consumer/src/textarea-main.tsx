@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import { render } from '@solidjs/web';
 import './textarea-consumer.css';
 import { PackedTextarea } from './textarea-example';

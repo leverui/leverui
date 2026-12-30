@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Spacer as SpacerExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Spacer: typeof SpacerExport;
@@ -27,7 +28,10 @@ async function verifiesSpacerCss({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderPlainSpacers);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><div style="display:flex">${markup}</div>`);
+  await setPageContent(
+    page,
+    `<style>${defaultCss}</style><div style="display:flex">${markup}</div>`,
+  );
   const plain = page.locator('#plain-spacer');
   const unstyled = page.locator('#unstyled-spacer');
   await expect(plain).toHaveCSS('flex-grow', '1');
@@ -60,7 +64,10 @@ function renderNativeUnstyledSpacer(): JSX.Element {
 async function verifiesNativeUnstyled({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderNativeUnstyledSpacer);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style><div style="display:flex">${markup}</div>`);
+  await setPageContent(
+    page,
+    `<style>${defaultCss}</style><div style="display:flex">${markup}</div>`,
+  );
   const spacer = page.locator('#native-unstyled-spacer');
   await expect(spacer).toHaveAttribute('data-unstyled', '');
   await expect(spacer).toHaveCSS('flex-grow', '0');

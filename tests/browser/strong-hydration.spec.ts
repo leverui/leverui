@@ -5,6 +5,7 @@ import {
   renderStrongHydrationTree,
   type StrongHydrationComponents,
 } from '../../.storybook/strong-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as StrongHydrationComponents;
@@ -29,7 +30,8 @@ async function verifiesStrongHydration({ page }: { page: Page }): Promise<void> 
   expect(markup).toContain('title="Hydrated importance"');
   expect(markup).toContain('lui-strong');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.strong-hydrated-plain{font-weight:400}</style><div id="strong-hydration-root">${markup}</div>`,
   );
   const strong = page.locator('#hydrated-strong');
@@ -63,7 +65,7 @@ async function verifiesStrongWithoutScripts({ page }: { page: Page }): Promise<v
     () => renderStrongHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const strong = page.locator('#hydrated-strong');
   await expect(strong).toHaveJSProperty('tagName', 'STRONG');
   await expect(strong).toHaveClass(/lui-strong/);

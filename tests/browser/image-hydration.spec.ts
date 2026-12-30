@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { ImageHydrationComponents } from '../../.storybook/image-hydration-tree';
 import { renderImageHydrationTree } from '../../.storybook/image-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as ImageHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesImageHydration({ page }: { page: Page }): Promise<void> {
     () => renderImageHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="image-hydration-root">${markup}</div>`,
   );
   const image = page.locator('#hydrated-image');

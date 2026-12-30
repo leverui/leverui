@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { Loader as LoaderExport, LoaderOverlay as LoaderOverlayExport } from '../../src';
 import { renderLoaderHydrationTree } from '../../.storybook/loader-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Loader: typeof LoaderExport;
@@ -29,7 +30,8 @@ async function verifiesLoaderHydration({ page }: { page: Page }): Promise<void> 
     () => renderLoaderHydrationTree(components),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="loader-hydration-root">${markup}</div>`,
   );
   const loader = page.locator('#hydrated-loader');

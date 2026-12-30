@@ -184,7 +184,7 @@ read the state of the nearest date picker.
 
 ## Customize with CSS
 
-Import `@leverui/components/styles.css` for the default look. `size`,
+`size`,
 `variant`, and `hideOutsideDays` take a value per screen size.
 
 Classes: `.lui-date-picker__<slot>` on the root and each part. Attributes:

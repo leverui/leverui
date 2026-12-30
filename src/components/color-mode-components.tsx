@@ -2,7 +2,12 @@ import { splitProps } from '../primitives/utils/split-props';
 import { Show } from 'solid-js';
 import { type JSX } from '@solidjs/web';
 import { ClientOnly } from './client-only';
-import { createColorMode, getColorModeScript, type ColorModeScriptOptions } from './color-mode';
+import {
+  createColorMode,
+  getColorModeScript,
+  type ColorModeOptions,
+  type ColorModeScriptOptions,
+} from './color-mode';
 import { IconButton, type IconButtonProps } from './icon-button';
 import { Skeleton } from './skeleton';
 import { Theme, type ThemeProps } from './theme';
@@ -56,11 +61,13 @@ export function ColorModeIcon(props: JSX.SvgSVGAttributes<SVGSVGElement>): JSX.E
 export type ColorModeButtonProps = Omit<
   Extract<IconButtonProps, { as?: never; asChild?: never }>,
   'aria-label' | 'children'
->;
+> &
+  ColorModeOptions;
 
 /** Toggle the color mode with an icon that matches the active mode. */
 export function ColorModeButton(props: ColorModeButtonProps): JSX.Element {
-  const { toggleColorMode } = createColorMode();
+  const [local, rest] = splitProps(props, ['fade']);
+  const { toggleColorMode } = createColorMode(local);
   return (
     <ClientOnly fallback={<Skeleton class="lui-color-mode-button-placeholder" />}>
       <IconButton
@@ -68,7 +75,7 @@ export function ColorModeButton(props: ColorModeButtonProps): JSX.Element {
         variant="ghost"
         aria-label="Toggle color mode"
         size="sm"
-        {...props}
+        {...rest}
       >
         <ColorModeIcon class="lui-color-mode-icon" />
       </IconButton>

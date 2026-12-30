@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.progress-circle {
   .lui-progress-circle__root:not([data-unstyled]) {
     &[data-size='xs'] {
       --lui-private-progress-circle-size: 24px;

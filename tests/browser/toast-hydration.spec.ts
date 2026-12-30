@@ -5,6 +5,7 @@ import {
   renderToastHydrationTree,
   type ToastHydrationComponents,
 } from '../../.storybook/toast-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as ToastHydrationComponents;
@@ -26,7 +27,8 @@ async function verifiesToastHydration({ page }: { page: Page }): Promise<void> {
     () => renderToastHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="toast-hydration-root">${markup}</div>`,
   );
   const host = page.locator('#toast-hydration-root');

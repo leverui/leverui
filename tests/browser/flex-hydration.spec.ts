@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { FlexHydrationComponents } from '../../.storybook/flex-hydration-tree';
 import { renderFlexHydrationTree } from '../../.storybook/flex-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as FlexHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesFlexHydration({ page }: { page: Page }): Promise<void> {
     () => renderFlexHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="flex-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-flex');

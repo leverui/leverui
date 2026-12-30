@@ -5,6 +5,7 @@ import {
   renderBarSegmentHydrationTree,
   type BarSegmentHydrationComponents,
 } from '../../.storybook/bar-segment-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as BarSegmentHydrationComponents;
@@ -31,7 +32,8 @@ async function verifiesBarSegmentHydration({ page }: { page: Page }): Promise<vo
     () => renderBarSegmentHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="bar-segment-hydration-root">${markup}</div>`,
   );
   const first = page.locator('.lui-bar-segment__segment').first();

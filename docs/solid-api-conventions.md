@@ -168,9 +168,9 @@ family's [component guide](components/README.md) lists its own API and parts.
   wrapper at its destination. Lever UI sets that wrapper to
   `display: contents` so its children participate directly in flex and grid
   layout.
-- Import `@leverui/components/styles.css` once for authored defaults. Use native
-  `class` and `style`, stable part selectors, and public `--lui-*` variables
-  for application styling.
+- Importing a component loads its default styles. Use native `class` and
+  `style`, stable part selectors, and public `--lui-*` variables for
+  application styling.
 - Let the state machines manage focus, presence, keyboard, and portal behavior.
   Add Lever UI behavior only for a documented gap.
 - Verify server output and hydration for each family, including conditional

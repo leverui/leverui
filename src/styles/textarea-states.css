@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.textarea {
   .lui-textarea:not([data-unstyled]):is(
       :disabled,
       [disabled],

@@ -3,6 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript } from '@solidjs/web';
 import { expectGuideOptions } from './listbox-guide-contract';
 import type { ListboxStateGuide } from '../../.storybook/listbox-state-guide-tree';
+import { expectHydrationKeptStyles, readServerStyles } from './hydration-styles';
+import { setPageContent } from './page-content';
 
 const defaultCss = await readFile(new URL('../../dist/styles.css', import.meta.url), 'utf8');
 
@@ -27,7 +29,8 @@ async function verifyHydration(page: Page, guide: ListboxStateGuide): Promise<vo
     'utf8',
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="listbox-state-guide-hydration-root">${markup}</div>`,
   );
   const listbox = page.getByRole('listbox', { name: 'Select framework' });
@@ -39,7 +42,7 @@ async function verifyHydration(page: Page, guide: ListboxStateGuide): Promise<vo
   await first.evaluate(markServerNode);
   await last.evaluate(markServerNode);
   const originalId = await listbox.getAttribute('id');
-  const styleCount = await page.locator('style').count();
+  const serverStyles = await readServerStyles(page);
   const errors: string[] = [];
 
   /** Retain exceptions from hydration and subsequent selection. */
@@ -57,7 +60,7 @@ async function verifyHydration(page: Page, guide: ListboxStateGuide): Promise<vo
   await expect(first).toHaveAttribute('data-server-node', 'true');
   await expect(last).toHaveAttribute('data-server-node', 'true');
   await expect(listbox).toHaveAttribute('id', originalId ?? '');
-  await expect(page.locator('style')).toHaveCount(styleCount);
+  await expectHydrationKeptStyles(page, serverStyles);
   await options.nth(1).click();
   await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
   await expect(first).toHaveAttribute('aria-selected', 'false');

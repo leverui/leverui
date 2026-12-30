@@ -5,6 +5,7 @@ import {
   renderStatHydrationTree,
   type StatHydrationComponents,
 } from '../../.storybook/stat-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as StatHydrationComponents;
@@ -27,7 +28,8 @@ async function verifiesStatHydration({ page }: { page: Page }): Promise<void> {
   );
   expect(markup).toContain('id="hydrated-stat"');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="stat-hydration-root">${markup}</div>`,
   );
   const root = page.locator('#hydrated-stat');

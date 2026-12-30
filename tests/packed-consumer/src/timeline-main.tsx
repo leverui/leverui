@@ -1,4 +1,3 @@
-import '@leverui/components/styles.css';
 import './timeline-theme.css';
 import { render } from '@solidjs/web';
 import { PackedTimeline } from './timeline-example';

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.table {
   @media (min-width: 480px) {
     .lui-table__root:not([data-unstyled]) {
       &[data-size-sm='sm'] {

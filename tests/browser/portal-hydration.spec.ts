@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { Portal as PortalExport } from '../../src';
 import { renderPortalHydrationTree } from '../../.storybook/portal-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = { Portal: typeof PortalExport };
 const serverEntry = '../../dist/server/index.js';
@@ -24,7 +25,8 @@ async function verifiesCustomPortalHydration({ page }: { page: Page }): Promise<
   );
   expect(markup).toContain('Custom portal content');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<div id="portal-hydration-root">${markup}</div>`,
   );
   const content = page.getByTestId('portal-hydration-content');

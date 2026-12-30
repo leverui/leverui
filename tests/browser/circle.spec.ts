@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { Circle as CircleExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Circle: typeof CircleExport;
@@ -111,7 +112,7 @@ async function verifiesServerCircle({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<div[^>]*\s(?:size|css)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const circle = page.locator('#server-circle');
   await expect(circle).toHaveCSS('position', 'fixed');
   await expect(circle).toHaveCSS('border-radius', '9999px');

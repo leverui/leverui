@@ -6,6 +6,7 @@ import {
   renderPresenceHydrationTree,
   type PresenceHydrationOptions,
 } from '../../.storybook/presence-hydration-tree';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Presence: typeof PresenceExport;
@@ -31,7 +32,8 @@ async function verifiesPresenceHydration({ page }: { page: Page }): Promise<void
   );
   expect(markup).toContain('Hydrated presence');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="presence-hydration-root">${markup}</div>`,
   );
   const content = page.getByTestId('presence-hydrated-content');
@@ -72,7 +74,8 @@ async function verifiesLazyPresenceHydration({ page }: { page: Page }): Promise<
   );
   expect(markup).not.toContain('Hydrated presence');
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="presence-hydration-root">${markup}</div>`,
   );
   const content = page.getByTestId('presence-hydrated-content');

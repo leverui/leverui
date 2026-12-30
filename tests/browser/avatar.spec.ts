@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createComponent } from 'solid-js';
 import { renderToString, type JSX } from '@solidjs/web';
 import type { AvatarFallback as FallbackExport, AvatarRoot as RootExport } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   AvatarFallback: typeof FallbackExport;
@@ -75,7 +76,7 @@ async function verifiesServerAvatar({ page }: { page: Page }): Promise<void> {
   expect(markup).toContain('data-variant="outline"');
   expect(markup).not.toMatch(/<div[^>]*\s(?:size|variant|recipe)=/);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   await expect(page.locator('[data-avatar-root]')).toHaveCSS('width', '44px');
 }
 

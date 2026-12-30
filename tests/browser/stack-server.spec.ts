@@ -7,6 +7,7 @@ import type {
   StackProps,
   StackSeparator as SeparatorExport,
 } from '../../src';
+import { setPageContent } from './page-content';
 
 type ServerExports = {
   Stack: typeof StackExport;
@@ -48,7 +49,7 @@ async function verifiesServerStack({ page }: { page: Page }): Promise<void> {
   expect(markup).not.toMatch(/<div[^>]*\s(?:gap|direction|separator)=/);
   await page.setViewportSize({ width: 600, height: 700 });
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const stack = page.locator('#server-stack');
   const line = stack.locator('.lui-stack-separator');
   await expect(line).toHaveCount(1);
@@ -63,7 +64,7 @@ async function verifiesServerStack({ page }: { page: Page }): Promise<void> {
 async function verifiesTokenSeparatorSpacing({ page }: { page: Page }): Promise<void> {
   const markup = renderToString(renderTokenStack);
   await page.goto('/iframe.html?id=setup-browser-smoke--ready');
-  await page.setContent(`<style>${defaultCss}</style>${markup}`);
+  await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
   const stack = page.locator('#server-stack');
   const line = stack.locator('.lui-stack-separator');
   await page.setViewportSize({ width: 600, height: 700 });
@@ -90,7 +91,7 @@ async function verifiesExpressionSeparatorSpacing({ page }: { page: Page }): Pro
       /** Render the expression through the package's server component. */
       () => renderServerStack(gap),
     );
-    await page.setContent(`<style>${defaultCss}</style>${markup}`);
+    await setPageContent(page, `<style>${defaultCss}</style>${markup}`);
     await expect(page.locator('#server-stack .lui-stack-separator')).toHaveCSS(edge, expected);
   }
 }

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { enableBrowserClipboard } from '../browser/clipboard-test-setup';
 
 /** Verify issue field choices and breadcrumbs in the nested Command tree. */
 test('nested Command updates issue fields and toggles labels in place', async ({ page }) => {
@@ -52,8 +53,8 @@ test('nested Command searches descendants and opens a page by shortcut', async (
 });
 
 /** Verify a copy action reports success only after the clipboard contains the issue ID. */
-test('nested Command copies the issue ID', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('nested Command copies the issue ID', async ({ page }) => {
+  await enableBrowserClipboard(page);
   await page.goto('/iframe.html?id=components-command--nested-pages');
   await page.getByRole('button', { name: 'Search actions...' }).click();
   const dialog = page.getByRole('dialog', { name: 'Command palette' });

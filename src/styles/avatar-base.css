@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.avatar {
   .lui-avatar__root:not([data-unstyled]) {
     display: inline-flex;
     align-items: center;

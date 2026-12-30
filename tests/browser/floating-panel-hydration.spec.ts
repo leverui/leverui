@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { FloatingPanelHydrationComponents } from '../../.storybook/floating-panel-hydration-tree';
 import { renderFloatingPanelHydrationTree } from '../../.storybook/floating-panel-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const components = (await import(serverEntry)) as FloatingPanelHydrationComponents;
@@ -34,7 +35,8 @@ async function loadServerMarkup(page: Page, initialOpen: boolean): Promise<void>
     () => renderFloatingPanelHydrationTree(components, initialOpen),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>:root{--lui-colors-bg-panel:rgb(12,34,56)}</style><div id="floating-hydration-root">${markup}</div>`,
   );
 }

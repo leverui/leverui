@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { VisuallyHiddenHydrationComponents } from '../../.storybook/visually-hidden-hydration-tree';
 import { renderVisuallyHiddenHydrationTree } from '../../.storybook/visually-hidden-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as VisuallyHiddenHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesVisuallyHiddenHydration({ page }: { page: Page }): Promis
     () => renderVisuallyHiddenHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><style>.hydrated-hidden-wide{width:2px}</style><div id="visually-hidden-hydration-root">${markup}</div>`,
   );
   const text = page.locator('#hydrated-hidden-text');

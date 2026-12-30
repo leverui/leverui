@@ -93,11 +93,11 @@ hero artwork. Website accents and component examples use the logo's blue
 palette, with site tokens and public blue component-token overrides defined in
 `website/src/styles/site-theme-tokens.css`.
 
-The header switch sets `data-lui-color-mode` on the root element, so the
+The header switch calls `toggleColorMode` from `createColorMode`, so the
 website and Lever UI components change together. A visitor's choice is saved
-under `leverui-site-color-mode`. Before hydration, the entry script applies
-that choice, or the system preference when there is no saved choice. The
-light and dark modes must both work on prerendered pages without a server.
+under `leverui-color-mode`. Before hydration, `ColorModeScript` applies that
+choice, or the system preference when there is no saved choice. The light and
+dark modes must both work on prerendered pages without a server.
 
 Website interface icons use the official `bootstrap-icons` package through
 its bundled icon font. `SiteIcon` renders decorative icons with accessible
@@ -111,11 +111,11 @@ text color, background, and line height for the demo pages only.
 The examples use `@lucide/solid` components, plus fictional brand marks in
 `demos/examples/brand-logos.tsx`. Demo photos and avatars are served from
 `website/public/demo-images/`, which Storybook also serves as a static
-directory. The photos in `scenes/`, and `avatar-5` and `avatar-6` in `avatars/`,
-come from Unsplash and are used under the
+directory. The photos in `scenes/` come from Unsplash and are used under the
 [Unsplash License](https://unsplash.com/license), not this project's MIT
-license. The illustrated portraits `avatar-1` to `avatar-4` were supplied by
-the project owner. They are not part of the npm package. The rule in
+license. The portraits in `avatars/` are computer-generated pictures of people
+who do not exist, supplied by the project owner. They are not part of the npm
+package. The rule in
 `demos/example-icons.css`, loaded by Storybook and the site, sizes Lucide
 icons to the surrounding text. The Vite plugin in
 `demos/lucide-icon-imports.ts`, used by Storybook and the site, loads each

@@ -1,4 +1,4 @@
-@layer lui.recipes {
+@layer lui.recipes.bar-list {
   .lui-bar-list__root {
     min-width: 0;
   }

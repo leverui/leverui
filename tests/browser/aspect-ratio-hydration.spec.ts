@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { generateHydrationScript, renderToString } from '@solidjs/web';
 import type { AspectRatioHydrationComponents } from '../../.storybook/aspect-ratio-hydration-tree';
 import { renderAspectRatioHydrationTree } from '../../.storybook/aspect-ratio-hydration-tree';
+import { setPageContent } from './page-content';
 
 const serverEntry = '../../dist/server/index.js';
 const server = (await import(serverEntry)) as AspectRatioHydrationComponents;
@@ -24,7 +25,8 @@ async function verifiesAspectRatioHydration({ page }: { page: Page }): Promise<v
     () => renderAspectRatioHydrationTree(server),
   );
   await page.goto('/iframe.html?id=setup-hydration-host--ready');
-  await page.setContent(
+  await setPageContent(
+    page,
     `${generateHydrationScript()}<style>${defaultCss}</style><div id="aspect-ratio-hydration-root">${markup}</div>`,
   );
   const ratio = page.locator('#hydrated-ratio');

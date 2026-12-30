@@ -63,7 +63,7 @@ so the dividers follow.
 ## Customize with CSS
 
 Classes: `.lui-stack` on the root, `.lui-stack-separator` on the
-separator. Style them in CSS loaded after the Lever UI stylesheet, or add your
+separator. Style them in CSS, or add your
 own class or `style`. `unstyled` turns off the default layout rules but keeps
 the root class and the HTML semantics.
 
