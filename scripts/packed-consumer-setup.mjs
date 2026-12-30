@@ -47,6 +47,23 @@ async function installedToolDependencyVersion(parentName, dependencyName) {
   return manifest.version;
 }
 
+/** Pack this checkout into a folder and return the archive's filename. */
+export async function packArchive(directory, { ignoreScripts = false } = {}) {
+  const packArgs = ['pack', '--pack-destination', directory];
+  if (ignoreScripts) packArgs.push('--ignore-scripts');
+  run(ignoreScripts ? 'npm' : 'pnpm', packArgs, projectDirectory, {
+    ...process.env,
+    npm_config_cache: join(directory, '.npm-cache'),
+  });
+  const archive = (await readdir(directory)).find(
+    /** Find the one archive the pack wrote. */ (name) => name.endsWith('.tgz'),
+  );
+  assert.ok(archive, 'The pack produced no archive.');
+  const contents = run('tar', ['-tzf', join(directory, archive)], projectDirectory);
+  assert.doesNotMatch(contents, /(?:^|\/)(?:src|tests)\//m);
+  return archive;
+}
+
 /** Copy fixture files and create a package manifest for an isolated app. */
 export async function prepareConsumer(
   directory,
@@ -62,18 +79,7 @@ export async function prepareConsumer(
     ],
   } = {},
 ) {
-  const packArgs = ['pack', '--pack-destination', directory];
-  if (ignoreScripts) packArgs.push('--ignore-scripts');
-  run(ignoreScripts ? 'npm' : 'pnpm', packArgs, projectDirectory, {
-    ...process.env,
-    npm_config_cache: join(directory, '.npm-cache'),
-  });
-  const archive = (await readdir(directory)).find(
-    /** Find the one archive emitted by pnpm pack. */ (name) => name.endsWith('.tgz'),
-  );
-  assert.ok(archive, 'pnpm pack produced no archive.');
-  const contents = run('tar', ['-tzf', join(directory, archive)], projectDirectory);
-  assert.doesNotMatch(contents, /(?:^|\/)(?:src|tests)\//m);
+  const archive = await packArchive(directory, { ignoreScripts });
 
   for (const name of await readdir(fixtureDirectory)) {
     await cp(join(fixtureDirectory, name), join(directory, name), { recursive: true });
@@ -108,20 +114,15 @@ export async function prepareConsumer(
   await writeFile(join(directory, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-/** Install the archive and prove it resolves inside the isolated app. */
-export async function installConsumer(directory, { offline = false } = {}) {
+/**
+ * Install the archive and prove it resolves inside the isolated app.
+ *
+ * Packages come from this project's store. Their registry data is fetched only when it is not
+ * cached, so a check passes whether or not another install ran before it.
+ */
+export async function installConsumer(directory) {
   const store = run('pnpm', ['store', 'path'], projectDirectory);
-  run(
-    'pnpm',
-    [
-      'install',
-      '--ignore-scripts',
-      offline ? '--offline' : '--prefer-offline',
-      '--store-dir',
-      store,
-    ],
-    directory,
-  );
+  run('pnpm', ['install', '--ignore-scripts', '--prefer-offline', '--store-dir', store], directory);
   const installed = await realpath(join(directory, 'node_modules/@leverui/components'));
   const isolated = await realpath(directory);
   assert.ok(installed.startsWith(`${isolated}${sep}`), 'The package is not installed in the app.');

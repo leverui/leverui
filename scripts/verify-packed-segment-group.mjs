@@ -11,7 +11,7 @@ async function verifyPackedSegmentGroupConsumer(directory) {
     ignoreScripts: true,
     tools: ['typescript', 'vite', '@solidjs/vite-plugin'],
   });
-  await installConsumer(directory, { offline: true });
+  await installConsumer(directory);
   run(
     'node',
     ['node_modules/typescript/bin/tsc', '--noEmit', '-p', 'tsconfig.segment-group.json'],

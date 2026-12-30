@@ -9,7 +9,7 @@ async function verifyPackedDateInput(directory) {
     ignoreScripts: true,
     tools: ['typescript', '@internationalized/date'],
   });
-  await installConsumer(directory, { offline: true });
+  await installConsumer(directory);
   run(
     'node',
     ['node_modules/typescript/bin/tsc', '--noEmit', '-p', 'tsconfig.date-input.json'],

@@ -6,7 +6,7 @@ import { installConsumer, prepareConsumer, run } from './packed-consumer-setup.m
 /** Check published ScrollArea declarations and Node rendering in isolation. */
 async function verifyPackedScrollArea(directory) {
   await prepareConsumer(directory, { ignoreScripts: true, tools: ['typescript'] });
-  await installConsumer(directory, { offline: true });
+  await installConsumer(directory);
   run(
     'node',
     ['node_modules/typescript/bin/tsc', '--noEmit', '-p', 'tsconfig.scroll-area.json'],

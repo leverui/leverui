@@ -22,6 +22,9 @@ pnpm dev
 From the repository root, `node scripts/verify-solid-starter.mjs` runs the
 Chromium smoke check after the app build.
 
+`pnpm test:packed-starter` runs all of these steps in a temporary copy of the
+starter. CI runs it on every pull request.
+
 The archive and local lockfile are ignored by Git. Repack and run
 `pnpm install` after changing the library.
 This starter uses the local archive to verify the exact package before
