@@ -45,6 +45,19 @@ async function verifiesWidthPreview({ page }: { page: Page }): Promise<void> {
 
 test('Collapsible preserves a width-based preview', verifiesWidthPreview);
 
+/**
+ * Holds the closing animation at its start. The unfinished exit can then be
+ * checked without racing the 0.4 s animation on a slow machine.
+ */
+const heldExitStyles = `[data-testid='collapsible-exit-content'][data-state='closed'] {
+  animation-play-state: paused !important;
+}`;
+
+/** Remove an injected element from the page. */
+function removeElement(element: Element): void {
+  element.remove();
+}
+
 /** Notify exactly once after each closing animation and subsequent unmount. */
 async function verifiesExitCompletion({ page }: { page: Page }): Promise<void> {
   await page.goto('/iframe.html?id=components-collapsible-lifecycle--exit-completion');
@@ -58,9 +71,12 @@ async function verifiesExitCompletion({ page }: { page: Page }): Promise<void> {
   await trigger.click();
   await expect(content).toBeVisible();
   await expect(content).toHaveCSS('animation-duration', '0.4s');
+  const heldExit = await page.addStyleTag({ content: heldExitStyles });
   await trigger.click();
+  await expect(content).toHaveAttribute('data-state', 'closed');
   await expect(content).toHaveCount(1);
   await expect(count).toHaveText('0');
+  await heldExit.evaluate(removeElement);
   await expect(content).toHaveCount(0);
   await expect(count).toHaveText('1');
 
