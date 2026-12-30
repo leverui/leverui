@@ -48,7 +48,7 @@ const stylesheet = readFileSync(
 );
 assert.match(
   stylesheet,
-  /\.lui-hover-card__arrowTip:not\(\[data-unstyled\]\)\s*\{[^}]*border-top-width: 0\.5px;[^}]*border-left-width: 0\.5px;/,
+  /\.lui-hover-card__arrowTip:not\(\[data-unstyled\]\)\s*\{[^}]*border-top-width:\s*0\.5px;[^}]*border-left-width:\s*0\.5px[;}]/,
 );
 
 const selectedContent = renderToString(
