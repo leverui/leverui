@@ -15,7 +15,7 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
   Its `data-state` is `visible` while it loads. The root's `data-status` still
   reads `loading`, `loaded`, or `error`. An `unstyled` Avatar needs its own
   CSS to lay the picture over the fallback. See
-  [While the picture loads](docs/components/avatar.md#while-the-picture-loads).
+  [While the picture loads](https://leverui.com/docs/components/avatar#while-the-picture-loads).
 
 ## 1.0.0-next.2
 
