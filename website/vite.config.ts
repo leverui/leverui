@@ -4,6 +4,7 @@ import solid from '@solidjs/vite-plugin';
 import { defineConfig, type Plugin } from 'vite';
 import { lucideIconImports } from '../demos/lucide-icon-imports';
 import { assertConceptPagesListed, conceptRoute } from './src/lib/concept-pages';
+import { demoImageFingerprintPlugin } from './src/lib/demo-images/fingerprint-plugin';
 import { guideIndexPlugin } from './src/lib/guide-index-plugin';
 import { llmsIndexPlugin } from './src/lib/llms-index-plugin';
 import { isMarkdownPart } from './src/lib/markdown-parts';
@@ -132,6 +133,7 @@ export default defineConfig({
     prerenderRouteList(),
     guideIndexPlugin(docsDirectory, overviewSlugs),
     llmsIndexPlugin(docsDirectory, overviewSlugs),
+    demoImageFingerprintPlugin(resolve(import.meta.dirname, 'public')),
   ],
   resolve: {
     /*

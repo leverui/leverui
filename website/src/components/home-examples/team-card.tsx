@@ -3,10 +3,30 @@ import { For } from 'solid-js';
 import { type JSX } from '@solidjs/web';
 
 const members = [
-  { name: 'Mara Ellison', email: 'mara@example.com', role: 'Owner', photo: 1 },
-  { name: 'Theo Park', email: 'theo@example.com', role: 'Editor', photo: 2 },
-  { name: 'Iris Calder', email: 'iris@example.com', role: 'Editor', photo: 3 },
-  { name: 'Jonah Reyes', email: 'jonah@example.com', role: 'Viewer', photo: 4 },
+  {
+    name: 'Mara Ellison',
+    email: 'mara@example.com',
+    role: 'Owner',
+    photo: '/demo-images/avatars/avatar-1.webp',
+  },
+  {
+    name: 'Theo Park',
+    email: 'theo@example.com',
+    role: 'Editor',
+    photo: '/demo-images/avatars/avatar-2.webp',
+  },
+  {
+    name: 'Iris Calder',
+    email: 'iris@example.com',
+    role: 'Editor',
+    photo: '/demo-images/avatars/avatar-3.webp',
+  },
+  {
+    name: 'Jonah Reyes',
+    email: 'jonah@example.com',
+    role: 'Viewer',
+    photo: '/demo-images/avatars/avatar-4.webp',
+  },
 ] as const;
 
 /** A team list with an invite field. */
@@ -30,7 +50,7 @@ export function TeamCard(): JSX.Element {
             {(member) => (
               <li class="home-example-row">
                 <Avatar.Root size="sm">
-                  <Avatar.Image src={`/demo-images/avatars/avatar-${member.photo}.webp`} />
+                  <Avatar.Image src={member.photo} />
                   <Avatar.Fallback name={member.name} />
                 </Avatar.Root>
                 <span class="home-example-person">

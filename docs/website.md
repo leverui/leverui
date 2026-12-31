@@ -133,6 +133,18 @@ pnpm --dir website build
 pnpm dlx wrangler pages deploy website/dist/client --project-name leverui --branch main
 ```
 
+The build names each file under `assets/` after its contents, so
+`website/public/_headers` tells browsers to keep those files for a year. A
+changed file gets a new name, and pages are checked with the server on every
+visit, so a visitor sees a change on the next page load.
+
+Demo images get the same treatment. The examples write a plain address such as
+`/demo-images/avatars/avatar-1.webp`, which the dev server and Storybook serve
+from `website/public/`. The build changes each address the pages use to a
+fingerprinted file under `assets/demo-images/`, and the code a guide shows
+keeps the plain address. Write each address as one whole string: the build
+fails for an address put together from parts, or one that names no file.
+
 The host serves `website/public/404.html` for any address with no file, with a
 404 status. That page loads no app script, because each prerendered page
 hydrates against the address it was built for.
