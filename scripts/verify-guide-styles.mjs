@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { consumerEntry, importedPackages, writePanel } from './guide-panel-consumer.mjs';
 import { comparePage } from './guide-styles-comparison.mjs';
 import { useGuideSite } from './guide-site-server.mjs';
+import { componentGuideSlugs, requestedGuideSlugs } from './guide-slugs.mjs';
 import { withPackedPreview } from './packed-consumer-preview.mjs';
 import { installConsumer, prepareConsumer, run } from './packed-consumer-setup.mjs';
 
-const guideDirectory = fileURLToPath(new URL('../docs/components/', import.meta.url));
-const guidePart = /\.part-\d+\.md$/;
+/** Where the guides named on the command line start. */
+const firstArgument = 2;
 const shownDifferences = 5;
 /**
  * Guides this check cannot compare. A Marquee example takes its height from CSS that is not
@@ -25,23 +25,13 @@ import solid from '@solidjs/vite-plugin';
 export default defineConfig({ plugins: [solid()], build: { cssMinify: false } });
 `;
 
-/** List the guides to check: those named on the command line, or every component guide. */
+/** List the guides to check, leaving out those this check cannot compare unless one is named. */
 async function guideSlugs() {
-  const named = process.argv.slice(2);
-  if (named.length) return named;
-  return (await readdir(guideDirectory))
-    .filter(
-      /** Keep each guide's own page and leave out the index and continuation files. */
-      (name) => name.endsWith('.md') && name !== 'README.md' && !guidePart.test(name),
-    )
-    .map(
-      /** Read a guide's slug from its filename. */
-      (name) => name.slice(0, -'.md'.length),
-    )
-    .filter(
-      /** Leave out the guides this check cannot compare. */
-      (slug) => !uncomparableGuides.has(slug),
-    );
+  if (process.argv.length > firstArgument) return requestedGuideSlugs();
+  return (await componentGuideSlugs()).filter(
+    /** Leave out the guides this check cannot compare. */
+    (slug) => !uncomparableGuides.has(slug),
+  );
 }
 
 /** Build one guide's examples as their own app, so its bundle holds only their styles. */
@@ -106,7 +96,6 @@ async function prepareGuides(directory, slugs) {
     if (mounts.length) mountsBySlug.set(slug, mounts);
   }
   await writeFile(join(directory, 'vite.config.ts'), viteConfig);
-  // This check also runs on its own, where no earlier install has cached the registry data an offline install needs.
   await installConsumer(directory);
   return mountsBySlug;
 }

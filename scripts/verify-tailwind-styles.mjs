@@ -96,7 +96,6 @@ async function verifyTailwindStyles(directory) {
     ignoreScripts: true,
     tools: ['typescript', 'vite', '@solidjs/vite-plugin', 'tailwindcss', '@tailwindcss/vite'],
   });
-  // This check also runs on its own, where no earlier install has cached the registry data an offline install needs.
   await installConsumer(directory);
   const [single, split] = [
     await verifyMode(directory, modes[0]),

@@ -54,6 +54,17 @@ jobs:
       - run: node scripts/verify-server-styles.mjs
       - run: node scripts/verify-tailwind-styles.mjs
 
+  packed-checks:
+    name: Packed checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/install
+      - run: pnpm exec playwright install --with-deps chromium
+      # One component or app each, installed from the packed package.
+      - run: pnpm test:packed-checks
+      - run: node scripts/verify-release-bundles.mjs
+
   format:
     name: Prettier
     runs-on: ubuntu-latest

@@ -6,7 +6,7 @@ import { installConsumer, prepareConsumer, run, runTypecheck } from './packed-co
 /** Check Floating Panel types and server output from an isolated install. */
 async function verifyPackedFloatingPanel(directory) {
   await prepareConsumer(directory, { ignoreScripts: true, tools: ['typescript'] });
-  await installConsumer(directory, { offline: true });
+  await installConsumer(directory);
   runTypecheck(['--noEmit', '-p', 'tsconfig.floating-panel.json'], directory);
   run('node', ['src/floating-panel-server.mjs'], directory);
 }

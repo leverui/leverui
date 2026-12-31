@@ -6,7 +6,7 @@ import { installConsumer, prepareConsumer, run, runTypecheck } from './packed-co
 /** Check Drawer types and server markup from an isolated packed install. */
 async function verifyPackedDrawer(directory) {
   await prepareConsumer(directory, { ignoreScripts: true, tools: ['typescript'] });
-  await installConsumer(directory, { offline: true });
+  await installConsumer(directory);
   runTypecheck(['--noEmit', '-p', 'tsconfig.drawer.json'], directory);
   run('node', ['src/drawer-server.mjs'], directory);
 }

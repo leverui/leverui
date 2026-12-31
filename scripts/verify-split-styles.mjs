@@ -145,7 +145,6 @@ async function verifySplitStyles(directory, baseline) {
     ignoreScripts: true,
     tools: ['typescript', 'vite', '@solidjs/vite-plugin'],
   });
-  // This check also runs on its own, where no earlier install has cached the registry data an offline install needs.
   await installConsumer(directory);
   run('pnpm', ['exec', 'vite', 'build', '--config', 'vite.split-styles.config.ts'], directory, {
     ...process.env,
