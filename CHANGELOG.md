@@ -4,32 +4,9 @@ All notable changes to `@leverui/components` are recorded here. The project
 follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 `-next.N` and may still include breaking changes.
 
-## 1.0.0-next.1
+## 1.0.0-next.2
 
 ### Changed
-
-- **Breaking:** CSS variables, classes, data attributes, and layer names use
-  the short `lui` prefix instead of `leverui`. Rename them in your own CSS and
-  code:
-
-  | Before                | After             |
-  | --------------------- | ----------------- |
-  | `--leverui-colors-bg` | `--lui-colors-bg` |
-  | `.leverui-button`     | `.lui-button`     |
-  | `data-leverui-theme`  | `data-lui-theme`  |
-  | `leverui.recipes`     | `lui.recipes`     |
-
-  With Tailwind, the layer line is now
-  `@layer theme, base, lui, components, utilities;`. The default SkipNav target
-  id is now `lui-skip-nav`. The `leverui-color-mode` storage key and the
-  package name are unchanged.
-
-- `@leverui/components/styles.css` ships without whitespace or comments, which
-  makes it about 16% smaller. Rules and values are unchanged.
-
-- **Breaking:** HoverCard's classes are now written with a hyphen, like every
-  other component's: `.lui-hover-card__content`, not
-  `.lui-hoverCard__content`. Rename `.lui-hoverCard__*` selectors in CSS.
 
 - **Breaking:** Importing a component now loads its styles. Remove the
   stylesheet import from an app that uses a bundler:
@@ -78,6 +55,10 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 - New export: `@leverui/components/styles/layers.css`, which sets the order of
   the layers.
 
+- **Breaking:** HoverCard's classes are now written with a hyphen, like every
+  other component's: `.lui-hover-card__content`, not
+  `.lui-hoverCard__content`. Rename `.lui-hoverCard__*` selectors in CSS.
+
 - `setColorMode`, `toggleColorMode`, and `ColorModeButton` fade the whole page
   from one mode to the other, where the browser can. The page shows the new
   mode one frame after the call, not during it. To change the mode at once,
@@ -98,6 +79,32 @@ follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 - Switching the color mode no longer flickers. An element with a transition
   faded to its new color while the rest of the page had already changed. Every
   color now changes together.
+
+## 1.0.0-next.1
+
+### Changed
+
+- **Breaking:** CSS variables, classes, data attributes, and layer names use
+  the short `lui` prefix instead of `leverui`. Rename them in your own CSS and
+  code:
+
+  | Before                | After             |
+  | --------------------- | ----------------- |
+  | `--leverui-colors-bg` | `--lui-colors-bg` |
+  | `.leverui-button`     | `.lui-button`     |
+  | `data-leverui-theme`  | `data-lui-theme`  |
+  | `leverui.recipes`     | `lui.recipes`     |
+
+  With Tailwind, the layer line is now
+  `@layer theme, base, lui, components, utilities;`. The default SkipNav target
+  id is now `lui-skip-nav`. The `leverui-color-mode` storage key and the
+  package name are unchanged.
+
+- `@leverui/components/styles.css` ships without whitespace or comments, which
+  makes it about 16% smaller. Rules and values are unchanged.
+
+### Fixed
+
 - Stack, Wrap, and Bleed resolve custom spacing tokens whose names start with
   a digit, such as `2xs` and `2xl`. They wrote the name as raw CSS before, so
   the gap was lost.
