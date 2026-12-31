@@ -26,6 +26,16 @@
     border-radius: var(--lui-private-avatar-radius);
   }
 
+  /*
+   * A loading picture lies over the fallback, so it shows the moment it arrives. Transparent
+   * text keeps its alt text from showing over the fallback until then.
+   */
+  .lui-avatar__root[data-status='loading'] .lui-avatar__image:not([data-unstyled]) {
+    position: absolute;
+    inset: 0;
+    color: transparent;
+  }
+
   .lui-avatar__fallback:not([data-unstyled]) {
     line-height: 1;
     text-transform: uppercase;

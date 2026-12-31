@@ -87,6 +87,33 @@ Leave `alt` empty only when text next to the avatar already names it.
 `AvatarGroup` overlaps its avatars. Set `--lui-avatar-group-overlap` on
 the group to change the overlap.
 
+## While the picture loads
+
+The picture shows as soon as the browser has it. On a page rendered on the
+server, that is before any script runs.
+
+| Root `data-status` | Picture                  | Fallback |
+| ------------------ | ------------------------ | -------- |
+| `loading`          | Shown, over the fallback | Shown    |
+| `loaded`           | Shown                    | Hidden   |
+| `error`            | Hidden                   | Shown    |
+
+An `Avatar.Image` given no `src` or `srcset` stays hidden until a picture has
+loaded.
+
+With `unstyled`, lay the picture over the fallback while it loads:
+
+```css
+.profile-avatar {
+  position: relative;
+}
+
+.profile-avatar[data-status='loading'] img {
+  position: absolute;
+  inset: 0;
+}
+```
+
 ## Customize with CSS
 
 Give the root or a part a `class`.

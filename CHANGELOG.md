@@ -4,6 +4,19 @@ All notable changes to `@leverui/components` are recorded here. The project
 follows [Semantic Versioning](https://semver.org/). Prereleases are numbered
 `-next.N` and may still include breaking changes.
 
+## Unreleased
+
+### Changed
+
+- Avatar shows its picture as soon as the browser has it. On a page rendered on
+  the server, the picture stayed hidden until the component's script ran, so
+  the fallback showed first. `Avatar.Image` now stays in the page while it
+  loads, over the fallback, and is hidden only when it fails or has no `src`.
+  Its `data-state` is `visible` while it loads. The root's `data-status` still
+  reads `loading`, `loaded`, or `error`. An `unstyled` Avatar needs its own
+  CSS to lay the picture over the fallback. See
+  [While the picture loads](https://leverui.com/docs/components/avatar#while-the-picture-loads).
+
 ## 1.0.0-next.2
 
 ### Changed
