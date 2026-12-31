@@ -16,12 +16,7 @@ function LanguageChoices(): JSX.Element {
               /** Keep the selected item bound to its collection object. */
               (item) => (
                 <Select.Item item={item}>
-                  <img
-                    src={`/demo-images/languages/${item.value}.svg`}
-                    alt=""
-                    width="14"
-                    height="14"
-                  />
+                  <img src={item.icon} alt="" width="14" height="14" />
                   <Select.ItemText>{item.value}</Select.ItemText>
                 </Select.Item>
               )

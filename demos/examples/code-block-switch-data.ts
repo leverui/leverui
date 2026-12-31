@@ -4,6 +4,7 @@ export const codeLanguages = {
   python: {
     value: 'python',
     title: 'python.py',
+    icon: '/demo-images/languages/python.svg',
     code: `
 from github import Github
 
@@ -27,6 +28,7 @@ for issue in issues:
   typescript: {
     value: 'typescript',
     title: 'typescript.ts',
+    icon: '/demo-images/languages/typescript.svg',
     code: `
 import { Octokit } from "@octokit/rest";
 
